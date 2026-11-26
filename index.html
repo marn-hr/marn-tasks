@@ -15,6 +15,7 @@
 // Reads window.MARN_CONFIG from config.js. Loaded as a module after config.js.
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getStorage, ref as stRef, uploadBytesResumable, getDownloadURL, deleteObject } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-storage.js";
 import { getFirestore, collection, doc, onSnapshot, setDoc, updateDoc, getDoc, getDocs, deleteDoc, query, where as fsWhere, orderBy as fsOrderBy, limit as fsLimit } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 const C = window.MARN_CONFIG || {};
@@ -48,6 +49,7 @@ else {
   const app = initializeApp(C.firebase);
   const auth = getAuth(app);
   const fs = getFirestore(app);
+  let st = null; try{ st = C.firebase.storageBucket ? getStorage(app) : null; }catch(e){ console.warn('storage', e); }
   const provider = new GoogleAuthProvider();
   provider.setCustomParameters({ prompt:'select_account', ...(C.allowedDomains && C.allowedDomains.length===1 ? { hd: C.allowedDomains[0] } : {}) });
 
@@ -79,6 +81,11 @@ else {
   function docRef(path){ const r = doc(fs, ...path.split('/')); return { id:r.id, path, set:(d)=> setDoc(r, clean(d)), update:(d)=> updateDoc(r, clean(d)), delete:()=> deleteDoc(r), get: async()=> wrapD(await getDoc(r)), onSnapshot:(cb,err)=> onSnapshot(r, s=> cb(wrapD(s)), err), collection:(sub)=> colRef(path+'/'+sub) }; }
   function colRef(path){ const parts = path.split('/'); const c = collection(fs, ...parts); return { path, doc:(id)=> id ? docRef(path+'/'+id) : docRef(path+'/'+doc(c).id), add: async(d)=>{ const r = doc(c); await setDoc(r, clean(d)); return docRef(path+'/'+r.id); }, get: async()=> wrapQ(await getDocs(c)), onSnapshot:(cb,err)=> onSnapshot(c, s=> cb(wrapQ(s)), err), where:(f,op,v)=> qWrap(query(c, fsWhere(f,op,v))), whereAll:(conds)=> qWrap(query(c, ...conds.map(([f,op,v])=>fsWhere(f,op,v)))), recent:(f,n)=> qWrap(query(c, fsOrderBy(f,'desc'), fsLimit(n))) }; }
   const db = { doc: docRef, collection: colRef };
+  // file attachments (24 Nov 2026): Firebase Storage
+  const files = st ? {
+    upload: (path, file, meta, onPct)=> new Promise((ok, bad)=>{ const t = uploadBytesResumable(stRef(st, path), file, meta); t.on('state_changed', s=>{ if(onPct && s.totalBytes) onPct(Math.round(100*s.bytesTransferred/s.totalBytes)); }, bad, async()=>{ try{ ok(await getDownloadURL(t.snapshot.ref)); }catch(e){ bad(e); } }); }),
+    remove: (path)=> deleteObject(stRef(st, path)).catch(e=>{ if(!(e && e.code==='storage/object-not-found')) throw e; })
+  } : null;
 
   // people: names come from the members collection, written by each person at sign-in
   const members = new Map();
@@ -105,7 +112,7 @@ else {
     try{ await setDoc(doc(fs,'members',u.uid), { name: u.displayName||'', email: u.email||'', photo: u.photoURL||'', seenAt: new Date().toISOString() }, { merge:true }); }catch(e){ console.warn('members', e); }
     onSnapshot(collection(fs,'members'), s=>{ members.clear(); s.docs.forEach(d=> members.set(d.id, d.data())); });
     hideOverlay();
-    resolveCaps({ db, user, downloads });
+    resolveCaps({ db, user, downloads, files });
   });
 }
 
@@ -1271,6 +1278,29 @@ a.ovx-head:hover .go{color:var(--accent)}
 .oxlinks a{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--g3);border-radius:999px;padding:3px 10px;font-size:12px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:inherit;text-decoration:none}
 .oxlinks a:hover{border-color:var(--accent);color:var(--accent)}
 .oxlinks img{width:56px;height:56px;object-fit:cover;border-radius:6px;border:1px solid var(--g2)}
+
+/* ---------- 24 Nov 2026: file attachments ---------- */
+.att{display:flex;flex-direction:column;gap:8px}
+.att-drop{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border:1.5px dashed var(--g3);border-radius:var(--radius);padding:12px 14px;background:var(--surface);transition:border-color .15s,background .15s}
+.att-drop.over{border-color:var(--accent);background:var(--accent-soft,var(--g1))}
+.att-drop .muted{font-size:12.5px}
+.att-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.att-item{display:flex;align-items:center;gap:10px;border:1px solid var(--g2);border-radius:var(--radius-s,7px);background:var(--surface);padding:8px 10px}
+.att-ic{width:36px;height:36px;flex:none;border-radius:7px;background:var(--g1);display:grid;place-items:center;font-size:10.5px;font-weight:700;color:var(--g6);letter-spacing:.02em;overflow:hidden}
+.att-ic img{width:100%;height:100%;object-fit:cover}
+.att-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.att-tx a{font-weight:600;color:inherit;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.att-tx a:hover{color:var(--accent);text-decoration:underline}
+.att-tx span{font-size:11.5px;color:var(--g5);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.att-item .iconbtn{flex:none}
+.att-conf{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px}
+.att-prog{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--g5)}
+.att-prog i{flex:1;height:4px;border-radius:4px;background:var(--g2);overflow:hidden;position:relative}
+.att-prog i b{position:absolute;inset-block:0;inset-inline-start:0;background:var(--accent);border-radius:4px}
+.att-cnt{display:inline-flex;align-items:center;gap:3px;font-size:11.5px;color:var(--g5);margin-inline-start:6px;white-space:nowrap}
+.att-cnt svg{width:12px;height:12px}
+.att-drop .btn{display:inline-flex;align-items:center;gap:6px}
+.att-drop .btn svg{width:15px;height:15px}
 </style>
 <script>
 (function(){
@@ -1640,7 +1670,7 @@ function makeRecoveryCode(){ const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; const r
 async function rememberKey(b){ try{ const raw=await crypto.subtle.exportKey('raw', S.keys[b]); sessionStorage.setItem('marn.ck.'+b, b64(raw)); }catch(e){} }
 async function restoreKey(){ for(const b of LOCKED){ try{ const s=sessionStorage.getItem('marn.ck.'+b); if(!s) continue; S.keys[b]=await crypto.subtle.importKey('raw', unb64(s), {name:'AES-GCM', length:256}, true, ['encrypt','decrypt']); }catch(e){ delete S.keys[b]; } } }
 function forgetKey(b){ try{ sessionStorage.removeItem('marn.ck.'+b); }catch(e){} }
-const ENC_FIELDS = ['title','owner','ref','group','notes','updates','history','focus','decision','sitting','lastChange'];
+const ENC_FIELDS = ['title','owner','ref','group','notes','updates','history','focus','decision','sitting','lastChange','attach'];
 
 async function toStored(task){
   const copy={...task}; delete copy.id; delete copy.locked;
@@ -2103,7 +2133,7 @@ function lockPanelHTML(){
 }
 
 /* ---------- drawer ---------- */
-function openTask(id){ const x=S.tasks.get(id); if(!x) return; if(x.locked){ S.view='board'; S.board=x.board; S.mainKey=''; render(); return; } S.drawer={mode:'edit', id, draft:{...x}, owners:ownerList(x), confirm:false}; renderDrawer(); }
+function openTask(id){ const x=S.tasks.get(id); if(!x) return; if(x.locked){ S.view='board'; S.board=x.board; S.mainKey=''; render(); return; } S.drawer={mode:'edit', id, draft:{...x}, base:{...x}, owners:ownerList(x), confirm:false}; renderDrawer(); }
 function newTask(board){ S.drawer={mode:'new', id:null, draft:blankTask(board||defaultBoard()), owners:[], confirm:false}; renderDrawer(); setTimeout(()=>$('#f-title')?.focus(),30); }
 function closeDrawer(){ S.drawer=null; renderDrawer(); }
 function field(id,label,inner){ return `<div class="field" id="w-${id}"><label for="${id}">${esc(label)}</label>${inner}</div>`; }
@@ -2133,6 +2163,7 @@ function renderDrawer(){
         ${isC? field('f-sitting',t('cSitting'),`<input type="date" id="f-sitting" data-f="sitting" value="${esc(x.sitting)}" ${dis}>`) : ''}
         <div class="full">${field('f-notes',t('cNotes'),`<textarea id="f-notes" data-f="notes" maxlength="4000" ${dis}>${esc(x.notes)}</textarea>`)}</div>`}
       </div>`;
+  if(!isA) h+=attHTML('tasks', d.id, d.mode);
   if(d.mode==='edit'){
     h+=`<div class="dsec"><h3>${esc(t('updates'))} (${x.updates.length})</h3>`;
     if(!x.updates.length) h+=`<p class="muted small">${esc(t('noUpdates'))}</p>`;
@@ -2287,7 +2318,7 @@ let rendering=false, renderAgain=false;
 async function render(){
   if(rendering){ renderAgain=true; return; }
   rendering=true;
-  try{ await resolveProfiles(); renderChrome(); renderRail(); renderMain(); if(S.drawer && S.drawer.mode==='edit'){ const cur=S.tasks.get(S.drawer.id); if(!cur){ S.drawer=null; renderDrawer(); } else if(!document.activeElement || !$('#drawerhost')?.contains(document.activeElement)){ S.drawer.draft={...cur}; S.drawer.owners=ownerList(cur); renderDrawer(); } } }
+  try{ await resolveProfiles(); renderChrome(); renderRail(); renderMain(); if(S.drawer && S.drawer.mode==='edit'){ const cur=S.tasks.get(S.drawer.id); if(!cur){ S.drawer=null; renderDrawer(); } else if(!document.activeElement || !$('#drawerhost')?.contains(document.activeElement)){ const b=S.drawer.base, keep={}; if(b) for(const k of Object.keys(S.drawer.draft)) if(k!=='attach' && JSON.stringify(S.drawer.draft[k])!==JSON.stringify(b[k])) keep[k]=S.drawer.draft[k]; S.drawer.draft={...cur, ...keep}; S.drawer.base={...cur}; S.drawer.owners=ownerList(S.drawer.draft); renderDrawer(); } } }
   finally{ rendering=false; if(renderAgain){ renderAgain=false; render(); } }
 }
 function nav(target){
@@ -2348,6 +2379,10 @@ document.addEventListener('click', async (ev)=>{
   }
   else if(a==='delete-ask'){ S.drawer.confirm=true; renderDrawer(); }
   else if(a==='delete-no'){ S.drawer.confirm=false; renderDrawer(); }
+  else if(a==='att-pick'){ attPick(el.dataset.k, el.dataset.id); }
+  else if(a==='att-del'){ S.attDel=el.dataset.f; attRefresh(S.oxDrawer?'ox':'tasks'); }
+  else if(a==='att-del-no'){ S.attDel=null; attRefresh(S.oxDrawer?'ox':'tasks'); }
+  else if(a==='att-del-yes'){ await attDelete(el.dataset.k, el.dataset.id, el.dataset.f); }
   else if(a==='delete-yes'){ const id=S.drawer.id; S.drawer=null; renderDrawer(); await deleteTask(id); render(); }
   else if(a==='pick-owner'){ await addOwner({id:el.dataset.id||null, name:el.dataset.name}); }
   else if(a==='rm-owner'){ const d=S.drawer; if(!d) return; const list=(d.owners||[]).slice(); list.splice(+el.dataset.i,1); await setOwners(list); }
@@ -2730,6 +2765,73 @@ async function removeReport(){
   S.reports.delete(R.id); S.report=null; S.mainKey=''; toast(t('repDeleted')); render();
 }
 
+
+/* ---------- File attachments (24 Nov 2026) ----------
+   Files live in Firebase Storage under att/<tasks|ox>/<item id>/<file id>-<name>; the item keeps the list in its "attach" field
+   (inside the encrypted part for locked departments). Who can open the item can open its files; the uploader, the department
+   leads (tasks) or Operational Excellence (trackers) can delete them. Limit 25 MB a file. */
+const ATT_MAX=25*1024*1024;
+const ATX={
+ ar:{ title:'المرفقات', add:'إرفاق ملفات', drop:'أو اسحب الملفات إلى هنا (حتى 25 ميغابايت للملف)', none:'لا مرفقات بعد.', tooBig:(n)=>`«${n}» أكبر من 25 ميغابايت ولم يُرفع.`, fail:'تعذّر رفع الملف. تحقق من صلاحيتك أو من الاتصال.',
+  delAsk:'حذف هذا المرفق نهائيًا؟', yes:'نعم، احذف', no:'إلغاء', del:'حذف المرفق', delFail:'تعذّر حذف المرفق.', added:(n)=>`أُرفق ${arN(n,'ملف واحد','ملفان','ملفات','ملفًا')}`, deleted:'حُذف المرفق', off:'رفع الملفات غير مفعّل بعد في المشروع.', saveFirst:'احفظ البند أولًا، ثم أرفق الملفات.', up:'جارٍ رفع', by:'رفعه' },
+ en:{ title:'Attachments', add:'Attach files', drop:'or drop files here (up to 25 MB each)', none:'No attachments yet.', tooBig:(n)=>`"${n}" is over 25 MB and was not uploaded.`, fail:'Could not upload the file. Check your access or the connection.',
+  delAsk:'Delete this attachment for good?', yes:'Yes, delete', no:'Cancel', del:'Delete attachment', delFail:'Could not delete the attachment.', added:(n)=>`${n} file${n===1?'':'s'} attached`, deleted:'Attachment deleted', off:'File upload is not switched on for the project yet.', saveFirst:'Save the item first, then attach files.', up:'Uploading', by:'by' } };
+const at=(k)=> ATX[L()][k];
+const CLIP_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5l-8.6 8.6a5 5 0 01-7.1-7.1l8.6-8.6a3.3 3.3 0 014.7 4.7l-8.6 8.6a1.7 1.7 0 01-2.4-2.4l7.9-7.9"/></svg>';
+S.attUp={}; S.attDel=null;
+function attSize(n){ n=+n||0; return n<1024? n+' B' : n<1048576? (n/1024).toFixed(0)+' KB' : (n/1048576).toFixed(1)+' MB'; }
+function attExt(name){ const m=String(name||'').match(/\.([a-z0-9]{1,5})$/i); return m? m[1].toUpperCase() : 'FILE'; }
+function attItem(kind,id){ return kind==='tasks'? S.tasks.get(id) : S.ox.get(id); }
+function attCanAdd(kind, r){ if(!r || !S.files) return false; if(kind==='tasks') return canWrite() && !r.locked;
+  const p=oxPage(r.page); return oxCanManage(r.page) || (p.ownerKeys.length>0 && isOxOwner(r) && (!p.ownerEditSt || p.ownerEditSt.includes(r.status))); }
+function attCanDel(kind, r, f){ if(!r) return false; if(lc(f.by||'')===myMail() && attCanAdd(kind, r)) return true; return kind==='tasks'? (isLead(r.board) || isAdmin()) : oxCanManage(r.page); }
+function attCount(r){ const n=(r && Array.isArray(r.attach))? r.attach.length : 0; return n? `<span class="att-cnt" title="${esc(at('title'))}">${CLIP_SVG}${n}</span>` : ''; }
+function attHTML(kind, id, mode){
+  let h=`<div class="dsec att"><h3>${esc(at('title'))}${(()=>{ const r=id&&attItem(kind,id); const n=r&&r.attach? r.attach.length:0; return n? ` (${n})` : ''; })()}</h3>`;
+  if(mode!=='edit' || !id){ return h+`<p class="muted small">${esc(at('saveFirst'))}</p></div>`; }
+  const r=attItem(kind,id), list=(r&&Array.isArray(r.attach))? r.attach : [];
+  if(list.length) h+=`<ul class="att-list">${list.map(f=>{ const img=/^image\//.test(f.type||'');
+    const del = attCanDel(kind,r,f)? (S.attDel===f.id? `<span class="att-conf"><span>${esc(at('delAsk'))}</span><button class="btn danger" data-action="att-del-yes" data-k="${kind}" data-id="${esc(id)}" data-f="${esc(f.id)}" type="button">${esc(at('yes'))}</button><button class="btn" data-action="att-del-no" type="button">${esc(at('no'))}</button></span>` : `<button class="iconbtn" data-action="att-del" data-f="${esc(f.id)}" type="button" title="${esc(at('del'))}" aria-label="${esc(at('del'))}">✕</button>`) : '';
+    return `<li class="att-item"><span class="att-ic">${img&&f.url? `<img src="${esc(f.url)}" alt="" loading="lazy">` : esc(attExt(f.name))}</span><span class="att-tx"><a href="${esc(f.url||'#')}" target="_blank" rel="noopener">${esc(f.name||'')}</a><span>${esc(attSize(f.size))} · ${esc(at('by'))} ${esc(f.byName||f.by||'')} · ${esc(fmtDateTime(f.at))}</span></span>${del}</li>`; }).join('')}</ul>`;
+  else h+=`<p class="muted small">${esc(at('none'))}</p>`;
+  for(const u of (S.attUp[kind+':'+id]||[])) h+=`<div class="att-prog" data-up="${esc(u.k)}"><span>${esc(at('up'))} ${esc(u.name)}</span><i><b style="width:${u.pct}%"></b></i><span class="num">${u.pct}%</span></div>`;
+  if(!S.files) h+=`<p class="muted small">${esc(at('off'))}</p>`;
+  else if(attCanAdd(kind, r)) h+=`<div class="att-drop" data-attdrop="${kind}" data-id="${esc(id)}"><button class="btn" data-action="att-pick" data-k="${kind}" data-id="${esc(id)}" type="button">${CLIP_SVG} ${esc(at('add'))}</button><span class="muted">${esc(at('drop'))}</span></div>`;
+  return h+`</div>`;
+}
+function attRefresh(kind){ const sc=document.querySelector('.drawer .db'), top=sc? sc.scrollTop : 0; attRender(kind); const sc2=document.querySelector('.drawer .db'); if(sc2) sc2.scrollTop=top; }
+function attRender(kind){ if(kind==='tasks'){ if(S.drawer){ const cur=S.tasks.get(S.drawer.id); if(cur) S.drawer.draft.attach=cur.attach; } renderDrawer(); } else { if(S.oxDrawer){ const cur=S.ox.get(S.oxDrawer.id); if(cur) S.oxDrawer.draft.attach=cur.attach; } oxRenderDrawer(); } }
+async function attWrite(kind, id, fn){
+  if(kind==='tasks'){ const tk=S.tasks.get(id); if(!tk) return; await saveTask({...tk, attach:fn(Array.isArray(tk.attach)? tk.attach : [])}, hist('field',{field:'attach'})); return; }
+  const r=S.ox.get(id); if(!r) return; const now=new Date().toISOString();
+  const next={...r, attach:fn(Array.isArray(r.attach)? r.attach : []), updatedAt:now, updatedBy:S.me.id||null, updatedByEmail:myMail(), history:[...(r.history||[]), {at:now, email:myMail(), name:myName()||'', what:'field', fields:['attach']}].slice(-30)}; delete next.id;
+  await S.db.collection('ox').doc(id).set(next); S.ox.set(id, {id, ...next});
+}
+async function attUpload(kind, id, fileList){
+  const r=attItem(kind,id); if(!S.files || !attCanAdd(kind, r)) return;
+  const key=kind+':'+id, done=[];
+  for(const file of [...fileList]){
+    if(file.size>ATT_MAX){ toast(at('tooBig')(file.name), true); continue; }
+    const fid=Date.now().toString(36)+Math.random().toString(36).slice(2,7), safe=String(file.name||'file').replace(/[\/\\#?%*:|"<>]/g,'_').slice(-120);
+    const path=`att/${kind}/${id}/${fid}-${safe}`, up={k:fid, name:file.name, pct:0};
+    (S.attUp[key]=S.attUp[key]||[]).push(up); attRefresh(kind);
+    try{ const url=await S.files.upload(path, file, {contentType:file.type||'application/octet-stream', customMetadata:{by:myMail()}}, (p)=>{ up.pct=p; const el=document.querySelector(`.att-prog[data-up="${fid}"]`); if(el){ el.querySelector('b').style.width=p+'%'; el.lastElementChild.textContent=p+'%'; } });
+      done.push({id:fid, name:file.name, size:file.size, type:file.type||'', path, url, by:myMail(), byName:myName()||'', at:new Date().toISOString()}); }
+    catch(e){ console.warn('upload', e); toast(at('fail'), true); }
+    S.attUp[key]=(S.attUp[key]||[]).filter(u=>u!==up);
+  }
+  if(done.length){ try{ await attWrite(kind, id, (l)=>[...l, ...done]); toast(at('added')(done.length)); }catch(e){ console.warn('attach', e); toast(at('fail'), true); for(const f of done) S.files.remove(f.path).catch(()=>{}); } }
+  attRefresh(kind); if(kind==='ox') render();
+}
+async function attDelete(kind, id, fid){
+  const r=attItem(kind,id); const f=r&&(r.attach||[]).find(x=>x.id===fid); S.attDel=null; if(!f || !attCanDel(kind,r,f)) { attRefresh(kind); return; }
+  try{ await S.files.remove(f.path); await attWrite(kind, id, (l)=>l.filter(x=>x.id!==fid)); toast(at('deleted')); }catch(e){ console.warn('att del', e); toast(at('delFail'), true); }
+  attRefresh(kind); if(kind==='ox') render();
+}
+function attPick(kind, id){ const inp=document.createElement('input'); inp.type='file'; inp.multiple=true; inp.style.display='none'; document.body.appendChild(inp); inp.addEventListener('change', ()=>{ const fl=inp.files; inp.remove(); if(fl && fl.length) attUpload(kind, id, fl); }); inp.click(); }
+document.addEventListener('dragover', (ev)=>{ const z=ev.target.closest && ev.target.closest('[data-attdrop]'); if(!z) return; ev.preventDefault(); z.classList.add('over'); });
+document.addEventListener('dragleave', (ev)=>{ const z=ev.target.closest && ev.target.closest('[data-attdrop]'); if(z && !z.contains(ev.relatedTarget)) z.classList.remove('over'); });
+document.addEventListener('drop', (ev)=>{ const z=ev.target.closest && ev.target.closest('[data-attdrop]'); if(!z) return; ev.preventDefault(); z.classList.remove('over'); const fl=ev.dataTransfer && ev.dataTransfer.files; if(fl && fl.length) attUpload(z.dataset.attdrop, z.dataset.id, fl); });
 
 /* ---------- urgent and important matrix (Eisenhower), 5 November 2026 ----------
    Urgent: overdue, or due within two days. Important: priority High (in the trackers: priority High, or severity High or Critical).
@@ -4076,7 +4178,7 @@ function oxNest(p, list){
 function oxLinks(v){ return String(v||'').split(/\s+/).map(x=>x.trim()).filter(x=>/^https?:\/\//i.test(x)); }
 function oxTable(p, list){
   let h=`<div class="tscroll"><table class="ttable oxt"><thead><tr>${p.cols.map(k=>`<th>${esc(oxColLabel(p,k))}</th>`).join('')}</tr></thead><tbody>`;
-  for(const [r,dp] of oxNest(p, list)){ h+=`<tr class="task ${oxClosed(r)?'done':''} ${oxOverdue(r)?'late':''} ${dp?'child':''} ${dp>1?'d2':''}" data-action="ox-open" data-id="${esc(r.id)}">${p.cols.map(k=>`<td class="${k==='title'?'title':''}">${k==='title'?`<div class="t">${esc(r.title||'…')}</div>${r.page==='meeting'&&r.meetingTitle?`<div class="meta"><span>${esc(r.meetingTitle)}${r.meetingDate?' · '+esc(fmtDate(r.meetingDate)):''}</span></div>`:''}${oxOverdue(r)&&r.delayReason?`<div class="meta"><span class="muted">${esc(ot('overdue'))}: ${esc(String(r.delayReason).slice(0,90))}</span></div>`:''}`:oxCell(p,r,k)}</td>`).join('')}</tr>`; }
+  for(const [r,dp] of oxNest(p, list)){ h+=`<tr class="task ${oxClosed(r)?'done':''} ${oxOverdue(r)?'late':''} ${dp?'child':''} ${dp>1?'d2':''}" data-action="ox-open" data-id="${esc(r.id)}">${p.cols.map(k=>`<td class="${k==='title'?'title':''}">${k==='title'?`<div class="t">${esc(r.title||'…')}${attCount(r)}</div>${r.page==='meeting'&&r.meetingTitle?`<div class="meta"><span>${esc(r.meetingTitle)}${r.meetingDate?' · '+esc(fmtDate(r.meetingDate)):''}</span></div>`:''}${oxOverdue(r)&&r.delayReason?`<div class="meta"><span class="muted">${esc(ot('overdue'))}: ${esc(String(r.delayReason).slice(0,90))}</span></div>`:''}`:oxCell(p,r,k)}</td>`).join('')}</tr>`; }
   return h+`</tbody></table></div>`;
 }
 function oxDashHTML(p, list){
@@ -4131,7 +4233,7 @@ function emSummaryHTML(p, list){
   const srt=[...list].sort((a,b)=>{ const x=ord(a), y=ord(b); return (x[0]-y[0]) || (x[1]-y[1]) || String(a.code||'').localeCompare(String(b.code||'')); });
   if(srt.length){ let t=`<div class="tscroll"><table class="ttable oxt"><thead><tr>${['code','title','status','impact','freq','dept','owners','due'].map(k=>`<th>${esc(oxColLabel(p,k))}</th>`).join('')}</tr></thead><tbody>`; let cur=null;
     for(const r of srt){ if(r.cls!==cur){ cur=r.cls; t+=`<tr class="clsrow"><td class="clsh" colspan="8">${esc(optL(EM_CLS[cur])||emt('none'))}</td></tr>`; }
-      t+=`<tr class="task ${oxClosed(r)?'done':''} ${oxOverdue(r)?'late':''}" data-action="ox-open" data-id="${esc(r.id)}">${['code','title','status','impact','freq','dept','owners','due'].map(k=>`<td class="${k==='title'?'title':''}">${k==='title'?`<div class="t">${esc(r.title||'…')}</div>`:oxCell(p,r,k)}</td>`).join('')}</tr>`; }
+      t+=`<tr class="task ${oxClosed(r)?'done':''} ${oxOverdue(r)?'late':''}" data-action="ox-open" data-id="${esc(r.id)}">${['code','title','status','impact','freq','dept','owners','due'].map(k=>`<td class="${k==='title'?'title':''}">${k==='title'?`<div class="t">${esc(r.title||'…')}${attCount(r)}</div>`:oxCell(p,r,k)}</td>`).join('')}</tr>`; }
     h+=`<section><h2>${esc(emt('sorted'))}</h2>${t}</tbody></table></div></section>`; }
   return h+`</div>`;
 }
@@ -4195,6 +4297,7 @@ function oxRenderDrawer(){
   if(D.err) h+=`<div class="err">${esc(D.err)}</div>`;
   h+=`<div class="fgrid">${p.fields.filter(f=> !(f.pend && x.status!=='pending') && !(f.delay && !oxOverdue(x) && !x.delayReason) && !(f.mgr && (!canAll || !OX_DEDUCT.includes(x.itype) || x.adjusted))).map(f=>oxFieldHTML(p,f,x,canAll,ownKeys)).join('')}</div>`;
   if(p.id==='project' && D.mode==='edit' && (isCEO()||oxMember()||oxHR())){ const iss=oxRows('pissue').filter(r=>r.projectId===D.id); if(iss.length) h+=`<div class="dsec"><h3>${esc(ot('projIssues'))}</h3>${oxTable(oxPage('pissue'), iss)}</div>`; }
+  if(p.id!=='inventory') h+=attHTML('ox', D.id, D.mode);
   if(p.nest && D.mode==='edit'){ const kids=oxRows(p.id).filter(r=>r.parent===D.id); if(kids.length) h+=`<div class="dsec"><h3>${esc(ot('children'))}</h3><ul class="oxkids">${kids.map(r=>`<li><button type="button" data-action="ox-open" data-id="${esc(r.id)}"><span class="c num">${esc(r.code||'')}</span><span class="t">${esc(r.title||'…')}</span>${oxCell(p,r,'status')}</button></li>`).join('')}</ul></div>`; }
   if(p.id==='inventory' && D.mode==='edit'){ const iss=oxRows('wissue').filter(r=>r.itemId===D.id); if(iss.length) h+=`<div class="dsec"><h3>${esc(ot('itemIssues'))}</h3>${oxTable(oxPage('wissue'), iss)}</div>`; }
   if(x.adjusted) h+=`<p class="muted small">${esc(ot('adjusted')(x.qtyAff, x.adjustedAt? fmtDate(x.adjustedAt.slice(0,10)) : ''))}</p>`;
@@ -4334,8 +4437,8 @@ async function boot(){
   await restoreKey();
   const caps = window.__marnCapsPromise ? await window.__marnCapsPromise : (window.__marnCaps || null);
   const use = (name)=> caps? Promise.resolve(caps[name]||null) : (window.claude && window.claude.use ? window.claude.use(name) : Promise.resolve(null));
-  const [db, user, downloads] = await Promise.all([use('db'), use('user'), use('downloads')]);
-  S.db=db; S.user=user; S.downloads=downloads;
+  const [db, user, downloads, files] = await Promise.all([use('db'), use('user'), use('downloads'), use('files')]);
+  S.db=db; S.user=user; S.downloads=downloads; S.files=files;
   if(user){ try{ const me=await user.me(); S.me={id:me.id, name:me.name||'', email:me.email||'', isCEO:!!me.isCEO, avatarUrl:me.avatarUrl||'', isOwner:!!me.isOwner, canEdit:!!me.canEdit, canWrite: await user.can('data.write')}; }catch(e){} }
   if(!db){ S.connecting=false; render(); return; }
   subscribeAll();
