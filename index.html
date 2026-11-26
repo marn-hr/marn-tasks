@@ -719,6 +719,12 @@ a.door:hover .dgo{color:var(--accent)}
 #app[dir="rtl"] .acc-col li{padding:4px 10px 4px 4px}
 .acc-col li .em{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .acc-col li.none{background:transparent;color:var(--g4);padding-inline:0}
+/* 26 Nov 2026: per-person trackers on the Access page */
+.acc-col li.oxp-li{display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:6px 8px}
+.acc-col li.oxp-li .oxp-top{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+.acc-col li.oxp-li .oxp-chips{display:flex;flex-wrap:wrap;gap:4px}
+.acc-col li.oxp-li .oxp-chips .leadtg{margin:0;height:22px;line-height:20px;padding:0 8px;font-size:11px}
+
 /* Lead toggle on the Access page: outlined when off, brand teal when on (leads publish FAQs and process charts) */
 .acc-col li .leadtg{flex:none;margin-inline-start:auto;height:24px;padding:0 10px;border-radius:999px;border:1px solid var(--g3);background:var(--surface);color:var(--g5);font:inherit;font-size:11.5px;font-weight:600;line-height:22px;cursor:pointer}
 .acc-col li .leadtg:hover{border-color:var(--fg);color:var(--fg)}
@@ -2322,7 +2328,7 @@ async function render(){
   finally{ rendering=false; if(renderAgain){ renderAgain=false; render(); } }
 }
 function nav(target){
-  S.drawer=null; renderDrawer(); S.report=null; S.edit=null; if(target!=='access'){ S.accDraft=null; S.accLeadsDraft=null; }
+  S.drawer=null; renderDrawer(); S.report=null; S.edit=null; if(target!=='access'){ S.accDraft=null; S.accLeadsDraft=null; S.accOxpDraft=null; }
   if(target.startsWith('board:')){
     const b=target.slice(6); S.view='board'; S.board=b; if(!sectionsFor(b).includes(S.section)) S.section='tasks';
     S.filters={q:'',status:'',owner:'',priority:'',hideDone:false,dept:'',focus:''}; $('#q').value='';
@@ -2459,7 +2465,7 @@ function memberOf(b){ return !!S.me.email && Array.isArray(S.mine) && S.mine.inc
 function startAccess(){
   const db=S.db, email=lc(S.me.email);
   if(!email){ S.mine=[]; S.accessLoaded=true; render(); return; }
-  db.doc('memberships/'+email).onSnapshot(snap=>{ const d=snap.exists? snap.data(): null; S.mine = d && Array.isArray(d.depts) ? d.depts : []; S.myLeads = d && Array.isArray(d.leads) ? d.leads : []; S.oxPublic = !!(d && d.ox); S.accessLoaded=true; resubscribe(); render(); },
+  db.doc('memberships/'+email).onSnapshot(snap=>{ const d=snap.exists? snap.data(): null; S.mine = d && Array.isArray(d.depts) ? d.depts : []; S.myLeads = d && Array.isArray(d.leads) ? d.leads : []; S.oxPublic = !!(d && d.ox); S.oxGrantPages = (d && Array.isArray(d.oxPages)) ? d.oxPages : null; S.accessLoaded=true; resubscribe(); render(); },
     err=>{ console.warn('membership', err); S.mine=[]; S.myLeads=[]; S.accessLoaded=true; resubscribe(); render(); });
   if(isAdmin()) db.doc('access/departments').onSnapshot(snap=>{ S.access = snap.exists? snap.data(): null; if(S.access && !S.access.mirrored) mirrorAccess(S.access, accLists(null)); render(); },
     err=> console.warn('access', err));
@@ -2475,7 +2481,7 @@ async function mirrorRun(lists, before){
   for(const id of ACC_IDS){ (lists[id]||[]).forEach(e=>emails.add(lc(e))); (before[id]||[]).forEach(e=>emails.add(lc(e))); }
   let ok=true;
   const leads=(lists && lists.leads) || {};
-  for(const e of emails){ const depts=DEPT_IDS.filter(id=>(lists[id]||[]).map(lc).includes(e)); const ld=depts.filter(id=>(leads[id]||[]).map(lc).includes(e)); try{ await S.db.doc('memberships/'+e).set({email:e, depts, leads:ld, ox:(lists['ox-public']||[]).map(lc).includes(e), updatedAt:now, updatedBy:by}); }catch(err){ ok=false; console.warn('mirror', e, err); } }
+  for(const e of emails){ const depts=DEPT_IDS.filter(id=>(lists[id]||[]).map(lc).includes(e)); const ld=depts.filter(id=>(leads[id]||[]).map(lc).includes(e)); const isOx=(lists['ox-public']||[]).map(lc).includes(e), op=isOx && lists.oxPages && Array.isArray(lists.oxPages[e]) ? lists.oxPages[e] : null; const m={email:e, depts, leads:ld, ox:isOx, updatedAt:now, updatedBy:by}; if(op) m.oxPages=op; try{ await S.db.doc('memberships/'+e).set(m); }catch(err){ ok=false; console.warn('mirror', e, err); } }
   if(ok){ try{ await S.db.doc('access/departments').update({mirrored:true}); }catch(err){ console.warn('mirror flag', err); } }
   return ok;
 }
@@ -3018,23 +3024,31 @@ const ACC_IDS = [...DEPT_IDS, 'ox-public'];
 const ACC_COLS = ()=> [...BOARDS, {id:'ox-public', en:'Department managers and leads', ar:'مديرو الإدارات والقادة'}];
 function accLists(src){ const d={}; for(const id of ACC_IDS) d[id] = (src && Array.isArray(src[id])) ? [...new Set(src[id].map(lc).filter(Boolean))] : []; return d; }
 function accLeads(src){ const l=(src && src.leads) || {}; const d={}; for(const id of DEPT_IDS) d[id]=Array.isArray(l[id])? [...new Set(l[id].map(lc).filter(Boolean))] : []; return d; }
+/* 26 Nov 2026: each person on the managers and leads list sees only the trackers ticked for them (no entry = the five shared trackers) */
+const OXP_GRANT=['meeting','project','inventory','excellence','wissue','emissue'];
+const OXP_DEFAULT=['meeting','project','inventory','excellence','wissue'];
+const OXP_SHORT={meeting:{en:'Meetings',ar:'الاجتماعات'},project:{en:'Projects',ar:'المشاريع'},inventory:{en:'Inventory',ar:'المخزون'},excellence:{en:'Excellence',ar:'التميز'},wissue:{en:'Inventory issues',ar:'مشكلات المخزون'},emissue:{en:'Excellence issues',ar:'مشكلات التميز'}};
+function accOxp(src){ const m=(src && src.oxPages) || {}; const d={}; for(const k of Object.keys(m)) if(Array.isArray(m[k])) d[lc(k)]=m[k].filter(x=>OXP_GRANT.includes(x)); return d; }
+function accOxpOf(e){ const m=S.accOxpDraft||accOxp(S.access); return Array.isArray(m[e])? m[e] : OXP_DEFAULT; }
+function accOxpToggle(e, p){ S.accOxpDraft=S.accOxpDraft||accOxp(S.access); const cur=[...accOxpOf(e)]; const k=cur.indexOf(p); if(k>=0) cur.splice(k,1); else cur.push(p); S.accOxpDraft[e]=OXP_GRANT.filter(x=>cur.includes(x)); renderMain(true); }
 function accSeed(){ const d=accLists(S.access); if(!S.access){ const owners=((window.MARN_CONFIG||{}).owners)||[]; d['human-capital']=[...new Set([...d['human-capital'], ...owners.map(lc)])]; } return d; }
 function accessHTML(){
   if(!isAdmin()) return `<div class="notice"><h2>${esc(t('accessTitle'))}</h2><p>${esc(t('adminOnly'))}</p></div>`;
   if(!S.accDraft){ S.accDraft=accSeed(); S.accLeadsDraft=accLeads(S.access); }
-  const D=S.accDraft, LD=S.accLeadsDraft||accLeads(S.access), dirty = !S.access || JSON.stringify(D)!==JSON.stringify(accLists(S.access)) || JSON.stringify(LD)!==JSON.stringify(accLeads(S.access));
+  const D=S.accDraft, LD=S.accLeadsDraft||accLeads(S.access), dirty = !S.access || JSON.stringify(D)!==JSON.stringify(accLists(S.access)) || JSON.stringify(LD)!==JSON.stringify(accLeads(S.access)) || (!!S.accOxpDraft && JSON.stringify(S.accOxpDraft)!==JSON.stringify(accOxp(S.access)));
   const ceo=((window.MARN_CONFIG||{}).ceo||['loai@marn.com']).join(', ');
   let h=`<div class="vhead"><h1>${esc(t('accessTitle'))}</h1><span class="sub">${esc(t('accessSub'))}</span><div class="actions">${dirty&&S.access?`<button class="btn" data-action="acc-reset" type="button">${esc(t('discard'))}</button>`:''}<button class="btn primary" data-action="acc-save" type="button" ${dirty?'':'disabled'}>${esc(t('save'))}</button></div></div>`;
   if(!S.access) h+=`<div class="callout"><span class="dot"></span><span>${esc(t('accSeedNote'))}</span></div>`;
   h+=`<p class="ceo-line">${icon('ceo')}<span>${esc(t('ceoFixed')(ceo))}</span></p><p class="muted small lead-note">${esc(t('leadNote'))}</p><div class="accgrid">`;
   for(const b of ACC_COLS()){
     const l=D[b.id]||[];
-    h+=`<section class="acc-col"><header>${icon(b.id)}<h2>${esc(b[L()])}</h2><span class="num">${l.length}</span></header><ul>${l.length? l.map((e,i)=>{ const ld=(LD[b.id]||[]).includes(e); return `<li class="${ld?'islead':''}"><span class="em" dir="ltr">${esc(e)}</span>${b.id==='ox-public'?'':`<button class="leadtg ${ld?'on':''}" data-action="acc-lead" data-b="${b.id}" data-i="${i}" type="button" aria-pressed="${ld}" title="${esc(t('leadHint'))}">${esc(t('leadTag'))}</button>`}<button class="iconbtn sm" data-action="acc-rm" data-b="${b.id}" data-i="${i}" type="button" aria-label="${esc(t('remove'))}">×</button></li>`; }).join('') : `<li class="none">${esc(t('accEmpty'))}</li>`}</ul><form class="acc-add" data-acc="${b.id}"><textarea id="acc-in-${b.id}" rows="1" placeholder="name@marn.com" dir="ltr" autocomplete="off" aria-label="${esc(b[L()])}"></textarea><button class="btn" type="submit">${esc(t('add'))}</button></form></section>`;
+    h+=`<section class="acc-col"><header>${icon(b.id)}<h2>${esc(b[L()])}</h2><span class="num">${l.length}</span></header><ul>${l.length? l.map((e,i)=>{ const ld=(LD[b.id]||[]).includes(e); if(b.id==='ox-public'){ const g=accOxpOf(e); return `<li class="oxp-li"><div class="oxp-top"><span class="em" dir="ltr">${esc(e)}</span><button class="iconbtn sm" data-action="acc-rm" data-b="${b.id}" data-i="${i}" type="button" aria-label="${esc(t('remove'))}">×</button></div><div class="oxp-chips">${OXP_GRANT.map(p=>`<button class="leadtg ${g.includes(p)?'on':''}" data-action="acc-oxp" data-e="${esc(e)}" data-p="${p}" type="button" aria-pressed="${g.includes(p)}">${esc(OXP_SHORT[p][L()])}</button>`).join('')}</div></li>`; }
+    return `<li class="${ld?'islead':''}"><span class="em" dir="ltr">${esc(e)}</span>${b.id==='ox-public'?'':`<button class="leadtg ${ld?'on':''}" data-action="acc-lead" data-b="${b.id}" data-i="${i}" type="button" aria-pressed="${ld}" title="${esc(t('leadHint'))}">${esc(t('leadTag'))}</button>`}<button class="iconbtn sm" data-action="acc-rm" data-b="${b.id}" data-i="${i}" type="button" aria-label="${esc(t('remove'))}">×</button></li>`; }).join('') : `<li class="none">${esc(t('accEmpty'))}</li>`}</ul><form class="acc-add" data-acc="${b.id}"><textarea id="acc-in-${b.id}" rows="1" placeholder="name@marn.com" dir="ltr" autocomplete="off" aria-label="${esc(b[L()])}"></textarea><button class="btn" type="submit">${esc(t('add'))}</button></form></section>`;
   }
   h+=`</div>`;
   const log=(S.access && Array.isArray(S.access.log))? S.access.log : [];
   if(log.length){
-    h+=`<div class="section"><h2>${esc(t('accLog'))}</h2><div class="list">${[...log].reverse().slice(0,20).map(e=>`<div class="li"><span class="when">${esc(fmtRel(e.at))}</span><div class="what"><div class="t em" dir="ltr">${esc(e.by||'')}</div><div class="d">${esc((e.changes||[]).map(c=>`${boardName(c.b)}: ${[(c.added||[]).length?'+ '+c.added.join(', '):'', (c.removed||[]).length?'− '+c.removed.join(', '):'', (c.leadsAdded||[]).length?t('leadTag')+' + '+c.leadsAdded.join(', '):'', (c.leadsRemoved||[]).length?t('leadTag')+' − '+c.leadsRemoved.join(', '):''].filter(Boolean).join('  ')}`).join(' · '))}</div></div></div>`).join('')}</div></div>`;
+    h+=`<div class="section"><h2>${esc(t('accLog'))}</h2><div class="list">${[...log].reverse().slice(0,20).map(e=>`<div class="li"><span class="when">${esc(fmtRel(e.at))}</span><div class="what"><div class="t em" dir="ltr">${esc(e.by||'')}</div><div class="d">${esc((e.changes||[]).map(c=>`${boardName(c.b)}: ${[(c.added||[]).length?'+ '+c.added.join(', '):'', (c.removed||[]).length?'− '+c.removed.join(', '):'', (c.leadsAdded||[]).length?t('leadTag')+' + '+c.leadsAdded.join(', '):'', (c.leadsRemoved||[]).length?t('leadTag')+' − '+c.leadsRemoved.join(', '):'', (c.pages||[]).join(' | ')].filter(Boolean).join('  ')}`).join(' · '))}</div></div></div>`).join('')}</div></div>`;
   }
   return h;
 }
@@ -3053,12 +3067,15 @@ async function accSave(){
   const before=accLists(S.access), beforeL=accLeads(S.access), D=S.accDraft, now=new Date().toISOString(), by=lc(S.me.email);
   const LD={}; for(const id of DEPT_IDS) LD[id]=((S.accLeadsDraft||beforeL)[id]||[]).filter(e=>D[id].includes(e));
   const changes=ACC_IDS.map(b=>({b, added:D[b].filter(e=>!before[b].includes(e)), removed:before[b].filter(e=>!D[b].includes(e)), leadsAdded:(LD[b]||[]).filter(e=>!(beforeL[b]||[]).includes(e)), leadsRemoved:(beforeL[b]||[]).filter(e=>!(LD[b]||[]).includes(e))})).filter(c=>c.added.length||c.removed.length||c.leadsAdded.length||c.leadsRemoved.length);
-  const doc={...D, leads:LD, mirrored:false, updatedAt:now, updatedBy:by, log:[...((S.access&&S.access.log)||[]), {at:now, by, changes}].slice(-50)};
+  const OP0=accOxp(S.access), OPd=S.accOxpDraft||OP0, OP={}; for(const e of (D['ox-public']||[])) if(Array.isArray(OPd[e])) OP[e]=OPd[e];
+  const pgCh=(D['ox-public']||[]).filter(e=>JSON.stringify(OP[e]||null)!==JSON.stringify(OP0[e]||null)).map(e=>`${e}: ${(OP[e]||OXP_DEFAULT).map(p=>OXP_SHORT[p][L()]).join('، ')}`);
+  if(pgCh.length) changes.push({b:'ox-public', added:[], removed:[], leadsAdded:[], leadsRemoved:[], pages:pgCh});
+  const doc={...D, leads:LD, oxPages:OP, mirrored:false, updatedAt:now, updatedBy:by, log:[...((S.access&&S.access.log)||[]), {at:now, by, changes}].slice(-50)};
   try{ await S.db.doc('access/departments').set(doc); }catch(e){ console.warn(e); toast(t('saveFail'), true); return; }
   if(!(await mirrorAccess(doc, before))){ toast(t('saveFail'), true); }
   try{ await S.db.doc('oxdir/people').set({emails:[...new Set(ACC_IDS.flatMap(k=>doc[k]||[]))], updatedAt:now}); }catch(e){ console.warn('oxdir', e); }
   doc.mirrored=true;
-  S.access=doc; S.accDraft=null; S.accLeadsDraft=null; S.mainKey=''; toast(t('accSaved')); resubscribe(); render();
+  S.access=doc; S.accDraft=null; S.accLeadsDraft=null; S.accOxpDraft=null; S.mainKey=''; toast(t('accSaved')); resubscribe(); render();
 }
 
 /* ---------- events for the department features ---------- */
@@ -3081,7 +3098,8 @@ document.addEventListener('click', async (ev)=>{
   else if(a==='acc-rm'){ accRm(el.dataset.b, +el.dataset.i); }
   else if(a==='acc-lead'){ accLead(el.dataset.b, +el.dataset.i); }
   else if(a==='acc-save'){ el.disabled=true; await accSave(); }
-  else if(a==='acc-reset'){ S.accDraft=null; S.accLeadsDraft=null; S.mainKey=''; render(); }
+  else if(a==='acc-reset'){ S.accDraft=null; S.accLeadsDraft=null; S.accOxpDraft=null; S.mainKey=''; render(); }
+  else if(a==='acc-oxp'){ accOxpToggle(el.dataset.e, el.dataset.p); }
 });
 document.addEventListener('submit', (ev)=>{ const f=ev.target.closest('form[data-acc]'); if(!f) return; ev.preventDefault(); accAdd(f.dataset.acc); });
 document.addEventListener('input', (ev)=>{
@@ -3953,7 +3971,7 @@ const OX_PAGES=[
    F('status','sel','Status','الحالة',{opts:{open:O('Open','مفتوحة'),progress:O('In progress','قيد المعالجة'),waiting:O('Waiting for another party','بانتظار طرف آخر'),resolved:O('Resolved','محلولة'),closed:O('Closed','مغلقة')},def:'open'}),
    F('resolved','date','Resolved on','تاريخ الحل'),F('adjust','check','Deduct the affected quantity from the item when closing','خصم الكمية المتأثرة من الصنف عند الإغلاق',{wide:1,mgr:1}),F('notes','area','Notes','ملاحظات',{wide:1})],
   cols:['code','title','itemId','itype','qtyAff','severity','owners','due','status']},
- {id:'emissue', icon:'overdue', prefix:'EMI', access:'opx', name:O('Excellence Management Issues Log','سجل مشكلات إدارة التميز'), desc:O('Excellence issues from raising to closure, by classification and department','مشكلات إدارة التميز من رفعها إلى إغلاقها، حسب التصنيف والإدارة'),
+ {id:'emissue', icon:'overdue', prefix:'EMI', access:'opx', publicCreate:true, createKeys:['raised','dept','title','depts','cls','rootCause','impact','freq','solution','notes'], name:O('Excellence Management Issues Log','سجل مشكلات إدارة التميز'), desc:O('Excellence issues from raising to closure, by classification and department','مشكلات إدارة التميز من رفعها إلى إغلاقها، حسب التصنيف والإدارة'),
   due:'due', closed:['closed'], closedKey:'closedOn', ownerKeys:[], views:['table','summary'], filters:['cls','status','impact','dept'],
   fields:[F('raised','date','Date raised','تاريخ الرفع'),F('dept','dept','Department raising it','الإدارة الرافعة'),F('title','text','Issue','المشكلة',{req:1,wide:1}),
    F('depts','depts','Departments involved','الإدارات المعنية',{wide:1}),F('cls','sel','Classification','التصنيف',{opts:EM_CLS,def:'sla'}),
@@ -3985,14 +4003,15 @@ const ACCESS_TAG={public:'publicPg'};
 /* who can see and do what (mirrors firestore.rules) */
 const oxMember=()=> isAdmin() || memberOf(OPX);
 const oxHR=()=> memberOf('human-capital');
+const oxGrant=(id)=> !!S.oxPublic && (S.oxGrantPages? S.oxGrantPages.includes(id) : OXP_DEFAULT.includes(id));
 function oxCanRead(id){ const p=oxPage(id); if(!p) return false;
   if(p.access==='tickets') return hasAnyAccess() || oxMember() || isCEO() || isAnalyst();
-  if(p.access==='public') return oxMember() || isCEO() || !!S.oxPublic;
+  if(p.access==='public') return oxMember() || isCEO() || oxGrant(id);
   if(p.access==='pissue') return oxMember() || isCEO() || oxHR();
-  if(p.access==='hubspot' || p.access==='opx') return oxMember() || isCEO();
+  if(p.access==='hubspot' || p.access==='opx') return oxMember() || isCEO() || (id==='emissue' && oxGrant(id));
   if(p.access==='internal') return oxMember() || oxHR();
   return false; }
-function oxCanManage(id){ const p=oxPage(id); if(!p || !oxCanRead(id)) return false; if(p.access==='tickets') return oxMember() || isCEO() || isAnalyst(); return p.access==='public' ? (oxMember()||isCEO()) : true; }
+function oxCanManage(id){ const p=oxPage(id); if(!p || !oxCanRead(id)) return false; if(p.access==='tickets') return oxMember() || isCEO() || isAnalyst(); if(p.id==='emissue') return oxMember()||isCEO(); return p.access==='public' ? (oxMember()||isCEO()) : true; }
 function oxCanCreate(id){ const p=oxPage(id); return oxCanManage(id) || (!!p && !!p.publicCreate && oxCanRead(id)); }
 function oxPages(){ return OX_PAGES.filter(p=>oxCanRead(p.id)); }
 const myMail=()=> lc(S.me.email);
