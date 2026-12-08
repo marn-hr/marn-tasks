@@ -119,7 +119,7 @@ else {
 </script>
 </head>
 <body>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Almarai:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Almarai:wght@400;700&family=Readex+Pro:wght@400;500;600;700&display=swap">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <style>
 /* Layout: a board rail on the start side, the working view in the centre, a detail drawer on the end side.
@@ -955,6 +955,109 @@ svg.fish .more{fill:var(--g5);font-size:12px;font-weight:700}
   .pgrid{grid-template-columns:1fr}
   .kbsearch{max-width:none}
 }
+/* ----- Human Capital calendar: the look of the department's shared 2027 calendar, kept as it is in both themes ----- */
+.calx{--cx-teal:#0E5E6F;--cx-navy:#14213D;--cx-line:#E5E7EB;--cx-soft:#EFF1F3;--cx-mute:#6B7280;--cx-dim:#9CA3AF;font-family:"Readex Pro",var(--font-arabic),system-ui,sans-serif;color:var(--cx-navy);color-scheme:light;line-height:1.5}
+.calx *{box-sizing:border-box}
+.cx-wrap{background:#F7F7F5;border-radius:18px;padding:26px 26px 30px;container-type:inline-size}
+.cx-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding-bottom:14px;border-bottom:2px solid var(--cx-navy)}
+.cx-head small{display:block;color:var(--cx-teal);font-size:13.5px;font-weight:500;margin-bottom:2px}
+.cx-head h2{margin:0;font-size:30px;line-height:1.3;font-weight:700;color:var(--cx-navy)}
+.cx-year{font-size:56px;line-height:1;font-weight:700;color:var(--cx-teal)}
+.cx-bar{display:flex;align-items:center;gap:10px;margin-top:18px;flex-wrap:wrap}
+.cx-sp{flex:1}
+.cx-nb{width:38px;height:38px;border-radius:10px;border:1px solid var(--cx-line);background:#fff;color:var(--cx-navy);font:inherit;font-size:20px;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0 0 3px}
+.cx-nb.t{width:auto;padding:0 14px;font-size:14.5px;font-weight:500}
+.cx-nb:hover{background:#F9FAFB}
+.cx-mo{font-size:21px;font-weight:700;min-width:124px;text-align:center}
+.cx-btn{height:42px;padding:0 18px;border-radius:12px;border:1px solid transparent;background:var(--cx-teal);color:#fff;font:inherit;font-size:15px;font-weight:600;cursor:pointer;white-space:nowrap}
+.cx-btn:hover{filter:brightness(1.08)}
+.cx-btn:disabled{opacity:.6;cursor:default}
+.cx-btn.red{background:#B42318}
+.cx-btn.ghost{background:#fff;color:var(--cx-navy);border-color:var(--cx-line);font-weight:500}
+.cx-btn.del{background:#fff;color:#B42318;border-color:#F3C9C5;font-weight:500}
+.cx-btn.del.ask{background:#B42318;color:#fff;border-color:#B42318}
+.cx-fs{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.cx-f{border:0;border-radius:999px;padding:7px 14px;font:inherit;font-size:13.5px;font-weight:600;line-height:1.35;cursor:pointer;transition:opacity .15s}
+.cx-f.off{opacity:.35}
+.cx-card{background:#fff;border:1px solid var(--cx-line);border-radius:16px}
+.cx-expc{margin-top:30px;padding:16px 18px;border-color:#F3D0CC}
+.cx-expc header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.cx-expc h3{margin:0;font-size:17px;font-weight:700;color:#7F1D1D}
+.cx-exps{display:flex;flex-wrap:wrap;gap:10px}
+.cx-exp{display:flex;align-items:center;justify-content:space-between;gap:14px;min-width:296px;padding:10px 12px;border:1px solid #ECECEC;border-radius:12px;background:#fff;font:inherit;color:inherit;cursor:pointer;text-align:start}
+.cx-exp b{display:block;font-size:15px;font-weight:600}
+.cx-exp small{display:block;font-size:12.5px;color:var(--cx-dim);margin-top:2px}
+.cx-left{background:#FBECD4;color:#72542D;border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}
+.cx-none{margin:0;font-size:14px;color:var(--cx-mute)}
+.cx-main{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:20px;margin-top:16px;align-items:start}
+.cx-grid{overflow:hidden}
+.cx-wd,.cx-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.cx-wd span{background:#F2F3F5;color:#4B5563;font-size:13.5px;font-weight:500;text-align:center;padding:11px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cx-c{min-height:112px;min-width:0;padding:8px 6px 7px;border-top:1px solid #EFEFEF;border-inline-start:1px solid #EFEFEF;background:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:stretch}
+.cx-c:nth-child(7n+1){border-inline-start:0}
+.cx-c.blank{background:#FAFAFA;cursor:default}
+.cx-c.hol{background:#E7F1EF}
+.cx-c.sel{box-shadow:inset 0 0 0 2px var(--cx-teal)}
+.cx-c:focus-visible,.cx-i:focus-visible,.cx-sug:focus-visible,.calx button:focus-visible{outline:2px solid var(--cx-navy);outline-offset:-2px}
+.cx-n{align-self:flex-start;min-width:22px;height:22px;line-height:22px;text-align:center;font-size:15px;font-weight:700;color:var(--cx-navy);border-radius:999px;margin-bottom:1px}
+.cx-c.wk .cx-n{color:var(--cx-dim);font-weight:600}
+.cx-c.today .cx-n{background:var(--cx-navy);color:#fff}
+.cx-e{display:block;margin-top:4px;padding:3px 7px;border-radius:5px;font-size:11.5px;font-weight:500;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cx-more{margin-top:3px;font-size:11.5px;color:var(--cx-mute)}
+.cx-side{padding:18px}
+.cx-side h3{margin:0;font-size:20px;font-weight:700;line-height:1.4}
+.cx-cnt{font-size:13px;color:var(--cx-dim);margin-top:4px}
+.cx-side .cx-btn{width:100%;margin:14px 0 12px}
+.cx-gap{height:12px}
+.cx-i{border-top:1px solid var(--cx-soft);padding:12px 0;cursor:pointer}
+.cx-it{display:flex;align-items:baseline;gap:9px;font-size:16px;font-weight:600;color:#1F2937;line-height:1.5}
+.cx-it i{flex:none;width:9px;height:9px;border-radius:50%;transform:translateY(-1px)}
+.cx-im{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px;padding-inline-start:18px}
+.cx-p{border-radius:999px;padding:2px 10px;font-size:12.5px;font-weight:700;line-height:1.6;white-space:nowrap}
+.cx-p.st-todo{background:#EEF0F2;color:#4A525E}
+.cx-p.st-doing{background:#DCE7F5;color:#1D4E89}
+.cx-p.st-done{background:#DDF0E6;color:#1E6B45}
+.cx-p.st-late{background:#FBE3E0;color:#B42318}
+.cx-note{font-size:12.5px;color:var(--cx-mute)}
+.cx-red{font-size:12.5px;font-weight:700;color:#B42318}
+.cx-sug{margin-top:10px;margin-inline-start:18px;background:#F3F8F5;border:1px solid #D5E7DB;border-radius:12px;padding:11px 14px;cursor:pointer}
+.cx-sug b{display:block;font-size:14px;font-weight:700;color:#1E6B45}
+.cx-sug p{margin:6px 0 0;font-size:13.5px;color:#374151;line-height:1.7}
+.cx-empty{border-top:1px solid var(--cx-soft);padding:16px 0 4px;font-size:14px;color:var(--cx-mute)}
+.cx-leg{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:14px;font-size:12.5px;color:var(--cx-mute)}
+.cx-leg span{display:inline-flex;align-items:center;gap:6px}
+.cx-leg i{width:14px;height:14px;border-radius:4px;background:#F1F3F4}
+.cx-leg i.h{background:#E6F1F0;border:1px solid #CADFDD}
+.cx-help{margin:12px 0 0;font-size:13px;line-height:1.9;color:var(--cx-dim)}
+.cx-ov{position:fixed;inset:0;z-index:400;background:rgba(20,33,61,.45);display:flex;align-items:center;justify-content:center;padding:16px}
+.cx-dlg{width:min(480px,100%);max-height:calc(100vh - 32px);overflow:auto;background:#fff;border-radius:18px;padding:22px 22px 26px;box-shadow:0 20px 60px rgba(20,33,61,.25)}
+.cx-dlg h3{margin:0 0 2px;font-size:20px;font-weight:700}
+.cx-dlg label{display:block;font-size:12.5px;color:var(--cx-mute);margin:12px 0 5px}
+.cx-dlg input,.cx-dlg select,.cx-dlg textarea{display:block;width:100%;height:44px;border:1px solid #D8DDE4;border-radius:12px;background:#fff;color:var(--cx-navy);font:inherit;font-size:15px;padding:0 12px;outline:0}
+.cx-dlg textarea{height:auto;min-height:70px;padding:10px 12px;resize:vertical;line-height:1.6}
+.cx-dlg input:focus,.cx-dlg select:focus,.cx-dlg textarea:focus{border-color:var(--cx-navy);box-shadow:0 0 0 1px var(--cx-navy)}
+.cx-dlg .bad{border-color:#B42318;box-shadow:0 0 0 1px #B42318}
+.cx-dlg :disabled{background:#F9FAFB;color:var(--cx-mute)}
+.cx-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cx-acts{display:flex;align-items:center;gap:8px;margin-top:20px}
+@container (max-width:940px){
+  .cx-main{grid-template-columns:minmax(0,1fr) 268px;gap:12px}
+  .cx-side{padding:14px}
+  .cx-it{font-size:15px}
+  .cx-c{min-height:98px;padding:6px 4px}
+  .cx-e{font-size:10.5px;padding:2px 5px}
+  .cx-wd span{font-size:12px;padding:10px 2px}
+  .cx-head h2{font-size:26px}
+  .cx-year{font-size:46px}
+}
+@container (max-width:700px){
+  .cx-main{grid-template-columns:minmax(0,1fr)}
+  .cx-exp{min-width:0;width:100%}
+  .cx-head h2{font-size:22px}
+  .cx-year{font-size:36px}
+}
+@media (max-width:1300px){ .cx-wrap{padding:18px 14px 22px} }
+@media (max-width:700px){ .cx-wrap{padding:16px 12px 20px;border-radius:12px} }
 @media print{
   .topbar,.rail,#idbar,.vhead .actions,.vhead .back,.sectabs,.pviewbar .tabs,.toasts,#drawerhost{display:none!important}
   #app,.shell,.main{display:block!important;height:auto!important;overflow:visible!important;padding:0!important}
@@ -2520,7 +2623,7 @@ function resubscribe(){
   for(const [b,sub] of [...SUBS]){
     if(want.get(b)===sub.tag) continue;
     sub.uns.forEach(u=>{ try{ u&&u(); }catch(e){} }); SUBS.delete(b); changed=true;
-    if(!want.has(b)){ rawByBoard.delete(b); rawRepByBoard.delete(b); rawItemsByBoard.delete(b); S.logs.delete(b); delete S.keys[b]; forgetKey(b); }
+    if(!want.has(b)){ rawByBoard.delete(b); rawRepByBoard.delete(b); rawItemsByBoard.delete(b); rawCalByBoard.delete(b); S.logs.delete(b); delete S.keys[b]; forgetKey(b); }
   }
   for(const [b,tag] of want){
     if(SUBS.has(b)) continue;
@@ -2528,6 +2631,7 @@ function resubscribe(){
     uns.push(db.collection('tasks').where('board','==',b).onSnapshot(snap=> ingestBoard(b, snap), err=>{ console.warn('tasks', b, err); if(!retrySub(b)){ rawByBoard.set(b, new Map()); S.tasksLoaded=true; S.connecting=false; render(); } }));
     uns.push(db.collection('reports').where('board','==',b).onSnapshot(snap=> ingestReports(b, snap), err=>{ console.warn('reports', b, err); retrySub(b); }));
     if(DEPT_FEATURES[b]) uns.push(db.collection('items').where('board','==',b).onSnapshot(snap=> ingestItems(b, snap), err=>{ console.warn('items', b, err); retrySub(b); }));
+    if(hasCal(b)) uns.push(db.collection('cal').where('board','==',b).onSnapshot(snap=> ingestCal(b, snap), err=>{ console.warn('cal', b, err); }));
     if(tag==='m') uns.push(db.doc('settings/'+b).onSnapshot(snap=>{ S.lockSettings[b] = snap.exists? snap.data(): null; S.lockLoaded[b]=true; render(); }, err=>{ console.warn('settings', b, err); S.lockLoaded[b]=true; render(); }));
     else S.lockLoaded[b]=true;
     uns.push(db.collection('deptlogs/'+b+'/items').recent('at', 300).onSnapshot(snap=>{ S.logs.set(b, snap.docs.filter(d=>d.exists).map(d=>({id:d.id, ...d.data()}))); render(); }, err=> console.warn('log', b, err)));
@@ -2554,7 +2658,7 @@ function rebuildRaw(){ const out=new Map(); for(const [b,m] of rawByBoard){ if(!
 async function ingestReports(b, snap){ const m=new Map(); snap.docs.forEach(d=>{ if(d.exists) m.set(d.id, d.data()); }); rawRepByBoard.set(b, m); await rebuildReports(); render(); }
 async function repFromStored(id, data){ const r={id, ...data, c:{}}; if(data.enc){ const key=keyOf(data.board); if(key){ try{ r.c=await decryptObj(data.enc, key); }catch(e){ r.locked=true; } } else r.locked=true; } delete r.enc; return r; }
 async function rebuildReports(){ const out=new Map(); for(const [b,m] of rawRepByBoard){ if(!SUBS.has(b)) continue; for(const [id,d] of m) out.set(id, await repFromStored(id, d)); } S.reports=out; }
-async function rebuildAll(){ await rebuildTasks(); await rebuildReports(); await rebuildItems(); }
+async function rebuildAll(){ await rebuildTasks(); await rebuildReports(); await rebuildItems(); await rebuildCal(); }
 
 /* ---------- keys ---------- */
 async function syncCeoKey(b){
@@ -2606,8 +2710,8 @@ function logListHTML(items, showDept){
 
 /* ---------- department page: sections ---------- */
 function secTabsHTML(){
-  const b=S.board, lab={weekly:t('secWeekly'), monthly:t('secMonthly'), tasks:t('secTasks'), faq:t('secFaq'), process:t('secProcess'), issue:t('secIssue'), log:t('secLog')};
-  return `<nav class="sectabs" role="tablist" aria-label="${esc(t('sections'))}">${sectionsFor(b).map(s=>`<button type="button" role="tab" aria-selected="${S.section===s}" class="${S.section===s?'on':''}" data-action="sec" data-sec="${s}">${SICON[s]}<span>${esc(lab[s])}</span>${s==='log'?'':`<span class="n num" data-cnt="${s}"></span>`}</button>`).join('')}</nav>`;
+  const b=S.board, lab={weekly:t('secWeekly'), monthly:t('secMonthly'), tasks:t('secTasks'), faq:t('secFaq'), process:t('secProcess'), issue:t('secIssue'), log:t('secLog'), cal:calt('sec')};
+  return `<nav class="sectabs" role="tablist" aria-label="${esc(t('sections'))}">${sectionsFor(b).map(s=>`<button type="button" role="tab" aria-selected="${S.section===s}" class="${S.section===s?'on':''}" data-action="sec" data-sec="${s}">${SICON[s]}<span>${esc(lab[s])}</span>${(s==='log'||s==='cal')?'':`<span class="n num" data-cnt="${s}"></span>`}</button>`).join('')}</nav>`;
 }
 function refreshSecCounts(){
   const b=S.board; if(S.view!=='board' || !b) return;
@@ -2615,6 +2719,7 @@ function refreshSecCounts(){
   document.querySelectorAll('.sectabs [data-cnt]').forEach(el=>{ el.textContent = n[el.dataset.cnt] ? n[el.dataset.cnt] : ''; });
 }
 function deptHeadHTML(){
+  if(S.section==='cal') return calHeadHTML();
   if(S.section==='faq') return faqHeadHTML();
   if(S.section==='process') return procHeadHTML();
   if(S.section==='issue') return issHeadHTML();
@@ -2627,7 +2732,8 @@ function deptHeadHTML(){
 }
 function renderDeptBody(){
   const body=$('#body'); if(!body) return; const b=S.board;
-  if(S.section==='log') body.innerHTML = logListHTML(S.logs.get(b)||[], false);
+  if(S.section==='cal') calRenderBody(body);
+  else if(S.section==='log') body.innerHTML = logListHTML(S.logs.get(b)||[], false);
   else if(S.section==='faq') body.innerHTML = faqBodyHTML();
   else if(S.section==='process') body.innerHTML = procBodyHTML();
   else if(S.section==='issue') body.innerHTML = issBodyHTML();
@@ -3124,7 +3230,7 @@ const DEPT_FEATURES = { 'customer-experience': ['faq','process','issue'] };
 const DEPT_CODE = { 'human-capital':'HC', 'customer-experience':'CX', 'grc-legal':'GRC', 'operational-excellence':'OPX' };
 const KB_SECTIONS = ['faq','process','issue'];
 const feat = (b,f)=> (DEPT_FEATURES[b]||[]).includes(f);
-function sectionsFor(b){ return SECTIONS.filter(s=> !KB_SECTIONS.includes(s) || feat(b,s)); }
+function sectionsFor(b){ const l=SECTIONS.filter(s=> !KB_SECTIONS.includes(s) || feat(b,s)); if(hasCal(b)) l.splice(l.indexOf('tasks')+1, 0, 'cal'); return l; }
 function isLead(b){ return Array.isArray(S.myLeads) && S.myLeads.includes(b); }
 const REVIEW_DAYS = 90;
 const SEV_KEYS = ['critical','high','medium','low'];
@@ -4445,13 +4551,216 @@ document.addEventListener('input', (ev)=>{
 });
 document.addEventListener('keydown', (ev)=>{ if(ev.key==='Enter' && ev.target.id==='ox-owners'){ ev.preventDefault(); oxAddOwner(ev.target.value); } if(ev.key==='Escape' && S.oxDrawer){ S.oxDrawer=null; oxRenderDrawer(); } });
 
+/* ---------- Human Capital calendar (8 December 2026) ----------
+   A month calendar on the Human Capital department page, rebuilt from the department's shared 2027 calendar: events by
+   category with a status, an owner, notes and a "what shall we do?" suggestion; category filters; a panel for the selected
+   day; and the upcoming expiry dates with a countdown. Events live in the "cal" collection, one document per event,
+   encrypted with the department password like the tasks. */
+const CAL_BOARDS=['human-capital'];
+const hasCal=(b)=> CAL_BOARDS.includes(b);
+const CAL_CATS=[   // key, name, background, text
+  ['holiday',O('Official holiday','إجازة رسمية'),'#0E5E6F','#FFFFFF'],
+  ['gosi',O('Social insurance','تأمينات'),'#DCE7F5','#1D4E89'],
+  ['payroll',O('Payroll','رواتب'),'#F6E0C8','#8A4B0F'],
+  ['reports',O('Reports','تقارير'),'#F6EBC4','#6B5310'],
+  ['compliance',O('Compliance','امتثال'),'#E7E9EC','#3C4450'],
+  ['performance',O('Performance','أداء'),'#ECE4F5','#5B3A86'],
+  ['training',O('Training and development','تدريب وتطوير'),'#DDF0E6','#1E6B45'],
+  ['hiring',O('Hiring','توظيف'),'#F5E3EF','#86306A'],
+  ['engagement',O('Engagement and culture','ارتباط وثقافة'),'#F6E4E6','#8E2B49'],
+  ['comp',O('Compensation','تعويضات'),'#F1EFE3','#5E5A1F'],
+  ['leave',O('Leave','إجازات'),'#DCEBEA','#0E4A57'],
+  ['celebration',O('Celebration','احتفالية'),'#1E6B45','#FFFFFF'],
+  ['occasion',O('Public occasions','مناسبات عامة'),'#4C2F8F','#FFFFFF'],
+  ['thursday',O('Marn Thursday','خميس مرن'),'#C2410C','#FFFFFF'],
+  ['expiry',O('Expiry dates','تواريخ الانتهاء'),'#B42318','#FFFFFF']
+];
+const CAL_ST=[['todo',O('Not started','لم يبدأ')],['doing',O('In progress','قيد التنفيذ')],['done',O('Completed','مكتمل')],['late',O('Late','متأخر')]];
+const CAL_T={
+  ar:{ sec:'التقويم', org:'إدارة رأس المال البشري · شركة أعمال مرن', title:'تقويم رأس المال البشري', today:'اليوم', add:'إضافة موعد', addDay:'إضافة موعد في هذا اليوم',
+    expTitle:'تواريخ الانتهاء القادمة', addExp:'إضافة تاريخ انتهاء', noExp:'لا توجد تواريخ انتهاء قادمة.', left:(n)=> n===0? 'اليوم' : `باقي ${n} يوم`,
+    none:'لا توجد مواعيد', count:(n)=>`${n} مواعيد`, empty:'لا يوجد شيء في هذا اليوم.', legHol:'يوم إجازة رسمية', legWk:'الجمعة والسبت بخط رمادي',
+    help:'اضغط على أي يوم لعرض مواعيده، واضغط على أي موعد لتعديله أو تغيير حالته أو حذفه. المناسبات والاحتفاليات تحتها خيار "وش بنسوي؟" لعرض المقترح. التعديلات تُحفَظ تلقائيًا ويراها كل من يفتح التقويم. تواريخ رمضان والعيدين تقديرية حسب تقويم أم القرى.',
+    sug:'وش بنسوي؟ عرض المقترح', more:(n)=>`+${n} أخرى`, dlgAdd:'إضافة موعد', dlgEdit:'تعديل موعد', dlgExp:'إضافة تاريخ انتهاء', fTitle:'النشاط', fDate:'التاريخ', fStatus:'الحالة',
+    fCat:'التصنيف', fOwner:'المسؤول', fNotes:'ملاحظات', fSug:'المقترح (وش بنسوي؟)', sugPh:'اكتب كل فكرة في سطر', save:'حفظ', cancel:'إلغاء', del:'حذف', delAsk:'تأكيد الحذف', expPre:'انتهاء ',
+    prev:'الشهر السابق', next:'الشهر التالي', filters:'التصنيفات',
+    wd:['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],
+    mo:['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'] },
+  en:{ sec:'Calendar', org:'Human Capital department · Marn', title:'Human Capital calendar', today:'Today', add:'Add event', addDay:'Add an event on this day',
+    expTitle:'Upcoming expiry dates', addExp:'Add expiry date', noExp:'No upcoming expiry dates.', left:(n)=> n===0? 'Today' : n===1? '1 day left' : `${n} days left`,
+    none:'No events', count:(n)=> n===1? '1 event' : `${n} events`, empty:'Nothing on this day.', legHol:'Official holiday', legWk:'Friday and Saturday in grey',
+    help:'Click any day to see its events, and click any event to edit it, change its status or delete it. Occasions and celebrations carry a "what shall we do?" option that shows the suggestion. Changes are saved automatically and everyone who opens the calendar sees them. The dates of Ramadan and the two Eids are estimates from the Umm al-Qura calendar.',
+    sug:'What shall we do? Show the suggestion', more:(n)=>`+${n} more`, dlgAdd:'Add event', dlgEdit:'Edit event', dlgExp:'Add expiry date', fTitle:'Activity', fDate:'Date', fStatus:'Status',
+    fCat:'Category', fOwner:'Owner', fNotes:'Notes', fSug:'Suggestion (what shall we do?)', sugPh:'One idea per line', save:'Save', cancel:'Cancel', del:'Delete', delAsk:'Confirm delete', expPre:'Expiry of ',
+    prev:'Previous month', next:'Next month', filters:'Categories',
+    wd:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],
+    mo:['January','February','March','April','May','June','July','August','September','October','November','December'] }
+};
+const calt=(k)=> CAL_T[L()][k] ?? CAL_T.en[k] ?? k;
+SICON.cal = IC('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>');
+S.cal=new Map(); S.calUI={y:2027, m:0, sel:'2027-01-01', off:{}, open:{}, dlg:null, init:false};
+
+/* ----- storage: one encrypted document per event ----- */
+const rawCalByBoard=new Map(), calSeen=new Map();
+async function ingestCal(b, snap){ const m=new Map(); snap.docs.forEach(d=>{ if(d.exists) m.set(d.id, d.data()); }); rawCalByBoard.set(b, m); await rebuildCal(); calRefresh(); }
+async function rebuildCal(){
+  const out=new Map();
+  for(const [b,m] of rawCalByBoard){ if(!SUBS.has(b)) continue; const key=keyOf(b); if(!key) continue;
+    for(const [id,d] of m){ if(!d.enc) continue; let hit=calSeen.get(id);
+      if(!hit || hit.enc!==d.enc || hit.key!==key){ try{ hit={enc:d.enc, key, c:await decryptObj(d.enc, key)}; calSeen.set(id, hit); }catch(e){ continue; } }
+      out.set(id, {...hit.c, id, board:b, ord:d.ord||0}); } }
+  S.cal=out;
+}
+async function saveCal(ev){
+  const b=ev.board, key=keyOf(b); if(!key || !hasCal(b)){ toast(t('saveFail'), true); return null; }
+  const now=new Date().toISOString(), id=ev.id || S.db.collection('cal').doc().id, prev=(rawCalByBoard.get(b)||new Map()).get(id)||{};
+  const c={t:String(ev.t||''), d:ev.d, st:CAL_ST.some(s=>s[0]===ev.st)? ev.st : 'todo', c:CAL_CATS.some(x=>x[0]===ev.c)? ev.c : 'reports', o:String(ev.o||''), n:String(ev.n||''), s:String(ev.s||'')};
+  if(ev.e && ev.e>ev.d) c.e=ev.e;
+  const stored={board:b, ord:Number(ev.ord ?? prev.ord) || Date.now(), createdAt:prev.createdAt||now, createdBy:prev.createdBy||S.me.id||null, updatedAt:now, updatedBy:S.me.id||null, enc:await encryptObj(c, key)};
+  try{ await S.db.collection('cal').doc(id).set(stored); }catch(e){ console.warn('cal', e); toast(t('saveFail'), true); return null; }
+  const m=rawCalByBoard.get(b) || rawCalByBoard.set(b, new Map()).get(b); m.set(id, stored); calSeen.set(id, {enc:stored.enc, key, c});
+  S.cal.set(id, {...c, id, board:b, ord:stored.ord});
+  return id;
+}
+async function removeCal(id){ const r=S.cal.get(id); try{ await S.db.collection('cal').doc(id).delete(); }catch(e){ console.warn('cal delete', e); toast(t('saveFail'), true); return false; } S.cal.delete(id); calSeen.delete(id); const m=r && rawCalByBoard.get(r.board); if(m) m.delete(id); return true; }
+// First load of a year of events (run once by an administrator): a list of {d,t,c,st,o,n,s,e,ord}.
+async function calImport(list, force){
+  const b=S.board; if(!hasCal(b) || !keyOf(b) || !canWrite()) return 'locked';
+  if(!force && [...S.cal.values()].some(e=>e.board===b)) return 'not empty';
+  let n=0; for(let i=0; i<list.length; i+=20){ const r=await Promise.all(list.slice(i,i+20).map(e=> saveCal({...e, id:null, board:b}))); n+=r.filter(Boolean).length; }
+  calRefresh(); return n;
+}
+window.__marnCalImport=calImport;
+
+/* ----- dates and lookups ----- */
+const calISO=(y,m,d)=> `${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+function calLong(iso){ const d=parseISO(iso); return d? `${calt('wd')[d.getDay()]} ${d.getDate()} ${calt('mo')[d.getMonth()]} ${d.getFullYear()}` : ''; }
+const calCat=(k)=> CAL_CATS.find(c=>c[0]===k) || CAL_CATS[3];
+const calDot=(c)=> c[3]==='#FFFFFF'? c[2] : c[3];
+function calAll(){ return [...S.cal.values()].filter(e=> e.board===S.board && parseISO(e.d)); }
+function calIndex(){
+  const U=S.calUI, by=new Map(), hol=new Set();
+  for(const e of calAll()){
+    if(e.c==='holiday'){ const a=parseISO(e.d); let z=parseISO(e.e)||a; if(z<a) z=a; for(let x=a, i=0; x<=z && i<45; x=addDays(x,1), i++) hol.add(toISO(x)); }
+    if(U.off[e.c]) continue;
+    if(!by.has(e.d)) by.set(e.d, []); by.get(e.d).push(e);
+  }
+  for(const l of by.values()) l.sort((a,b)=> (a.ord||0)-(b.ord||0));
+  return {by, hol};
+}
+function calInit(){ const U=S.calUI; if(U.init) return; U.init=true; const iso=todayISO(), d=parseISO(iso); if(d.getFullYear()>=2027){ U.y=d.getFullYear(); U.m=d.getMonth(); U.sel=iso; } }
+
+/* ----- the page ----- */
+function calHeadHTML(){
+  const b=S.board, lockBtn = keyOf(b) && memberOf(b) ? `<button class="btn" data-action="lock" type="button">${esc(t('lock'))}</button>` : '';
+  return `<div class="vhead"><h1>${esc(boardName(b))}</h1><div class="actions">${lockBtn}</div></div>${secTabsHTML()}`;
+}
+function calRenderBody(body){
+  calInit();
+  const U=S.calUI, X=calIndex(), ro=!canWrite(), today=todayISO();
+  const filters=CAL_CATS.map(c=>`<button type="button" class="cx-f${U.off[c[0]]?' off':''}" data-action="cal-filter" data-c="${c[0]}" aria-pressed="${!U.off[c[0]]}" style="background:${c[2]};color:${c[3]}">${esc(optL(c[1]))}</button>`).join('');
+  const exp=calAll().filter(e=> e.c==='expiry' && e.d>=today).sort((a,b)=> a.d<b.d? -1 : a.d>b.d? 1 : (a.ord||0)-(b.ord||0));
+  const expHTML= exp.length? exp.map(e=>`<button type="button" class="cx-exp" data-action="cal-go" data-d="${e.d}"><span><b dir="auto">${esc(e.t)}</b><small>${esc(calLong(e.d))}</small></span><span class="cx-left">${esc(calt('left')(daysBetween(today, e.d)))}</span></button>`).join('') : `<p class="cx-none">${esc(calt('noExp'))}</p>`;
+  const lead=new Date(U.y, U.m, 1).getDay(), dim=new Date(U.y, U.m+1, 0).getDate(), cells=[];
+  for(let i=0; i<lead; i++) cells.push('<div class="cx-c blank"></div>');
+  for(let d=1; d<=dim; d++){
+    const iso=calISO(U.y, U.m, d), dow=(lead+d-1)%7, l=X.by.get(iso)||[];
+    const evs=l.slice(0,3).map(e=>{ const c=calCat(e.c); return `<span class="cx-e" dir="auto" style="background:${c[2]};color:${c[3]}">${esc(e.t)}</span>`; }).join('') + (l.length>3? `<span class="cx-more">${esc(calt('more')(l.length-3))}</span>` : '');
+    cells.push(`<div class="cx-c${X.hol.has(iso)?' hol':''}${iso===U.sel?' sel':''}${iso===today?' today':''}${dow>=5?' wk':''}" role="button" tabindex="0" aria-label="${esc(calLong(iso))}" data-action="cal-day" data-d="${iso}"><span class="cx-n">${d}</span>${evs}</div>`);
+  }
+  while(cells.length%7) cells.push('<div class="cx-c blank"></div>');
+  const dl=X.by.get(U.sel)||[];
+  const items=dl.map(e=>{
+    const c=calCat(e.c), st=CAL_ST.find(s=>s[0]===e.st)||CAL_ST[0], lines=String(e.s||'').split('\n').map(x=>x.trim()).filter(Boolean);
+    const left=(e.c==='expiry' && e.d>=today)? `<span class="cx-red">${esc(calt('left')(daysBetween(today, e.d)))}</span>` : '';
+    const sug= lines.length? `<div class="cx-sug" role="button" tabindex="0" aria-expanded="${!!U.open[e.id]}" data-action="cal-sug" data-id="${esc(e.id)}"><b>${esc(calt('sug'))}</b>${U.open[e.id]? lines.map(x=> `<p dir="auto">${/[:：]$/.test(x)? '' : '• '}${esc(x)}</p>`).join('') : ''}</div>` : '';
+    return `<div class="cx-i" role="button" tabindex="0" data-action="cal-ev" data-id="${esc(e.id)}"><div class="cx-it"><i style="background:${calDot(c)}"></i><span dir="auto">${esc(e.t)}</span></div><div class="cx-im"><span class="cx-p" style="background:${c[2]};color:${c[3]}">${esc(optL(c[1]))}</span><span class="cx-p st-${st[0]}">${esc(optL(st[1]))}</span>${left}${e.o? `<span class="cx-note">${esc(calt('fOwner'))}: ${esc(e.o)}</span>` : ''}${e.n? `<span class="cx-note" dir="auto">${esc(e.n)}</span>` : ''}</div>${sug}</div>`;
+  }).join('');
+  body.innerHTML=`<div class="calx cx-wrap">
+    <header class="cx-head"><div><small>${esc(calt('org'))}</small><h2>${esc(calt('title'))}</h2></div><div class="cx-year num">${U.y}</div></header>
+    <div class="cx-bar"><button type="button" class="cx-nb" data-action="cal-prev" aria-label="${esc(calt('prev'))}">‹</button><div class="cx-mo num" aria-live="polite">${esc(calt('mo')[U.m])} ${U.y}</div><button type="button" class="cx-nb" data-action="cal-next" aria-label="${esc(calt('next'))}">›</button><button type="button" class="cx-nb t" data-action="cal-today">${esc(calt('today'))}</button><span class="cx-sp"></span>${ro? '' : `<button type="button" class="cx-btn" data-action="cal-add">+ ${esc(calt('add'))}</button>`}</div>
+    <div class="cx-fs" role="group" aria-label="${esc(calt('filters'))}">${filters}</div>
+    <section class="cx-card cx-expc"><header><h3>${esc(calt('expTitle'))}</h3>${ro? '' : `<button type="button" class="cx-btn red" data-action="cal-addexp">+ ${esc(calt('addExp'))}</button>`}</header><div class="cx-exps">${expHTML}</div></section>
+    <div class="cx-main">
+      <section class="cx-card cx-grid"><div class="cx-wd">${calt('wd').map(w=>`<span>${esc(w)}</span>`).join('')}</div><div class="cx-days">${cells.join('')}</div></section>
+      <aside class="cx-card cx-side"><h3 class="num">${esc(calLong(U.sel))}</h3><div class="cx-cnt num">${esc(dl.length? calt('count')(dl.length) : calt('none'))}</div>
+        ${ro? '<div class="cx-gap"></div>' : `<button type="button" class="cx-btn" data-action="cal-add">+ ${esc(calt('addDay'))}</button>`}
+        ${items || `<div class="cx-empty">${esc(calt('empty'))}</div>`}
+        <div class="cx-leg"><span><i class="h"></i>${esc(calt('legHol'))}</span><span><i></i>${esc(calt('legWk'))}</span></div>
+        <p class="cx-help">${esc(calt('help'))}</p></aside>
+    </div></div>`;
+}
+function calRefresh(){ const body=$('#body'); if(body && S.view==='board' && S.section==='cal' && hasCal(S.board)) calRenderBody(body); }
+function calMove(n){ const U=S.calUI, d=new Date(U.y, U.m+n, 1); U.y=d.getFullYear(); U.m=d.getMonth(); U.sel=calISO(U.y, U.m, 1); calRefresh(); }
+function calGo(iso){ const U=S.calUI, d=parseISO(iso); if(!d) return; U.y=d.getFullYear(); U.m=d.getMonth(); U.sel=iso; calRefresh(); }
+
+/* ----- the event form ----- */
+function calOpen(id, preset){
+  const U=S.calUI;
+  if(id){ const e=S.cal.get(id); if(!e) return; U.dlg={id, mode:'edit', confirm:false, draft:{t:e.t||'', d:e.d, st:e.st||'todo', c:e.c, o:e.o||'', n:e.n||'', s:e.s||''}}; }
+  else { if(!canWrite()) return; const x=preset==='expiry'; U.dlg={id:null, mode:x?'exp':'add', confirm:false, draft:{t:x? calt('expPre') : '', d:U.sel, st:'todo', c:x?'expiry':'reports', o:'', n:'', s:''}}; }
+  calDlgRender();
+  setTimeout(()=>{ const el=$('#cx-t'); if(el && !el.disabled){ el.focus(); try{ el.setSelectionRange(el.value.length, el.value.length); }catch(e){} } }, 30);
+}
+function calClose(){ S.calUI.dlg=null; calDlgRender(); }
+function calDlgRender(){
+  let host=$('#calhost'); const D=S.calUI.dlg;
+  if(!D){ if(host) host.innerHTML=''; return; }
+  if(!host){ host=document.createElement('div'); host.id='calhost'; document.getElementById('app').appendChild(host); }
+  const x=D.draft, ro=!canWrite(), dis=ro?'disabled':'', title=calt(D.mode==='edit'?'dlgEdit' : D.mode==='exp'?'dlgExp' : 'dlgAdd');
+  host.innerHTML=`<div class="calx cx-ov" data-action="cal-ov"><div class="cx-dlg" role="dialog" aria-modal="true" aria-labelledby="cx-h">
+    <h3 id="cx-h">${esc(title)}</h3>
+    <label for="cx-t">${esc(calt('fTitle'))}</label><input id="cx-t" dir="auto" data-cf="t" value="${esc(x.t)}" maxlength="200" autocomplete="off" ${dis}>
+    <div class="cx-2"><div><label for="cx-d">${esc(calt('fDate'))}</label><input id="cx-d" type="date" data-cf="d" value="${esc(x.d)}" ${dis}></div>
+      <div><label for="cx-st">${esc(calt('fStatus'))}</label><select id="cx-st" data-cf="st" ${dis}>${CAL_ST.map(s=>`<option value="${s[0]}" ${x.st===s[0]?'selected':''}>${esc(optL(s[1]))}</option>`).join('')}</select></div></div>
+    <div class="cx-2"><div><label for="cx-c">${esc(calt('fCat'))}</label><select id="cx-c" data-cf="c" ${dis}>${CAL_CATS.map(c=>`<option value="${c[0]}" ${x.c===c[0]?'selected':''}>${esc(optL(c[1]))}</option>`).join('')}</select></div>
+      <div><label for="cx-o">${esc(calt('fOwner'))}</label><input id="cx-o" dir="auto" data-cf="o" value="${esc(x.o)}" maxlength="120" autocomplete="off" ${dis}></div></div>
+    <label for="cx-n">${esc(calt('fNotes'))}</label><textarea id="cx-n" dir="auto" data-cf="n" rows="2" maxlength="2000" ${dis}>${esc(x.n)}</textarea>
+    <label for="cx-s">${esc(calt('fSug'))}</label><textarea id="cx-s" dir="auto" data-cf="s" rows="2" maxlength="4000" placeholder="${esc(calt('sugPh'))}" ${dis}>${esc(x.s)}</textarea>
+    <div class="cx-acts">${ro? '' : `<button type="button" class="cx-btn" data-action="cal-save">${esc(calt('save'))}</button>`}<button type="button" class="cx-btn ghost" data-action="cal-cancel">${esc(calt('cancel'))}</button><span class="cx-sp"></span>${(D.id && !ro)? `<button type="button" class="cx-btn del${D.confirm?' ask':''}" data-action="cal-del">${esc(calt(D.confirm?'delAsk':'del'))}</button>` : ''}</div>
+  </div></div>`;
+}
+async function calSave(){
+  const U=S.calUI, D=U.dlg; if(!D || !canWrite()) return false;
+  const x=D.draft; x.t=String(x.t||'').trim();
+  if(!x.t || !parseISO(x.d)){ const el=$(!x.t? '#cx-t' : '#cx-d'); if(el){ el.classList.add('bad'); el.focus(); } return false; }
+  const prev=D.id? S.cal.get(D.id) : null, ev={...(prev||{}), ...x, id:D.id, board:S.board};
+  if(prev && prev.e){ const span=daysBetween(prev.d, prev.e); ev.e= span>0? toISO(addDays(parseISO(x.d), span)) : ''; }
+  const id=await saveCal(ev); if(!id) return false;
+  U.dlg=null; calDlgRender(); calGo(x.d); return true;
+}
+
+/* ----- events ----- */
+document.addEventListener('click', async (ev)=>{
+  const el=ev.target.closest('[data-action]'); if(!el) return; const a=el.dataset.action; if(a.slice(0,4)!=='cal-') return; const U=S.calUI;
+  if(a==='cal-prev') calMove(-1);
+  else if(a==='cal-next') calMove(1);
+  else if(a==='cal-today') calGo(todayISO());
+  else if(a==='cal-filter'){ U.off[el.dataset.c]=!U.off[el.dataset.c]; calRefresh(); }
+  else if(a==='cal-day'){ U.sel=el.dataset.d; calRefresh(); }
+  else if(a==='cal-go') calGo(el.dataset.d);
+  else if(a==='cal-sug'){ U.open[el.dataset.id]=!U.open[el.dataset.id]; calRefresh(); }
+  else if(a==='cal-ev') calOpen(el.dataset.id);
+  else if(a==='cal-add') calOpen(null);
+  else if(a==='cal-addexp') calOpen(null, 'expiry');
+  else if(a==='cal-ov'){ if(ev.target===el) calClose(); }
+  else if(a==='cal-cancel') calClose();
+  else if(a==='cal-save'){ el.disabled=true; if(!(await calSave())) el.disabled=false; }
+  else if(a==='cal-del'){ const D=U.dlg; if(!D || !D.id || !canWrite()) return; if(!D.confirm){ D.confirm=true; calDlgRender(); return; } el.disabled=true; if(await removeCal(D.id)){ calClose(); calRefresh(); } else el.disabled=false; }
+});
+document.addEventListener('input', (ev)=>{ const el=ev.target, D=S.calUI.dlg; if(!D || !el.dataset || !el.dataset.cf || !el.closest('#calhost')) return; D.draft[el.dataset.cf]=el.value; el.classList.remove('bad'); });
+document.addEventListener('keydown', (ev)=>{
+  if(ev.key==='Escape' && S.calUI.dlg){ calClose(); return; }
+  if((ev.key==='Enter' || ev.key===' ') && ev.target.matches && ev.target.matches('.calx [role="button"][data-action^="cal-"]')){ ev.preventDefault(); ev.target.click(); }
+});
+
 /* ---------- boot ---------- */
 async function boot(){
   try{ const l=localStorage.getItem('marn.lang'); if(l==='en'||l==='ar') S.lang=l; }catch(e){}
   try{ const v=localStorage.getItem('marn.bview'); if(['table','kanban','timeline','matrix'].includes(v)) S.boardView=v; }catch(e){}
   const hash=(location.hash||'').replace('#','');
   const [h1,h2]=hash.split('/');
-  if(['home','ceo','access','mine','overdue','activity'].includes(h1)) S.view=h1; else if(BOARDS.some(b=>b.id===h1)){ S.view='board'; S.board=h1; if(SECTIONS.includes(h2)) S.section=h2; } else if(h1==='ox' && oxPage(h2)){ S.view='ox'; S.oxPage=h2; }
+  if(['home','ceo','access','mine','overdue','activity'].includes(h1)) S.view=h1; else if(BOARDS.some(b=>b.id===h1)){ S.view='board'; S.board=h1; if(SECTIONS.includes(h2) || (h2==='cal' && hasCal(h1))) S.section=h2; } else if(h1==='ox' && oxPage(h2)){ S.view='ox'; S.oxPage=h2; }
   setLang(S.lang);
   await restoreKey();
   const caps = window.__marnCapsPromise ? await window.__marnCapsPromise : (window.__marnCaps || null);
