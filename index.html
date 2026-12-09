@@ -979,6 +979,10 @@ svg.fish .more{fill:var(--g5);font-size:12px;font-weight:700}
 .cx-fs{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .cx-f{border:0;border-radius:999px;padding:7px 14px;font:inherit;font-size:13.5px;font-weight:600;line-height:1.35;cursor:pointer;transition:opacity .15s}
 .cx-f.off{opacity:.35}
+.cx-f.tk,.cx-p.tk{background:#fff;color:var(--cx-navy);box-shadow:inset 0 0 0 1.5px var(--cx-navy)}
+.cx-e.tk{box-shadow:inset 0 0 0 1px var(--cx-navy)}
+.cx-e.dn{opacity:.55;text-decoration:line-through}
+.cx-it i.tk{background:#fff;box-shadow:inset 0 0 0 2px var(--cx-navy)}
 .cx-card{background:#fff;border:1px solid var(--cx-line);border-radius:16px}
 .cx-expc{margin-top:30px;padding:16px 18px;border-color:#F3D0CC}
 .cx-expc header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap}
@@ -1016,6 +1020,8 @@ svg.fish .more{fill:var(--g5);font-size:12px;font-weight:700}
 .cx-cnt{font-size:13px;color:var(--cx-dim);margin-top:4px}
 .cx-side .cx-btn{width:100%;margin:14px 0 12px}
 .cx-gap{height:12px}
+.cx-lnk{display:block;width:100%;margin:-6px 0 10px;padding:4px 0;border:0;background:none;color:var(--cx-teal);font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;text-align:center}
+.cx-lnk:hover{text-decoration:underline}
 .cx-i{border-top:1px solid var(--cx-soft);padding:12px 0;cursor:pointer}
 .cx-it{display:flex;align-items:baseline;gap:9px;font-size:16px;font-weight:600;color:#1F2937;line-height:1.5}
 .cx-it i{flex:none;width:9px;height:9px;border-radius:50%;transform:translateY(-1px)}
@@ -1069,6 +1075,30 @@ svg.fish .more{fill:var(--g5);font-size:12px;font-weight:700}
 }
 @media (max-width:1300px){ .cx-wrap{padding:18px 14px 22px} }
 @media (max-width:700px){ .cx-wrap{padding:16px 12px 20px;border-radius:12px} }
+/* ----- calendar entries that fall due, inside the day-to-day tasks tab: this block wears the app's own look ----- */
+.cdue{margin-bottom:18px}
+.cdue-h{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;margin-bottom:8px}
+.cdue-h h2{margin:0;font-size:15px;font-weight:700}
+.cdue-n{font-size:13px;color:var(--g5)}
+.cdue-n b{color:var(--fg);font-weight:700}
+.cdue-sp{flex:1}
+.cdue-sc{max-height:clamp(236px,38vh,352px);overflow:auto}
+.cdue .ttable{table-layout:fixed;min-width:660px}
+.cdue .ttable th{cursor:default}
+.cdue .ttable th:nth-child(2){width:128px}
+.cdue .ttable th:nth-child(3){width:176px}
+.cdue .ttable th:nth-child(4){width:136px}
+.cdue .ttable th:nth-child(5){width:140px}
+.cdue .ttable td.title{min-width:0;max-width:none}
+.cdue .ttable td.title .t{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;line-height:1.45}
+.cdue .ttable td.owner{overflow:hidden;text-overflow:ellipsis}
+.cdue .ttable td:nth-child(2){white-space:normal}
+.cdue .due{display:inline-block;white-space:normal}
+.cdue .due .dl{display:block;margin-inline-start:0}
+.cdue-c{display:inline-flex;align-items:center;gap:7px;font-size:13px}
+.cdue-c i{flex:none;width:9px;height:9px;border-radius:50%}
+.cdue-d{cursor:pointer}
+.cdue-none{margin:0;padding:12px 14px;border:1px dashed var(--g3);border-radius:var(--radius);color:var(--g5);font-size:13px}
 @media print{
   .topbar,.rail,#idbar,.vhead .actions,.vhead .back,.sectabs,.pviewbar .tabs,.toasts,#drawerhost{display:none!important}
   #app,.shell,.main{display:block!important;height:auto!important;overflow:visible!important;padding:0!important}
@@ -2090,6 +2120,7 @@ function renderBody(){
     else if(S.boardView==='timeline') body.innerHTML=timelineHTML(list);
     else if(S.boardView==='matrix') body.innerHTML=matrixHTML(mxBoardItems(list));
     else body.innerHTML=tableHTML(list, {committee:S.board===COMMITTEE});
+    if(hasCal(S.board) && S.section==='tasks') body.insertAdjacentHTML('afterbegin', calDueHTML());
   }
 }
 function overviewHTML(){
@@ -2315,7 +2346,8 @@ function ownerSuggestions(q){
 }
 let saveTimer=null;
 async function commitDraftField(f, value){
-  const d=S.drawer; if(!d) return; const before=d.draft[f]; if(before===value) return;
+  const d=S.drawer; if(!d) return; const saved= d.mode==='edit'? S.tasks.get(d.id) : null, before= saved? (saved[f] ?? '') : d.draft[f];
+  if(before===value){ d.draft[f]=value; return; }
   d.draft[f]=value; if(f==='owner') d.draft.ownerId=null;
   if(d.mode!=='edit') return;
   const cur=S.tasks.get(d.id); if(!cur) return;
@@ -4570,7 +4602,11 @@ document.addEventListener('keydown', (ev)=>{ if(ev.key==='Enter' && ev.target.id
    9 December 2026: the department's own plan was loaded on top (duties with owner, and one alert per employment
    contract), so the expiry panel shows the nearest ones in one row with a "show all" switch, there is an Administration category,
    the calendar opens on today, and an event may carry a source key "k" so that a later load updates it instead of
-   adding a twin. */
+   adding a twin.
+   Later on 9 December 2026: the calendar and the day-to-day tasks are linked, with one record shown in two places and
+   no copies. A task that has a due date shows on the calendar on that date (outlined, opens the task). Calendar entries
+   that fall due (overdue and not completed, today, the next seven days; not holidays, occasions, celebrations or Marn
+   Thursday) show on top of the day-to-day tasks tab, where their status can be changed. */
 const CAL_BOARDS=['human-capital'];
 const hasCal=(b)=> CAL_BOARDS.includes(b);
 const CAL_CATS=[   // key, name, background, text
@@ -4596,25 +4632,28 @@ const CAL_T={
   ar:{ sec:'التقويم', org:'إدارة رأس المال البشري · شركة أعمال مرن', title:'تقويم رأس المال البشري', today:'اليوم', add:'إضافة موعد', addDay:'إضافة موعد في هذا اليوم',
     expTitle:'تواريخ الانتهاء القادمة', expMore:'عرض الكل', expLess:'عرض الأقرب فقط', addExp:'إضافة تاريخ انتهاء', noExp:'لا توجد تواريخ انتهاء قادمة.', left:(n)=> n===0? 'اليوم' : `باقي ${n} يوم`,
     none:'لا توجد مواعيد', count:(n)=>`${n} مواعيد`, empty:'لا يوجد شيء في هذا اليوم.', legHol:'يوم إجازة رسمية', legWk:'الجمعة والسبت بخط رمادي',
-    help:'اضغط على أي يوم لعرض مواعيده، واضغط على أي موعد لتعديله أو تغيير حالته أو حذفه. المناسبات والاحتفاليات تحتها خيار "وش بنسوي؟" لعرض المقترح. التعديلات تُحفَظ تلقائيًا ويراها كل من يفتح التقويم. تواريخ رمضان والعيدين تقديرية حسب تقويم أم القرى.',
+    help:'اضغط على أي يوم لعرض مواعيده، واضغط على أي موعد لتعديله أو تغيير حالته أو حذفه. المناسبات والاحتفاليات تحتها خيار "وش بنسوي؟" لعرض المقترح. التعديلات تُحفَظ تلقائيًا ويراها كل من يفتح التقويم. تواريخ رمضان والعيدين تقديرية حسب تقويم أم القرى. المهام اليومية التي لها تاريخ استحقاق تظهر هنا بإطار وتُفتح من هنا، ومواعيد التقويم المستحقة تظهر في تبويب المهام اليومية.',
     sug:'وش بنسوي؟ عرض المقترح', more:(n)=>`+${n} أخرى`, dlgAdd:'إضافة موعد', dlgEdit:'تعديل موعد', dlgExp:'إضافة تاريخ انتهاء', fTitle:'النشاط', fDate:'التاريخ', fStatus:'الحالة',
-    fCat:'التصنيف', fOwner:'المسؤول', fNotes:'ملاحظات', fSug:'المقترح (وش بنسوي؟)', sugPh:'اكتب كل فكرة في سطر', save:'حفظ', cancel:'إلغاء', del:'حذف', delAsk:'تأكيد الحذف', expPre:'انتهاء ',
+    fCat:'التصنيف', fOwner:'المسؤول', fNotes:'ملاحظات', fSug:'المقترح (وش بنسوي؟)', catTask:'مهام يومية', addTask:'أو إضافة مهمة يومية في هذا اليوم',
+    dueTitle:'من التقويم: المستحق الآن', dOver:'متأخر', dToday:'اليوم', dNext:'الأيام السبعة القادمة', dueNone:'لا شيء مستحق من التقويم حتى سبعة أيام قادمة.', dueOpen:'فتح التقويم', dueHide:'إخفاء القائمة', dueShow:'عرض القائمة', dueDay:'عرض هذا اليوم في التقويم', noOwner:'بلا مسؤول', sugPh:'اكتب كل فكرة في سطر', save:'حفظ', cancel:'إلغاء', del:'حذف', delAsk:'تأكيد الحذف', expPre:'انتهاء ',
     prev:'الشهر السابق', next:'الشهر التالي', filters:'التصنيفات',
     wd:['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],
     mo:['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'] },
   en:{ sec:'Calendar', org:'Human Capital department · Marn', title:'Human Capital calendar', today:'Today', add:'Add event', addDay:'Add an event on this day',
     expTitle:'Upcoming expiry dates', expMore:'Show all', expLess:'Show the nearest only', addExp:'Add expiry date', noExp:'No upcoming expiry dates.', left:(n)=> n===0? 'Today' : n===1? '1 day left' : `${n} days left`,
     none:'No events', count:(n)=> n===1? '1 event' : `${n} events`, empty:'Nothing on this day.', legHol:'Official holiday', legWk:'Friday and Saturday in grey',
-    help:'Click any day to see its events, and click any event to edit it, change its status or delete it. Occasions and celebrations carry a "what shall we do?" option that shows the suggestion. Changes are saved automatically and everyone who opens the calendar sees them. The dates of Ramadan and the two Eids are estimates from the Umm al-Qura calendar.',
+    help:'Click any day to see its events, and click any event to edit it, change its status or delete it. Occasions and celebrations carry a "what shall we do?" option that shows the suggestion. Changes are saved automatically and everyone who opens the calendar sees them. The dates of Ramadan and the two Eids are estimates from the Umm al-Qura calendar. Day-to-day tasks that have a due date show here with an outline and open from here, and calendar entries that fall due show in the day-to-day tasks tab.',
     sug:'What shall we do? Show the suggestion', more:(n)=>`+${n} more`, dlgAdd:'Add event', dlgEdit:'Edit event', dlgExp:'Add expiry date', fTitle:'Activity', fDate:'Date', fStatus:'Status',
-    fCat:'Category', fOwner:'Owner', fNotes:'Notes', fSug:'Suggestion (what shall we do?)', sugPh:'One idea per line', save:'Save', cancel:'Cancel', del:'Delete', delAsk:'Confirm delete', expPre:'Expiry of ',
+    fCat:'Category', fOwner:'Owner', fNotes:'Notes', fSug:'Suggestion (what shall we do?)', catTask:'Day-to-day tasks', addTask:'Or add a day-to-day task on this day',
+    dueTitle:'From the calendar: due now', dOver:'Overdue', dToday:'Today', dNext:'Next 7 days', dueNone:'Nothing from the calendar is due in the next 7 days.', dueOpen:'Open the calendar', dueHide:'Hide the list', dueShow:'Show the list', dueDay:'Show this day in the calendar', noOwner:'No owner', sugPh:'One idea per line', save:'Save', cancel:'Cancel', del:'Delete', delAsk:'Confirm delete', expPre:'Expiry of ',
     prev:'Previous month', next:'Next month', filters:'Categories',
     wd:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],
     mo:['January','February','March','April','May','June','July','August','September','October','November','December'] }
 };
 const calt=(k)=> CAL_T[L()][k] ?? CAL_T.en[k] ?? k;
 SICON.cal = IC('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>');
-S.cal=new Map(); S.calUI={y:2027, m:0, sel:'2027-01-01', off:{}, open:{}, dlg:null, init:false, expAll:false};
+S.cal=new Map(); S.calUI={y:2027, m:0, sel:'2027-01-01', off:{}, open:{}, dlg:null, init:false, expAll:false, dueOff:false};
+try{ S.calUI.dueOff= localStorage.getItem('marn.caldue.off')==='1'; }catch(e){}
 const CAL_EXP_MAX=3;   // one row of the expiry panel; the styles hide the third where only two fit
 
 /* ----- storage: one encrypted document per event ----- */
@@ -4662,12 +4701,19 @@ window.__marnCal={
 /* ----- dates and lookups ----- */
 const calISO=(y,m,d)=> `${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
 function calLong(iso){ const d=parseISO(iso); return d? `${calt('wd')[d.getDay()]} ${d.getDate()} ${calt('mo')[d.getMonth()]} ${d.getFullYear()}` : ''; }
-const calCat=(k)=> CAL_CATS.find(c=>c[0]===k) || CAL_CATS[3];
+const CAL_TASK=['task',O('Day-to-day tasks','مهام يومية'),'#FFFFFF','#14213D'];   // tasks of the department, shown outlined
+const calCat=(k)=> k==='task'? CAL_TASK : (CAL_CATS.find(c=>c[0]===k) || CAL_CATS[3]);
 const calDot=(c)=> c[3]==='#FFFFFF'? c[2] : c[3];
 // A title that opens with Latin text (a name after one short Arabic word) is laid out left to right in the narrow day cell,
 // so the cut falls at the end of the name and not at its beginning.
 const calChipDir=(t)=> /^[^A-Za-z]{0,6}[A-Za-z]{2}/.test(String(t||''))? 'ltr' : 'auto';
 function calAll(){ return [...S.cal.values()].filter(e=> e.board===S.board && parseISO(e.d)); }
+// The link with the day-to-day tasks: the department's tasks that have a due date.
+function calTasks(){ return hasCal(S.board)? boardTasks(S.board).filter(x=> !x.locked && x.due && parseISO(x.due)) : []; }
+// Order inside a day: legal and Group deadlines and contract alerts (negative numbers), the tasks, what the team typed in
+// (their order number is a time stamp), the calendar's own entries, then the other duties of the plan.
+const calRank=(e)=> e.task? 0.5 : ((e.ord||0)>1e11? 0.7+e.ord/1e14 : (e.ord||0));
+const calDone=(e)=> (e.task? e.task.status : e.st)==='done';
 function calIndex(){
   const U=S.calUI, by=new Map(), hol=new Set();
   for(const e of calAll()){
@@ -4675,7 +4721,8 @@ function calIndex(){
     if(U.off[e.c]) continue;
     if(!by.has(e.d)) by.set(e.d, []); by.get(e.d).push(e);
   }
-  for(const l of by.values()) l.sort((a,b)=> (a.ord||0)-(b.ord||0));
+  if(!U.off.task) for(const x of calTasks()){ if(!by.has(x.due)) by.set(x.due, []); by.get(x.due).push({task:x, id:x.id, t:titleOf(x), d:x.due, c:'task', st:x.status}); }
+  for(const l of by.values()) l.sort((a,b)=> calRank(a)-calRank(b));
   return {by, hol};
 }
 function calInit(){ const U=S.calUI; if(U.init) return; U.init=true; const iso=todayISO(), d=parseISO(iso); if(d){ U.y=d.getFullYear(); U.m=d.getMonth(); U.sel=iso; } }
@@ -4688,7 +4735,7 @@ function calHeadHTML(){
 function calRenderBody(body){
   calInit();
   const U=S.calUI, X=calIndex(), ro=!canWrite(), today=todayISO();
-  const filters=CAL_CATS.map(c=>`<button type="button" class="cx-f${U.off[c[0]]?' off':''}" data-action="cal-filter" data-c="${c[0]}" aria-pressed="${!U.off[c[0]]}" style="background:${c[2]};color:${c[3]}">${esc(optL(c[1]))}</button>`).join('');
+  const filters=CAL_CATS.map(c=>`<button type="button" class="cx-f${U.off[c[0]]?' off':''}" data-action="cal-filter" data-c="${c[0]}" aria-pressed="${!U.off[c[0]]}" style="background:${c[2]};color:${c[3]}">${esc(optL(c[1]))}</button>`).join('') + `<button type="button" class="cx-f tk${U.off.task?' off':''}" data-action="cal-filter" data-c="task" aria-pressed="${!U.off.task}">${esc(calt('catTask'))}</button>`;
   const exp=calAll().filter(e=> e.c==='expiry' && e.d>=today).sort((a,b)=> a.d<b.d? -1 : a.d>b.d? 1 : (a.ord||0)-(b.ord||0));
   const expShown= (exp.length>CAL_EXP_MAX && !U.expAll)? exp.slice(0, CAL_EXP_MAX) : exp;
   const expHTML= exp.length? expShown.map(e=>`<button type="button" class="cx-exp" data-action="cal-go" data-d="${e.d}"><span><b dir="auto">${esc(e.t)}</b><small>${esc(calLong(e.d))}</small></span><span class="cx-left">${esc(calt('left')(daysBetween(today, e.d)))}</span></button>`).join('') : `<p class="cx-none">${esc(calt('noExp'))}</p>`;
@@ -4697,12 +4744,14 @@ function calRenderBody(body){
   for(let i=0; i<lead; i++) cells.push('<div class="cx-c blank"></div>');
   for(let d=1; d<=dim; d++){
     const iso=calISO(U.y, U.m, d), dow=(lead+d-1)%7, l=X.by.get(iso)||[];
-    const evs=l.slice(0,3).map(e=>{ const c=calCat(e.c); return `<span class="cx-e" dir="${calChipDir(e.t)}" title="${esc(e.t)}" style="background:${c[2]};color:${c[3]}">${esc(e.t)}</span>`; }).join('') + (l.length>3? `<span class="cx-more">${esc(calt('more')(l.length-3))}</span>` : '');
+    const evs=l.slice(0,3).map(e=>{ const c=calCat(e.c); return `<span class="cx-e${e.task?' tk':''}${calDone(e)?' dn':''}" dir="${calChipDir(e.t)}" title="${esc(e.t)}" style="background:${c[2]};color:${c[3]}">${esc(e.t)}</span>`; }).join('') + (l.length>3? `<span class="cx-more">${esc(calt('more')(l.length-3))}</span>` : '');
     cells.push(`<div class="cx-c${X.hol.has(iso)?' hol':''}${iso===U.sel?' sel':''}${iso===today?' today':''}${dow>=5?' wk':''}" role="button" tabindex="0" aria-label="${esc(calLong(iso))}" data-action="cal-day" data-d="${iso}"><span class="cx-n">${d}</span>${evs}</div>`);
   }
   while(cells.length%7) cells.push('<div class="cx-c blank"></div>');
   const dl=X.by.get(U.sel)||[];
   const items=dl.map(e=>{
+    if(e.task){ const x=e.task, sc={todo:'todo', doing:'doing', stuck:'late', done:'done'}[x.status]||'todo';
+      return `<div class="cx-i" role="button" tabindex="0" data-action="open" data-id="${esc(x.id)}"><div class="cx-it"><i class="tk"></i><span dir="auto">${esc(e.t)}</span></div><div class="cx-im"><span class="cx-p tk">${esc(calt('catTask'))}</span><span class="cx-p st-${sc}">${esc(t('st')[x.status])}</span>${x.owner? `<span class="cx-note">${esc(calt('fOwner'))}: ${esc(x.owner)}</span>` : ''}${x.notes? `<span class="cx-note" dir="auto">${esc(x.notes.slice(0,140))}</span>` : ''}</div></div>`; }
     const c=calCat(e.c), st=CAL_ST.find(s=>s[0]===e.st)||CAL_ST[0], lines=String(e.s||'').split('\n').map(x=>x.trim()).filter(Boolean);
     const left=(e.c==='expiry' && e.d>=today)? `<span class="cx-red">${esc(calt('left')(daysBetween(today, e.d)))}</span>` : '';
     const sug= lines.length? `<div class="cx-sug" role="button" tabindex="0" aria-expanded="${!!U.open[e.id]}" data-action="cal-sug" data-id="${esc(e.id)}"><b>${esc(calt('sug'))}</b>${U.open[e.id]? lines.map(x=> `<p dir="auto">${/[:：]$/.test(x)? '' : '• '}${esc(x)}</p>`).join('') : ''}</div>` : '';
@@ -4716,13 +4765,39 @@ function calRenderBody(body){
     <div class="cx-main">
       <section class="cx-card cx-grid"><div class="cx-wd">${calt('wd').map(w=>`<span>${esc(w)}</span>`).join('')}</div><div class="cx-days">${cells.join('')}</div></section>
       <aside class="cx-card cx-side"><h3 class="num">${esc(calLong(U.sel))}</h3><div class="cx-cnt num">${esc(dl.length? calt('count')(dl.length) : calt('none'))}</div>
-        ${ro? '<div class="cx-gap"></div>' : `<button type="button" class="cx-btn" data-action="cal-add">+ ${esc(calt('addDay'))}</button>`}
+        ${ro? '<div class="cx-gap"></div>' : `<button type="button" class="cx-btn" data-action="cal-add">+ ${esc(calt('addDay'))}</button><button type="button" class="cx-lnk" data-action="cal-newtask">${esc(calt('addTask'))}</button>`}
         ${items || `<div class="cx-empty">${esc(calt('empty'))}</div>`}
         <div class="cx-leg"><span><i class="h"></i>${esc(calt('legHol'))}</span><span><i></i>${esc(calt('legWk'))}</span></div>
         <p class="cx-help">${esc(calt('help'))}</p></aside>
     </div></div>`;
 }
-function calRefresh(){ const body=$('#body'); if(body && S.view==='board' && S.section==='cal' && hasCal(S.board)) calRenderBody(body); }
+function calRefresh(){
+  const body=$('#body'); if(!body || S.view!=='board' || !hasCal(S.board)) return;
+  if(S.section==='cal') calRenderBody(body);
+  else if(S.section==='tasks'){ const el=$('#caldue'); if(el){ const sc=el.querySelector('.cdue-sc'), y=sc? sc.scrollTop : 0; el.outerHTML=calDueHTML(); const n=$('#caldue .cdue-sc'); if(n) n.scrollTop=y; } }
+}
+
+/* ----- the calendar inside the day-to-day tasks tab: entries that fall due ----- */
+const CAL_NOT_DUTY={holiday:1, occasion:1, celebration:1, thursday:1};
+function calDue(){
+  const today=todayISO(), end=toISO(addDays(parseISO(today), 7));
+  const l=calAll().filter(e=> !CAL_NOT_DUTY[e.c] && e.d<=end && (e.d>=today || e.st!=='done')).sort((a,b)=> a.d<b.d? -1 : a.d>b.d? 1 : calRank(a)-calRank(b));
+  return {over:l.filter(e=>e.d<today), now:l.filter(e=>e.d===today), next:l.filter(e=>e.d>today)};
+}
+function calStatusSelect(e){
+  const cls= e.st==='late'? 'stuck' : (CAL_ST.some(s=>s[0]===e.st)? e.st : 'todo'), lab=optL((CAL_ST.find(s=>s[0]===e.st)||CAL_ST[0])[1]);
+  if(!canWrite()) return `<span class="chip s-${cls}" style="background-image:none;padding-inline:10px">${esc(lab)}</span>`;
+  return `<select class="chip s-${cls}" data-action="cal-st" data-id="${esc(e.id)}" aria-label="${esc(calt('fStatus'))}">${CAL_ST.map(s=>`<option value="${s[0]}" ${s[0]===e.st?'selected':''}>${esc(optL(s[1]))}</option>`).join('')}</select>`;
+}
+function calDueHTML(){
+  const D=calDue(), U=S.calUI, n=D.over.length+D.now.length+D.next.length;
+  const cnt=[['dOver',D.over.length],['dToday',D.now.length],['dNext',D.next.length]].map(x=>`${esc(calt(x[0]))} <b class="num">${x[1]}</b>`).join(' · ');
+  const row=(e)=>{ const c=calCat(e.c); return `<tr class="task${e.st==='done'?' done':''}"><td class="title" data-action="cal-ev" data-id="${esc(e.id)}"><div class="t" dir="auto" title="${esc(e.t)}">${esc(e.t)}</div></td><td><span class="cdue-c"><i style="background:${calDot(c)}"></i>${esc(optL(c[1]))}</span></td><td class="owner" dir="auto" title="${esc(e.o||'')}">${e.o? esc(e.o) : `<span class="muted">${esc(calt('noOwner'))}</span>`}</td><td>${calStatusSelect(e)}</td><td class="cdue-d" data-action="cal-due-day" data-d="${e.d}" title="${esc(calt('dueDay'))}">${dueHTML({due:e.d, status:e.st==='done'?'done':'todo'})}</td></tr>`; };
+  const grp=(k, l)=> l.length? `<tr class="group"><td colspan="5">${esc(calt(k))}<span class="num">${l.length}</span></td></tr>${l.map(row).join('')}` : '';
+  const table= n? `<div class="tscroll cdue-sc"><table class="ttable"><thead><tr><th>${esc(calt('fTitle'))}</th><th>${esc(calt('fCat'))}</th><th>${esc(calt('fOwner'))}</th><th>${esc(calt('fStatus'))}</th><th>${esc(calt('fDate'))}</th></tr></thead><tbody>${grp('dOver',D.over)}${grp('dToday',D.now)}${grp('dNext',D.next)}</tbody></table></div>` : `<p class="cdue-none">${esc(calt('dueNone'))}</p>`;
+  return `<section class="cdue" id="caldue" aria-label="${esc(calt('dueTitle'))}"><div class="cdue-h"><h2>${esc(calt('dueTitle'))}</h2><span class="cdue-n">${cnt}</span><span class="cdue-sp"></span><button type="button" class="btn" data-action="cal-due-toggle" aria-expanded="${!U.dueOff}">${esc(calt(U.dueOff? 'dueShow' : 'dueHide'))}</button><button type="button" class="btn" data-action="cal-open">${esc(calt('dueOpen'))}</button></div>${U.dueOff? '' : table}</section>`;
+}
+function calShow(iso){ S.section='cal'; S.report=null; S.edit=null; S.calUI.init=true; const d=parseISO(iso||todayISO()), U=S.calUI; if(d){ U.y=d.getFullYear(); U.m=d.getMonth(); U.sel=toISO(d); } setHash(); S.mainKey=''; render(); const m=$('#main'); if(m) m.scrollTop=0; }
 function calMove(n){ const U=S.calUI, d=new Date(U.y, U.m+n, 1); U.y=d.getFullYear(); U.m=d.getMonth(); U.sel=calISO(U.y, U.m, 1); calRefresh(); }
 function calGo(iso){ const U=S.calUI, d=parseISO(iso); if(!d) return; U.y=d.getFullYear(); U.m=d.getMonth(); U.sel=iso; calRefresh(); }
 
@@ -4759,7 +4834,7 @@ async function calSave(){
   const prev=D.id? S.cal.get(D.id) : null, ev={...(prev||{}), ...x, id:D.id, board:S.board};
   if(prev && prev.e){ const span=daysBetween(prev.d, prev.e); ev.e= span>0? toISO(addDays(parseISO(x.d), span)) : ''; }
   const id=await saveCal(ev); if(!id) return false;
-  U.dlg=null; calDlgRender(); calGo(x.d); return true;
+  U.dlg=null; calDlgRender(); if(S.section==='cal') calGo(x.d); else calRefresh(); return true;
 }
 
 /* ----- events ----- */
@@ -4772,6 +4847,10 @@ document.addEventListener('click', async (ev)=>{
   else if(a==='cal-day'){ U.sel=el.dataset.d; calRefresh(); }
   else if(a==='cal-go') calGo(el.dataset.d);
   else if(a==='cal-expall'){ U.expAll=!U.expAll; calRefresh(); }
+  else if(a==='cal-newtask'){ if(!canWrite()) return; newTask(S.board); if(S.drawer){ S.drawer.draft.due=U.sel; renderDrawer(); setTimeout(()=>{ const f=$('#f-title'); if(f) f.focus(); }, 30); } }
+  else if(a==='cal-open') calShow(todayISO());
+  else if(a==='cal-due-day') calShow(el.dataset.d);
+  else if(a==='cal-due-toggle'){ U.dueOff=!U.dueOff; try{ localStorage.setItem('marn.caldue.off', U.dueOff?'1':'0'); }catch(e){} calRefresh(); }
   else if(a==='cal-sug'){ U.open[el.dataset.id]=!U.open[el.dataset.id]; calRefresh(); }
   else if(a==='cal-ev') calOpen(el.dataset.id);
   else if(a==='cal-add') calOpen(null);
@@ -4781,10 +4860,11 @@ document.addEventListener('click', async (ev)=>{
   else if(a==='cal-save'){ el.disabled=true; if(!(await calSave())) el.disabled=false; }
   else if(a==='cal-del'){ const D=U.dlg; if(!D || !D.id || !canWrite()) return; if(!D.confirm){ D.confirm=true; calDlgRender(); return; } el.disabled=true; if(await removeCal(D.id)){ calClose(); calRefresh(); } else el.disabled=false; }
 });
+document.addEventListener('change', async (ev)=>{ const el=ev.target; if(!el.dataset || el.dataset.action!=='cal-st') return; const e=S.cal.get(el.dataset.id); if(!e || !canWrite() || e.st===el.value) return; el.disabled=true; await saveCal({...e, st:el.value}); calRefresh(); });
 document.addEventListener('input', (ev)=>{ const el=ev.target, D=S.calUI.dlg; if(!D || !el.dataset || !el.dataset.cf || !el.closest('#calhost')) return; D.draft[el.dataset.cf]=el.value; el.classList.remove('bad'); });
 document.addEventListener('keydown', (ev)=>{
   if(ev.key==='Escape' && S.calUI.dlg){ calClose(); return; }
-  if((ev.key==='Enter' || ev.key===' ') && ev.target.matches && ev.target.matches('.calx [role="button"][data-action^="cal-"]')){ ev.preventDefault(); ev.target.click(); }
+  if((ev.key==='Enter' || ev.key===' ') && ev.target.matches && ev.target.matches('.calx [role="button"][data-action]')){ ev.preventDefault(); ev.target.click(); }
 });
 
 /* ---------- boot ---------- */
