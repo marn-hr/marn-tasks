@@ -1099,6 +1099,116 @@ svg.fish .more{fill:var(--g5);font-size:12px;font-weight:700}
 .cdue-c i{flex:none;width:9px;height:9px;border-radius:50%}
 .cdue-d{cursor:pointer}
 .cdue-none{margin:0;padding:12px 14px;border:1px dashed var(--g3);border-radius:var(--radius);color:var(--g5);font-size:13px}
+/* ----- onboarding and probation: this tab wears the app's own look (one teal accent for what is done) ----- */
+.onb{container-type:inline-size}
+.onb .btn.sm{height:28px;padding:0 12px;font-size:12.5px}
+.onb-sum{display:flex;flex-wrap:wrap;margin-bottom:14px;border:1px solid var(--g2);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow-1)}
+.onb-sum .k{flex:1 1 150px;min-width:0;padding:12px 16px;border-inline-end:1px solid var(--g2)}
+.onb-sum .k:last-of-type{border-inline-end:0}
+.onb-sum .k b{display:block;font-size:24px;line-height:1.2;font-weight:700}
+.onb-sum .k span{font-size:12.5px;color:var(--g5)}
+.onb-sum .k.bad b::after{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--fg);margin-inline-start:8px;vertical-align:4px}
+.onb-all{flex:1 1 100%;display:flex;align-items:center;gap:8px;padding:8px 16px;border-top:1px solid var(--g2);font-size:13px;color:var(--g5);cursor:pointer}
+.onb-all input{width:16px;height:16px;margin:0;accent-color:var(--accent)}
+.onb-t{table-layout:fixed;min-width:700px}
+.onb-t th{cursor:default}
+.onb-t th:nth-child(2){width:214px}
+.onb-t th:nth-child(3){width:30%}
+.onb-t th:nth-child(4){width:142px}
+.onb-t td{white-space:normal}
+.onb-t td.title{min-width:0;max-width:none}
+.onb-t td.title:focus-visible{outline:2px solid var(--fg);outline-offset:-2px}
+.onb-t td.title .t{font-weight:700}
+.onb-bar{display:block;height:4px;border-radius:2px;background:var(--g2);margin-top:6px;overflow:hidden}
+.onb-bar i{display:block;height:100%;border-radius:2px;background:var(--g5)}
+.onb-st{flex:none;display:inline-block;border:1px solid var(--g3);border-radius:999px;padding:1px 10px;font-size:12px;font-weight:500;line-height:20px;white-space:nowrap;color:var(--g6)}
+.onb-st.prep,.onb-st.ended,.onb-st.left{border-style:dashed;color:var(--g5)}
+.onb-st.over{background:var(--fg);border-color:var(--fg);color:var(--bg)}
+.onb-st.confirmed{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.onb-dl{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.onb-nx .t2{font-weight:500}
+.onb-nx .due{font-size:13px}
+.onb .due{display:inline-block;white-space:normal}
+.onb-t td:last-child .due .dl{display:block;margin-inline-start:0}
+.onb-law{margin:12px 2px 0;max-width:860px;font-size:12.5px;line-height:1.6;color:var(--g5)}
+/* one employee */
+.onb-top{display:flex;align-items:center;gap:8px;margin-bottom:16px}
+.onb-top .sp,.onb-acts .sp{flex:1}
+.onb-h{display:flex;align-items:flex-start;gap:14px}
+.onb-h>div{flex:1;min-width:0}
+.onb-h h2{margin:0 0 3px;font-size:22px;line-height:1.3;font-weight:700}
+.onb-h p{margin:0;font-size:13px;color:var(--g5)}
+.onb-h .onb-st{margin-top:5px}
+.onb-track{margin:20px 0 4px;padding:24px 8px 0}
+.onb-track i{font-style:normal}
+.onb-track .trk{position:relative}
+.onb-track .bands{display:flex;gap:2px;height:30px}
+.onb-track .b{flex:0 1 0;min-width:0;display:flex;align-items:center;justify-content:center;padding:0 4px;background:var(--g1);color:var(--g5);font-size:12px;white-space:nowrap;overflow:hidden}
+.onb-track .b:first-child{border-start-start-radius:7px;border-end-start-radius:7px}
+.onb-track .b:last-child{border-start-end-radius:7px;border-end-end-radius:7px}
+.onb-track .b.cur{background:var(--g2);color:var(--fg);font-weight:700}
+.onb-track .line{position:relative;height:24px}
+.onb-track .line::before{content:"";position:absolute;inset-inline:0;top:11px;height:2px;background:var(--g3)}
+.onb-track .d{position:absolute;top:6px;width:12px;height:12px;margin-inline-start:-6px;border-radius:50%;background:var(--surface);border:2px solid var(--g5)}
+.onb-track .d.ok{background:var(--accent);border-color:var(--accent)}
+.onb-track .d.lt{background:var(--fg);border-color:var(--fg)}
+.onb-track .d.sk{top:8px;width:8px;height:8px;margin-inline-start:-4px;background:var(--g3);border-color:var(--g3)}
+.onb-track .d.end{border-radius:2px;border-color:var(--fg);transform:rotate(45deg)}
+.onb-track .d.end.ok{border-color:var(--accent)}
+.onb-track .now{position:absolute;top:-24px;bottom:0;width:0;border-inline-start:2px solid var(--fg)}
+.onb-track .now b{position:absolute;top:0;inset-inline-start:7px;font-size:12px;font-weight:700;line-height:18px;white-space:nowrap}
+.onb-track .now.e b{inset-inline-start:auto;inset-inline-end:9px}
+.onb-track .ends{display:flex;justify-content:space-between;gap:12px;font-size:12px;color:var(--g5)}
+.onb-sec{margin-top:24px}
+.onb-sec h3{margin:0 0 8px;font-size:15px;font-weight:700}
+.onb-steps{list-style:none;margin:0;padding:0;border:1px solid var(--g2);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow-1)}
+.onb-steps li{position:relative;display:grid;grid-template-columns:18px minmax(0,1fr) 124px 150px 72px;align-items:center;gap:2px 14px;padding:10px 16px;border-bottom:1px solid var(--g2)}
+.onb-steps li:last-child{border-bottom:0}
+.onb-steps li::before{content:"";position:absolute;inset-inline-start:24px;top:0;bottom:0;width:2px;background:var(--g2)}
+.onb-steps li:first-child::before{top:50%}
+.onb-steps li:last-child::before{bottom:50%}
+.onb-steps .mk{position:relative;justify-self:center;width:12px;height:12px;border-radius:50%;background:var(--surface);border:2px solid var(--g5)}
+.onb-steps .mk.end{border-radius:2px;border-color:var(--fg);transform:rotate(45deg)}
+.onb-steps li.ok .mk{background:var(--accent);border-color:var(--accent)}
+.onb-steps li.lt .mk{background:var(--fg);border-color:var(--fg)}
+.onb-steps li.sk .mk{width:8px;height:8px;background:var(--g3);border-color:var(--g3)}
+.onb-steps .what b{display:block;font-weight:500}
+.onb-steps .what small{display:block;font-size:12px;color:var(--g5)}
+.onb-steps li.sk .what b{color:var(--g5)}
+.onb-steps .when{font-size:13px;white-space:nowrap}
+.onb-steps .s{font-size:12.5px;color:var(--g5)}
+.onb-steps .s.ok{color:var(--accent);font-weight:500}
+.onb-steps .s.lt{color:var(--fg);font-weight:700}
+.onb-steps .s.lt::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--fg);margin-inline-end:6px;vertical-align:1px}
+.onb-steps .s.td{color:var(--fg);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.onb-steps .go{justify-self:end;font-size:12.5px}
+.onb-cg{margin-bottom:10px;border:1px solid var(--g2);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow-1);overflow:hidden}
+.onb-cg h4{display:flex;justify-content:space-between;gap:12px;margin:0;padding:8px 16px;background:var(--g1);border-bottom:1px solid var(--g2);font-size:12.5px;font-weight:500;color:var(--g5)}
+.onb-c{display:grid;grid-template-columns:minmax(0,1fr) 170px 150px;align-items:center;gap:4px 14px;min-height:46px;padding:7px 16px;border-bottom:1px solid var(--g2)}
+.onb-c:last-child{border-bottom:0}
+.onb-c label{display:flex;align-items:center;gap:10px;min-width:0;cursor:pointer}
+.onb-c input[type="checkbox"]{flex:none;width:17px;height:17px;margin:0;accent-color:var(--accent)}
+.onb-c .ow{font-size:12.5px;color:var(--g5)}
+.onb-c .dt{font-size:12.5px;color:var(--g5)}
+.onb-c .dt input{width:100%;height:30px;padding:0 8px;border:1px solid var(--g3);border-radius:var(--radius-s);background:var(--surface);color:var(--fg);font:inherit;font-size:12.5px}
+/* the employee form */
+.onb-ov{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:12px;background:rgba(27,25,26,.25);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
+.onb-dlg{width:min(640px,100%);max-height:100%;overflow:auto;padding:18px 20px 16px;background:var(--bg);border:1px solid var(--g2);border-radius:var(--radius);box-shadow:var(--shadow-2)}
+.onb-dlg h3{margin:0 0 14px;font-size:18px;font-weight:700}
+.onb-dlg input.bad{border-color:var(--fg);box-shadow:0 0 0 2px var(--g3)}
+.onb-acts{display:flex;align-items:center;gap:8px;margin-top:16px}
+.onb-from{display:flex;align-items:flex-start;gap:9px;font-size:13px;color:var(--g6);cursor:pointer}
+.onb-from input{flex:none;width:16px;height:16px;margin:2px 0 0;accent-color:var(--accent)}
+@media (max-width:560px){ .onb-dlg .fgrid{grid-template-columns:minmax(0,1fr)} }
+@container (max-width:760px){
+  .onb-steps li{grid-template-columns:18px minmax(0,1fr) auto}
+  .onb-steps .when{grid-column:2;grid-row:2}
+  .onb-steps .st{grid-column:2;grid-row:3}
+  .onb-steps .go{grid-column:3;grid-row:1 / span 3}
+  .onb-c{grid-template-columns:minmax(0,1fr) 140px}
+  .onb-c .ow{grid-column:1;grid-row:2;padding-inline-start:27px}
+  .onb-c .dt{grid-column:2;grid-row:1 / span 2}
+}
 @media print{
   .topbar,.rail,#idbar,.vhead .actions,.vhead .back,.sectabs,.pviewbar .tabs,.toasts,#drawerhost{display:none!important}
   #app,.shell,.main{display:block!important;height:auto!important;overflow:visible!important;padding:0!important}
@@ -2666,7 +2776,7 @@ function resubscribe(){
   for(const [b,sub] of [...SUBS]){
     if(want.get(b)===sub.tag) continue;
     sub.uns.forEach(u=>{ try{ u&&u(); }catch(e){} }); SUBS.delete(b); changed=true;
-    if(!want.has(b)){ rawByBoard.delete(b); rawRepByBoard.delete(b); rawItemsByBoard.delete(b); rawCalByBoard.delete(b); S.logs.delete(b); delete S.keys[b]; forgetKey(b); }
+    if(!want.has(b)){ rawByBoard.delete(b); rawRepByBoard.delete(b); rawItemsByBoard.delete(b); rawCalByBoard.delete(b); rawOnbByBoard.delete(b); S.logs.delete(b); delete S.keys[b]; forgetKey(b); }
   }
   for(const [b,tag] of want){
     if(SUBS.has(b)) continue;
@@ -2675,6 +2785,7 @@ function resubscribe(){
     uns.push(db.collection('reports').where('board','==',b).onSnapshot(snap=> ingestReports(b, snap), err=>{ console.warn('reports', b, err); retrySub(b); }));
     if(DEPT_FEATURES[b]) uns.push(db.collection('items').where('board','==',b).onSnapshot(snap=> ingestItems(b, snap), err=>{ console.warn('items', b, err); retrySub(b); }));
     if(hasCal(b)) uns.push(db.collection('cal').where('board','==',b).onSnapshot(snap=> ingestCal(b, snap), err=>{ console.warn('cal', b, err); }));
+    if(hasOnb(b)) uns.push(db.collection('onb').where('board','==',b).onSnapshot(snap=> ingestOnb(b, snap), err=>{ console.warn('onb', b, err); }));
     if(tag==='m') uns.push(db.doc('settings/'+b).onSnapshot(snap=>{ S.lockSettings[b] = snap.exists? snap.data(): null; S.lockLoaded[b]=true; render(); }, err=>{ console.warn('settings', b, err); S.lockLoaded[b]=true; render(); }));
     else S.lockLoaded[b]=true;
     uns.push(db.collection('deptlogs/'+b+'/items').recent('at', 300).onSnapshot(snap=>{ S.logs.set(b, snap.docs.filter(d=>d.exists).map(d=>({id:d.id, ...d.data()}))); render(); }, err=> console.warn('log', b, err)));
@@ -2701,7 +2812,7 @@ function rebuildRaw(){ const out=new Map(); for(const [b,m] of rawByBoard){ if(!
 async function ingestReports(b, snap){ const m=new Map(); snap.docs.forEach(d=>{ if(d.exists) m.set(d.id, d.data()); }); rawRepByBoard.set(b, m); await rebuildReports(); render(); }
 async function repFromStored(id, data){ const r={id, ...data, c:{}}; if(data.enc){ const key=keyOf(data.board); if(key){ try{ r.c=await decryptObj(data.enc, key); }catch(e){ r.locked=true; } } else r.locked=true; } delete r.enc; return r; }
 async function rebuildReports(){ const out=new Map(); for(const [b,m] of rawRepByBoard){ if(!SUBS.has(b)) continue; for(const [id,d] of m) out.set(id, await repFromStored(id, d)); } S.reports=out; }
-async function rebuildAll(){ await rebuildTasks(); await rebuildReports(); await rebuildItems(); await rebuildCal(); }
+async function rebuildAll(){ await rebuildTasks(); await rebuildReports(); await rebuildItems(); await rebuildCal(); await rebuildOnb(); }
 
 /* ---------- keys ---------- */
 async function syncCeoKey(b){
@@ -2753,16 +2864,17 @@ function logListHTML(items, showDept){
 
 /* ---------- department page: sections ---------- */
 function secTabsHTML(){
-  const b=S.board, lab={weekly:t('secWeekly'), monthly:t('secMonthly'), tasks:t('secTasks'), faq:t('secFaq'), process:t('secProcess'), issue:t('secIssue'), log:t('secLog'), cal:calt('sec')};
+  const b=S.board, lab={weekly:t('secWeekly'), monthly:t('secMonthly'), tasks:t('secTasks'), faq:t('secFaq'), process:t('secProcess'), issue:t('secIssue'), log:t('secLog'), cal:calt('sec'), onb:onbt('sec')};
   return `<nav class="sectabs" role="tablist" aria-label="${esc(t('sections'))}">${sectionsFor(b).map(s=>`<button type="button" role="tab" aria-selected="${S.section===s}" class="${S.section===s?'on':''}" data-action="sec" data-sec="${s}">${SICON[s]}<span>${esc(lab[s])}</span>${(s==='log'||s==='cal')?'':`<span class="n num" data-cnt="${s}"></span>`}</button>`).join('')}</nav>`;
 }
 function refreshSecCounts(){
   const b=S.board; if(S.view!=='board' || !b) return;
-  const n={weekly:reportsOf(b,'weekly').length, monthly:reportsOf(b,'monthly').length, tasks:boardTasks(b).filter(x=>x.status!=='done').length, faq:itemsOf(b,'faq','published').length, process:itemsOf(b,'process','published').length, issue:itemsOf(b,'issue').filter(issActive).length};
+  const n={weekly:reportsOf(b,'weekly').length, monthly:reportsOf(b,'monthly').length, tasks:boardTasks(b).filter(x=>x.status!=='done').length, faq:itemsOf(b,'faq','published').length, process:itemsOf(b,'process','published').length, issue:itemsOf(b,'issue').filter(issActive).length, onb:hasOnb(b)? onbActive(b).length : 0};
   document.querySelectorAll('.sectabs [data-cnt]').forEach(el=>{ el.textContent = n[el.dataset.cnt] ? n[el.dataset.cnt] : ''; });
 }
 function deptHeadHTML(){
   if(S.section==='cal') return calHeadHTML();
+  if(S.section==='onb') return onbHeadHTML();
   if(S.section==='faq') return faqHeadHTML();
   if(S.section==='process') return procHeadHTML();
   if(S.section==='issue') return issHeadHTML();
@@ -2776,6 +2888,7 @@ function deptHeadHTML(){
 function renderDeptBody(){
   const body=$('#body'); if(!body) return; const b=S.board;
   if(S.section==='cal') calRenderBody(body);
+  else if(S.section==='onb') onbRenderBody(body);
   else if(S.section==='log') body.innerHTML = logListHTML(S.logs.get(b)||[], false);
   else if(S.section==='faq') body.innerHTML = faqBodyHTML();
   else if(S.section==='process') body.innerHTML = procBodyHTML();
@@ -3273,7 +3386,7 @@ const DEPT_FEATURES = { 'customer-experience': ['faq','process','issue'] };
 const DEPT_CODE = { 'human-capital':'HC', 'customer-experience':'CX', 'grc-legal':'GRC', 'operational-excellence':'OPX' };
 const KB_SECTIONS = ['faq','process','issue'];
 const feat = (b,f)=> (DEPT_FEATURES[b]||[]).includes(f);
-function sectionsFor(b){ const l=SECTIONS.filter(s=> !KB_SECTIONS.includes(s) || feat(b,s)); if(hasCal(b)) l.splice(l.indexOf('tasks')+1, 0, 'cal'); return l; }
+function sectionsFor(b){ const l=SECTIONS.filter(s=> !KB_SECTIONS.includes(s) || feat(b,s)); if(hasCal(b)) l.splice(l.indexOf('tasks')+1, 0, 'cal', 'onb'); return l; }
 function isLead(b){ return Array.isArray(S.myLeads) && S.myLeads.includes(b); }
 const REVIEW_DAYS = 90;
 const SEV_KEYS = ['critical','high','medium','low'];
@@ -4606,7 +4719,9 @@ document.addEventListener('keydown', (ev)=>{ if(ev.key==='Enter' && ev.target.id
    Later on 9 December 2026: the calendar and the day-to-day tasks are linked, with one record shown in two places and
    no copies. A task that has a due date shows on the calendar on that date (outlined, opens the task). Calendar entries
    that fall due (overdue and not completed, today, the next seven days; not holidays, occasions, celebrations or Marn
-   Thursday) show on top of the day-to-day tasks tab, where their status can be changed. */
+   Thursday) show on top of the day-to-day tasks tab, where their status can be changed.
+   Also on 9 December 2026: the steps of the onboarding and probation tab show here in the same way (see that block
+   further down): as "Hiring" entries, with the end of probation among the expiry dates. They open the employee's page. */
 const CAL_BOARDS=['human-capital'];
 const hasCal=(b)=> CAL_BOARDS.includes(b);
 const CAL_CATS=[   // key, name, background, text
@@ -4632,7 +4747,7 @@ const CAL_T={
   ar:{ sec:'التقويم', org:'إدارة رأس المال البشري · شركة أعمال مرن', title:'تقويم رأس المال البشري', today:'اليوم', add:'إضافة موعد', addDay:'إضافة موعد في هذا اليوم',
     expTitle:'تواريخ الانتهاء القادمة', expMore:'عرض الكل', expLess:'عرض الأقرب فقط', addExp:'إضافة تاريخ انتهاء', noExp:'لا توجد تواريخ انتهاء قادمة.', left:(n)=> n===0? 'اليوم' : `باقي ${n} يوم`,
     none:'لا توجد مواعيد', count:(n)=>`${n} مواعيد`, empty:'لا يوجد شيء في هذا اليوم.', legHol:'يوم إجازة رسمية', legWk:'الجمعة والسبت بخط رمادي',
-    help:'اضغط على أي يوم لعرض مواعيده، واضغط على أي موعد لتعديله أو تغيير حالته أو حذفه. المناسبات والاحتفاليات تحتها خيار "وش بنسوي؟" لعرض المقترح. التعديلات تُحفَظ تلقائيًا ويراها كل من يفتح التقويم. تواريخ رمضان والعيدين تقديرية حسب تقويم أم القرى. المهام اليومية التي لها تاريخ استحقاق تظهر هنا بإطار وتُفتح من هنا، ومواعيد التقويم المستحقة تظهر في تبويب المهام اليومية.',
+    help:'اضغط على أي يوم لعرض مواعيده، واضغط على أي موعد لتعديله أو تغيير حالته أو حذفه. المناسبات والاحتفاليات تحتها خيار "وش بنسوي؟" لعرض المقترح. التعديلات تُحفَظ تلقائيًا ويراها كل من يفتح التقويم. تواريخ رمضان والعيدين تقديرية حسب تقويم أم القرى. المهام اليومية التي لها تاريخ استحقاق تظهر هنا بإطار وتُفتح من هنا، ومواعيد التقويم المستحقة تظهر في تبويب المهام اليومية. خطوات الانضمام وفترة التجربة تظهر هنا من تبويبها وتُفتح منه.',
     sug:'وش بنسوي؟ عرض المقترح', more:(n)=>`+${n} أخرى`, dlgAdd:'إضافة موعد', dlgEdit:'تعديل موعد', dlgExp:'إضافة تاريخ انتهاء', fTitle:'النشاط', fDate:'التاريخ', fStatus:'الحالة',
     fCat:'التصنيف', fOwner:'المسؤول', fNotes:'ملاحظات', fSug:'المقترح (وش بنسوي؟)', catTask:'مهام يومية', addTask:'أو إضافة مهمة يومية في هذا اليوم',
     dueTitle:'من التقويم: المستحق الآن', dOver:'متأخر', dToday:'اليوم', dNext:'الأيام السبعة القادمة', dueNone:'لا شيء مستحق من التقويم حتى سبعة أيام قادمة.', dueOpen:'فتح التقويم', dueHide:'إخفاء القائمة', dueShow:'عرض القائمة', dueDay:'عرض هذا اليوم في التقويم', noOwner:'بلا مسؤول', sugPh:'اكتب كل فكرة في سطر', save:'حفظ', cancel:'إلغاء', del:'حذف', delAsk:'تأكيد الحذف', expPre:'انتهاء ',
@@ -4642,7 +4757,7 @@ const CAL_T={
   en:{ sec:'Calendar', org:'Human Capital department · Marn', title:'Human Capital calendar', today:'Today', add:'Add event', addDay:'Add an event on this day',
     expTitle:'Upcoming expiry dates', expMore:'Show all', expLess:'Show the nearest only', addExp:'Add expiry date', noExp:'No upcoming expiry dates.', left:(n)=> n===0? 'Today' : n===1? '1 day left' : `${n} days left`,
     none:'No events', count:(n)=> n===1? '1 event' : `${n} events`, empty:'Nothing on this day.', legHol:'Official holiday', legWk:'Friday and Saturday in grey',
-    help:'Click any day to see its events, and click any event to edit it, change its status or delete it. Occasions and celebrations carry a "what shall we do?" option that shows the suggestion. Changes are saved automatically and everyone who opens the calendar sees them. The dates of Ramadan and the two Eids are estimates from the Umm al-Qura calendar. Day-to-day tasks that have a due date show here with an outline and open from here, and calendar entries that fall due show in the day-to-day tasks tab.',
+    help:'Click any day to see its events, and click any event to edit it, change its status or delete it. Occasions and celebrations carry a "what shall we do?" option that shows the suggestion. Changes are saved automatically and everyone who opens the calendar sees them. The dates of Ramadan and the two Eids are estimates from the Umm al-Qura calendar. Day-to-day tasks that have a due date show here with an outline and open from here, and calendar entries that fall due show in the day-to-day tasks tab. The onboarding and probation steps show here from their own tab and open there.',
     sug:'What shall we do? Show the suggestion', more:(n)=>`+${n} more`, dlgAdd:'Add event', dlgEdit:'Edit event', dlgExp:'Add expiry date', fTitle:'Activity', fDate:'Date', fStatus:'Status',
     fCat:'Category', fOwner:'Owner', fNotes:'Notes', fSug:'Suggestion (what shall we do?)', catTask:'Day-to-day tasks', addTask:'Or add a day-to-day task on this day',
     dueTitle:'From the calendar: due now', dOver:'Overdue', dToday:'Today', dNext:'Next 7 days', dueNone:'Nothing from the calendar is due in the next 7 days.', dueOpen:'Open the calendar', dueHide:'Hide the list', dueShow:'Show the list', dueDay:'Show this day in the calendar', noOwner:'No owner', sugPh:'One idea per line', save:'Save', cancel:'Cancel', del:'Delete', delAsk:'Confirm delete', expPre:'Expiry of ',
@@ -4658,7 +4773,10 @@ const CAL_EXP_MAX=3;   // one row of the expiry panel; the styles hide the third
 
 /* ----- storage: one encrypted document per event ----- */
 const rawCalByBoard=new Map(), calSeen=new Map();
-async function ingestCal(b, snap){ const m=new Map(); snap.docs.forEach(d=>{ if(d.exists) m.set(d.id, d.data()); }); rawCalByBoard.set(b, m); await rebuildCal(); calRefresh(); }
+async function ingestCal(b, snap){ const m=new Map(); snap.docs.forEach(d=>{ if(d.exists) m.set(d.id, d.data()); }); rawCalByBoard.set(b, m); await rebuildCal(); calRefreshSoon(); }
+// A burst of changes from the server (a bulk load) redraws once, not once per change.
+let calSoonT=0;
+function calRefreshSoon(){ if(calSoonT) return; calSoonT=setTimeout(()=>{ calSoonT=0; calRefresh(); onbRefresh(); refreshSecCounts(); }, 0); }
 async function rebuildCal(){
   const out=new Map();
   for(const [b,m] of rawCalByBoard){ if(!SUBS.has(b)) continue; const key=keyOf(b); if(!key) continue;
@@ -4710,9 +4828,9 @@ const calChipDir=(t)=> /^[^A-Za-z]{0,6}[A-Za-z]{2}/.test(String(t||''))? 'ltr' :
 function calAll(){ return [...S.cal.values()].filter(e=> e.board===S.board && parseISO(e.d)); }
 // The link with the day-to-day tasks: the department's tasks that have a due date.
 function calTasks(){ return hasCal(S.board)? boardTasks(S.board).filter(x=> !x.locked && x.due && parseISO(x.due)) : []; }
-// Order inside a day: legal and Group deadlines and contract alerts (negative numbers), the tasks, what the team typed in
+// Order inside a day: legal and Group deadlines and contract alerts (negative numbers), onboarding steps, the tasks, what the team typed in
 // (their order number is a time stamp), the calendar's own entries, then the other duties of the plan.
-const calRank=(e)=> e.task? 0.5 : ((e.ord||0)>1e11? 0.7+e.ord/1e14 : (e.ord||0));
+const calRank=(e)=> e.onb? 0.3 : e.task? 0.5 : ((e.ord||0)>1e11? 0.7+e.ord/1e14 : (e.ord||0));
 const calDone=(e)=> (e.task? e.task.status : e.st)==='done';
 function calIndex(){
   const U=S.calUI, by=new Map(), hol=new Set();
@@ -4722,8 +4840,9 @@ function calIndex(){
     if(!by.has(e.d)) by.set(e.d, []); by.get(e.d).push(e);
   }
   if(!U.off.task) for(const x of calTasks()){ if(!by.has(x.due)) by.set(x.due, []); by.get(x.due).push({task:x, id:x.id, t:titleOf(x), d:x.due, c:'task', st:x.status}); }
+  const onb=onbCalEntries(); for(const e of onb){ if(U.off[e.c]) continue; if(!by.has(e.d)) by.set(e.d, []); by.get(e.d).push(e); }
   for(const l of by.values()) l.sort((a,b)=> calRank(a)-calRank(b));
-  return {by, hol};
+  return {by, hol, onb};
 }
 function calInit(){ const U=S.calUI; if(U.init) return; U.init=true; const iso=todayISO(), d=parseISO(iso); if(d){ U.y=d.getFullYear(); U.m=d.getMonth(); U.sel=iso; } }
 
@@ -4736,7 +4855,7 @@ function calRenderBody(body){
   calInit();
   const U=S.calUI, X=calIndex(), ro=!canWrite(), today=todayISO();
   const filters=CAL_CATS.map(c=>`<button type="button" class="cx-f${U.off[c[0]]?' off':''}" data-action="cal-filter" data-c="${c[0]}" aria-pressed="${!U.off[c[0]]}" style="background:${c[2]};color:${c[3]}">${esc(optL(c[1]))}</button>`).join('') + `<button type="button" class="cx-f tk${U.off.task?' off':''}" data-action="cal-filter" data-c="task" aria-pressed="${!U.off.task}">${esc(calt('catTask'))}</button>`;
-  const exp=calAll().filter(e=> e.c==='expiry' && e.d>=today).sort((a,b)=> a.d<b.d? -1 : a.d>b.d? 1 : (a.ord||0)-(b.ord||0));
+  const exp=[...calAll(), ...X.onb].filter(e=> e.c==='expiry' && e.d>=today).sort((a,b)=> a.d<b.d? -1 : a.d>b.d? 1 : calRank(a)-calRank(b));
   const expShown= (exp.length>CAL_EXP_MAX && !U.expAll)? exp.slice(0, CAL_EXP_MAX) : exp;
   const expHTML= exp.length? expShown.map(e=>`<button type="button" class="cx-exp" data-action="cal-go" data-d="${e.d}"><span><b dir="auto">${esc(e.t)}</b><small>${esc(calLong(e.d))}</small></span><span class="cx-left">${esc(calt('left')(daysBetween(today, e.d)))}</span></button>`).join('') : `<p class="cx-none">${esc(calt('noExp'))}</p>`;
   const expMany= exp.length>=CAL_EXP_MAX, expTog= expMany? `<button type="button" class="cx-expt" data-n="${exp.length}" data-action="cal-expall" aria-expanded="${!!U.expAll}">${esc(calt(U.expAll? 'expLess' : 'expMore'))}</button>` : '';
@@ -4754,6 +4873,7 @@ function calRenderBody(body){
       return `<div class="cx-i" role="button" tabindex="0" data-action="open" data-id="${esc(x.id)}"><div class="cx-it"><i class="tk"></i><span dir="auto">${esc(e.t)}</span></div><div class="cx-im"><span class="cx-p tk">${esc(calt('catTask'))}</span><span class="cx-p st-${sc}">${esc(t('st')[x.status])}</span>${x.owner? `<span class="cx-note">${esc(calt('fOwner'))}: ${esc(x.owner)}</span>` : ''}${x.notes? `<span class="cx-note" dir="auto">${esc(x.notes.slice(0,140))}</span>` : ''}</div></div>`; }
     const c=calCat(e.c), st=CAL_ST.find(s=>s[0]===e.st)||CAL_ST[0], lines=String(e.s||'').split('\n').map(x=>x.trim()).filter(Boolean);
     const left=(e.c==='expiry' && e.d>=today)? `<span class="cx-red">${esc(calt('left')(daysBetween(today, e.d)))}</span>` : '';
+    if(e.onb) return `<div class="cx-i" role="button" tabindex="0" data-action="onb-open" data-id="${esc(e.onb.id)}"><div class="cx-it"><i style="background:${calDot(c)}"></i><span dir="auto">${esc(e.t)}</span></div><div class="cx-im"><span class="cx-p" style="background:${c[2]};color:${c[3]}">${esc(optL(c[1]))}</span><span class="cx-p st-${st[0]}">${esc(optL(st[1]))}</span>${left}<span class="cx-note">${esc(calt('fOwner'))}: ${esc(e.o)}</span><span class="cx-note">${esc(onbt('fromOnb'))}</span></div></div>`;
     const sug= lines.length? `<div class="cx-sug" role="button" tabindex="0" aria-expanded="${!!U.open[e.id]}" data-action="cal-sug" data-id="${esc(e.id)}"><b>${esc(calt('sug'))}</b>${U.open[e.id]? lines.map(x=> `<p dir="auto">${/[:：]$/.test(x)? '' : '• '}${esc(x)}</p>`).join('') : ''}</div>` : '';
     return `<div class="cx-i" role="button" tabindex="0" data-action="cal-ev" data-id="${esc(e.id)}"><div class="cx-it"><i style="background:${calDot(c)}"></i><span dir="auto">${esc(e.t)}</span></div><div class="cx-im"><span class="cx-p" style="background:${c[2]};color:${c[3]}">${esc(optL(c[1]))}</span><span class="cx-p st-${st[0]}">${esc(optL(st[1]))}</span>${left}${e.o? `<span class="cx-note">${esc(calt('fOwner'))}: ${esc(e.o)}</span>` : ''}${e.n? `<span class="cx-note" dir="auto">${esc(e.n)}</span>` : ''}</div>${sug}</div>`;
   }).join('');
@@ -4781,18 +4901,18 @@ function calRefresh(){
 const CAL_NOT_DUTY={holiday:1, occasion:1, celebration:1, thursday:1};
 function calDue(){
   const today=todayISO(), end=toISO(addDays(parseISO(today), 7));
-  const l=calAll().filter(e=> !CAL_NOT_DUTY[e.c] && e.d<=end && (e.d>=today || e.st!=='done')).sort((a,b)=> a.d<b.d? -1 : a.d>b.d? 1 : calRank(a)-calRank(b));
+  const l=[...calAll(), ...onbCalEntries()].filter(e=> !CAL_NOT_DUTY[e.c] && e.d<=end && (e.d>=today || e.st!=='done')).sort((a,b)=> a.d<b.d? -1 : a.d>b.d? 1 : calRank(a)-calRank(b));
   return {over:l.filter(e=>e.d<today), now:l.filter(e=>e.d===today), next:l.filter(e=>e.d>today)};
 }
 function calStatusSelect(e){
   const cls= e.st==='late'? 'stuck' : (CAL_ST.some(s=>s[0]===e.st)? e.st : 'todo'), lab=optL((CAL_ST.find(s=>s[0]===e.st)||CAL_ST[0])[1]);
-  if(!canWrite()) return `<span class="chip s-${cls}" style="background-image:none;padding-inline:10px">${esc(lab)}</span>`;
+  if(e.onb || !canWrite()) return `<span class="chip s-${cls}" style="background-image:none;padding-inline:10px;cursor:default">${esc(lab)}</span>`;
   return `<select class="chip s-${cls}" data-action="cal-st" data-id="${esc(e.id)}" aria-label="${esc(calt('fStatus'))}">${CAL_ST.map(s=>`<option value="${s[0]}" ${s[0]===e.st?'selected':''}>${esc(optL(s[1]))}</option>`).join('')}</select>`;
 }
 function calDueHTML(){
   const D=calDue(), U=S.calUI, n=D.over.length+D.now.length+D.next.length;
   const cnt=[['dOver',D.over.length],['dToday',D.now.length],['dNext',D.next.length]].map(x=>`${esc(calt(x[0]))} <b class="num">${x[1]}</b>`).join(' · ');
-  const row=(e)=>{ const c=calCat(e.c); return `<tr class="task${e.st==='done'?' done':''}"><td class="title" data-action="cal-ev" data-id="${esc(e.id)}"><div class="t" dir="auto" title="${esc(e.t)}">${esc(e.t)}</div></td><td><span class="cdue-c"><i style="background:${calDot(c)}"></i>${esc(optL(c[1]))}</span></td><td class="owner" dir="auto" title="${esc(e.o||'')}">${e.o? esc(e.o) : `<span class="muted">${esc(calt('noOwner'))}</span>`}</td><td>${calStatusSelect(e)}</td><td class="cdue-d" data-action="cal-due-day" data-d="${e.d}" title="${esc(calt('dueDay'))}">${dueHTML({due:e.d, status:e.st==='done'?'done':'todo'})}</td></tr>`; };
+  const row=(e)=>{ const c=calCat(e.c); return `<tr class="task${e.st==='done'?' done':''}"><td class="title" data-action="${e.onb?'onb-open':'cal-ev'}" data-id="${esc(e.onb? e.onb.id : e.id)}"><div class="t" dir="auto" title="${esc(e.t)}">${esc(e.t)}</div></td><td><span class="cdue-c"><i style="background:${calDot(c)}"></i>${esc(optL(c[1]))}</span></td><td class="owner" dir="auto" title="${esc(e.o||'')}">${e.o? esc(e.o) : `<span class="muted">${esc(calt('noOwner'))}</span>`}</td><td>${calStatusSelect(e)}</td><td class="cdue-d" data-action="cal-due-day" data-d="${e.d}" title="${esc(calt('dueDay'))}">${dueHTML({due:e.d, status:e.st==='done'?'done':'todo'})}</td></tr>`; };
   const grp=(k, l)=> l.length? `<tr class="group"><td colspan="5">${esc(calt(k))}<span class="num">${l.length}</span></td></tr>${l.map(row).join('')}` : '';
   const table= n? `<div class="tscroll cdue-sc"><table class="ttable"><thead><tr><th>${esc(calt('fTitle'))}</th><th>${esc(calt('fCat'))}</th><th>${esc(calt('fOwner'))}</th><th>${esc(calt('fStatus'))}</th><th>${esc(calt('fDate'))}</th></tr></thead><tbody>${grp('dOver',D.over)}${grp('dToday',D.now)}${grp('dNext',D.next)}</tbody></table></div>` : `<p class="cdue-none">${esc(calt('dueNone'))}</p>`;
   return `<section class="cdue" id="caldue" aria-label="${esc(calt('dueTitle'))}"><div class="cdue-h"><h2>${esc(calt('dueTitle'))}</h2><span class="cdue-n">${cnt}</span><span class="cdue-sp"></span><button type="button" class="btn" data-action="cal-due-toggle" aria-expanded="${!U.dueOff}">${esc(calt(U.dueOff? 'dueShow' : 'dueHide'))}</button><button type="button" class="btn" data-action="cal-open">${esc(calt('dueOpen'))}</button></div>${U.dueOff? '' : table}</section>`;
@@ -4867,13 +4987,299 @@ document.addEventListener('keydown', (ev)=>{
   if((ev.key==='Enter' || ev.key===' ') && ev.target.matches && ev.target.matches('.calx [role="button"][data-action]')){ ev.preventDefault(); ev.target.click(); }
 });
 
+/* ---------- Onboarding and probation (9 December 2026) ----------
+   The department's 30-60-90 day plan for new employees, run from the Human Capital page. One record per employee, entered
+   once; the date of every step follows from the start date. The steps show in three places from that one record, with no
+   copies: this tab, the calendar (as "Hiring" entries, and the end of probation under "Expiry dates") and the block of
+   due entries on top of the day-to-day tasks tab. Records live in the "onb" collection, one document per employee,
+   encrypted with the department password like the tasks.
+   Probation is 180 days in Marn's contracts (decided 9 December 2026), so the 30-60-90 programme ends with a
+   recommendation and the written decision is due before the end of probation. The days of the two Eid holidays and sick
+   leave do not count (Labour Law, Article 53): the Eid days come from the calendar's official holidays. */
+const hasOnb=(b)=> hasCal(b);
+const ONB_DAYS=180, ONB_MAX=180;
+const ONB_OWN={hc:O('Human Capital','رأس المال البشري'), it:O('Information Technology','تقنية المعلومات'), as:O('Assets','الأصول'), mg:O('Direct manager','المدير المباشر')};
+const ONB_CHK=[   // key, part (pre = before the first day, d1 = on the first day), text, owner
+  ['c1','pre',O('Contract signed and documented on Qiwa','توقيع العقد وتوثيقه في قوى'),'hc'],
+  ['c2','pre',O('Employee added on Odoo and the file opened','إضافة الموظف في أودو وإنشاء الملف'),'hc'],
+  ['c3','pre',O('Registered with social insurance and medical insurance','التسجيل في التأمينات الاجتماعية والتأمين الطبي'),'hc'],
+  ['c4','pre',O('Email and access to the systems','البريد الإلكتروني والصلاحيات على الأنظمة'),'it'],
+  ['c5','pre',O('Device prepared and its handover recorded','تجهيز الجهاز وتوثيق تسليم العهدة'),'as'],
+  ['c6','pre',O('Welcome message about the new employee sent to the team','إرسال رسالة ترحيب بالموظف الجديد إلى الفريق'),'mg'],
+  ['c7','d1',O('Orientation day: the company, the structure, the product, the policies','يوم التعريف: الشركة، الهيكل، المنتج، السياسات'),'hc'],
+  ['c8','d1',O('Acknowledgment of the work regulation and the confidentiality policy signed','توقيع إقرار الاطلاع على اللائحة وسياسة السرية'),'hc'],
+  ['c9','d1',O('Tour, meeting the team and the buddy','جولة تعريفية ولقاء الفريق والزميل المرافق'),'mg']
+];
+const ONB_MS=[   // key, days after the start date (the start date is day 1; null = worked out), name, owner, note
+  ['pre',null,O('Ready before the first day','الجاهزية قبل المباشرة'),'hc',O('The first six items of the checklist','البنود الستة الأولى من القائمة')],
+  ['d1',0,O('First day: orientation and handover','يوم المباشرة: التعريف والعهدة'),'hc',O('The last three items of the checklist','البنود الثلاثة الأخيرة من القائمة')],
+  ['goals',6,O('90-day goals agreed','اعتماد أهداف الـ 90 يومًا'),'mg',O('Three goals for each stage, in the first week','ثلاثة أهداف لكل مرحلة، في الأسبوع الأول')],
+  ['r30',29,O('Day 30 review','مراجعة اليوم 30'),'mg',null],
+  ['r60',59,O('Day 60 review','مراجعة اليوم 60'),'mg',O('With an early warning where there are concerns','مع الإنذار المبكر عند وجود مخاوف')],
+  ['m75',74,O('Remind the manager of the final review','تذكير المدير بالمراجعة النهائية'),'hc',null],
+  ['r90',89,O('Final review and recommendation','المراجعة النهائية والتوصية'),'mg',O('Between day 85 and day 90','بين اليوم 85 واليوم 90')],
+  ['m15',null,O('Reminder: 15 days to the end of probation','تذكير: 15 يومًا على نهاية التجربة'),'hc',null],
+  ['end',null,O('End of probation','نهاية فترة التجربة'),'hc',O('The written decision is issued before this date','القرار المكتوب يصدر قبل هذا التاريخ')]
+];
+const ONB_ST=[['active',O('In probation','في فترة التجربة')],['confirmed',O('Confirmed','ثُبّت')],['ended',O('Ended in probation','أُنهي في فترة التجربة')],['left',O('Left','غادر')]];
+const ONB_STAGE={prep:O('Prepare','الاستعداد'), s1:O('Learn','تعلّم'), s2:O('Contribute','ساهم'), s3:O('Own','امتلك'), s4:O('Follow-up','متابعة'), over:O('Past the end','تجاوز النهاية')};
+const ONB_T={
+  ar:{ sec:'الانضمام وفترة التجربة', add:'موظف جديد', edit:'تعديل البيانات', back:'القائمة', all:'عرض من انتهت تجربتهم', none:'لا يوجد موظفون في فترة التجربة.', noneHint:'أضف الموظف الجديد عند توقيع عقده، وستُحسب كل مواعيده من تاريخ المباشرة.',
+    sIn:'في فترة التجربة', sDue:'خطوات مستحقة خلال 7 أيام', sLate:'خطوات متأخرة', cEmp:'الموظف', cDay:'اليوم', cStage:'المرحلة', cNext:'الخطوة القادمة', cDue:'موعدها', cEnd:'نهاية فترة التجربة',
+    dayOf:(n,p)=>`اليوم ${n} من ${p}`, startsIn:(n)=> n===1? 'المباشرة غدًا' : `المباشرة بعد ${arDays(n)}`, noNext:'لا خطوات مفتوحة', steps:'الخطوات', chk:'قائمة ما قبل المباشرة ويوم الانضمام', chkPre:'قبل المباشرة', chkD1:'يوم المباشرة',
+    tick:'تم', undo:'تراجع', doneOn:(d)=>`تمت في ${d}`, preProg:'قبل بدء المتابعة', closed:'أُغلقت', today:'اليوم', inDays:(n)=> n===1? 'غدًا' : `بعد ${arDays(n)}`, left:(n)=> n===0? 'اليوم' : `باقي ${arDays(n)}`, chkDate:'تاريخ الإنجاز',
+    fName:'اسم الموظف', fNo:'الرقم الوظيفي', fTitle:'المسمى الوظيفي', fDept:'الإدارة', fMgr:'المدير المباشر', fBuddy:'الزميل المرافق', fStart:'تاريخ المباشرة', fDays:'مدة فترة التجربة (يوم)', fSick:'أيام مرضية لا تُحتسب', fSt:'الحالة', fOut:'تاريخ القرار أو المغادرة',
+    save:'حفظ', cancel:'إلغاء', del:'حذف السجل', delAsk:'تأكيد الحذف', dlgAdd:'موظف جديد', dlgEdit:'بيانات الموظف', empNo:(n)=>`الرقم الوظيفي ${n}`, buddy:(n)=>`الزميل المرافق: ${n}`, mgr:(n)=>`المدير المباشر: ${n}`, started:(d)=>`باشر في ${d}`, starts:(d)=>`يباشر في ${d}`,
+    law:'تُحسب نهاية فترة التجربة من تاريخ المباشرة، ولا تدخل فيها إجازتا العيدين والإجازة المرضية (المادة 53 من نظام العمل). الخطوة التي تصادف يوم راحة أو إجازة رسمية تُقدَّم إلى يوم العمل السابق.',
+    track:'مسار فترة التجربة', eidNote:(n)=>`أُضيفت إلى النهاية ${arDays(n)} من إجازة العيد`, sickNote:(n)=>`أُضيفت إلى النهاية ${arDays(n)} مرضية`, fromOnb:'من تبويب الانضمام وفترة التجربة', owner:'المسؤول', cDayStage:'اليوم والمرحلة', fromNow:'بدء المتابعة من اليوم: الخطوات التي سبق موعدها لا تُحسب متأخرة', stOn:(s,d)=>`${s} في ${d}` },
+  en:{ sec:'Onboarding and probation', add:'New employee', edit:'Edit details', back:'The list', all:'Show those whose probation has ended', none:'No employee is in probation.', noneHint:'Add the new employee when the contract is signed; every date follows from the start date.',
+    sIn:'In probation', sDue:'Steps due in 7 days', sLate:'Late steps', cEmp:'Employee', cDay:'Day', cStage:'Stage', cNext:'Next step', cDue:'Due', cEnd:'End of probation',
+    dayOf:(n,p)=>`Day ${n} of ${p}`, startsIn:(n)=> n===1? 'Starts tomorrow' : `Starts in ${n} days`, noNext:'No open steps', steps:'Steps', chk:'Checklist before and on the first day', chkPre:'Before the first day', chkD1:'On the first day',
+    tick:'Done', undo:'Undo', doneOn:(d)=>`Done on ${d}`, preProg:'Before tracking began', closed:'Closed', today:'Today', inDays:(n)=> n===1? 'Tomorrow' : `In ${n} days`, left:(n)=> n===0? 'Today' : n===1? '1 day left' : `${n} days left`, chkDate:'Date done',
+    fName:'Employee name', fNo:'Employee number', fTitle:'Job title', fDept:'Department', fMgr:'Direct manager', fBuddy:'Buddy', fStart:'Start date', fDays:'Probation length (days)', fSick:'Sick days that do not count', fSt:'Status', fOut:'Date of the decision or of leaving',
+    save:'Save', cancel:'Cancel', del:'Delete the record', delAsk:'Confirm delete', dlgAdd:'New employee', dlgEdit:'Employee details', empNo:(n)=>`Employee number ${n}`, buddy:(n)=>`Buddy: ${n}`, mgr:(n)=>`Direct manager: ${n}`, started:(d)=>`Started on ${d}`, starts:(d)=>`Starts on ${d}`,
+    law:'The end of probation is counted from the start date; the days of the two Eid holidays and sick leave do not count (Labour Law, Article 53). A step that falls on a rest day or an official holiday moves to the working day before.',
+    track:'The probation path', eidNote:(n)=> n===1? '1 Eid holiday day added to the end' : `${n} Eid holiday days added to the end`, sickNote:(n)=> n===1? '1 sick day added to the end' : `${n} sick days added to the end`, fromOnb:'From the onboarding and probation tab', owner:'Owner', cDayStage:'Day and stage', fromNow:'Start tracking today: steps whose date has passed are not counted as late', stOn:(s,d)=>`${s} on ${d}` }
+};
+const onbt=(k)=> ONB_T[L()][k] ?? ONB_T.en[k] ?? k;
+SICON.onb = IC('<circle cx="9" cy="8" r="3.4"/><path d="M2.5 20c0-3.6 2.9-6.5 6.5-6.5s6.5 2.9 6.5 6.5M18.5 7.5v6M15.5 10.5h6"/>');
+S.onb=new Map(); S.onbUI={open:null, dlg:null, all:false};
+
+/* ----- storage: one encrypted document per employee ----- */
+const rawOnbByBoard=new Map(), onbSeen=new Map();
+async function ingestOnb(b, snap){ const m=new Map(); snap.docs.forEach(d=>{ if(d.exists) m.set(d.id, d.data()); }); rawOnbByBoard.set(b, m); await rebuildOnb(); calRefreshSoon(); }
+async function rebuildOnb(){
+  const out=new Map();
+  for(const [b,m] of rawOnbByBoard){ if(!SUBS.has(b)) continue; const key=keyOf(b); if(!key) continue;
+    for(const [id,d] of m){ if(!d.enc) continue; let hit=onbSeen.get(id);
+      if(!hit || hit.enc!==d.enc || hit.key!==key){ try{ hit={enc:d.enc, key, c:await decryptObj(d.enc, key)}; onbSeen.set(id, hit); }catch(e){ continue; } }
+      out.set(id, {...hit.c, id, board:b}); } }
+  S.onb=out;
+}
+const ONB_F=['name','no','title','dept','mgr','buddy','start','days','sick','st','out','chk','ms','k','goals','train','rev','dec','sat'];
+async function saveOnb(rec){
+  const b=rec.board, key=keyOf(b); if(!key || !hasOnb(b)){ toast(t('saveFail'), true); return null; }
+  const c={}; for(const f of ONB_F){ if(rec[f]!==undefined && rec[f]!==null && rec[f]!=='') c[f]=rec[f]; }
+  c.name=String(c.name||'').trim(); if(!c.name || !parseISO(c.start)) return null;
+  c.days=Math.min(ONB_MAX, Math.max(1, Math.round(Number(c.days))||ONB_DAYS)); c.sick=Math.max(0, Math.round(Number(c.sick))||0); c.st=ONB_ST.some(s=>s[0]===c.st)? c.st : 'active'; c.chk=c.chk||{}; c.ms=c.ms||{};
+  if(c.no!==undefined) c.no=String(c.no); if(c.k!==undefined) c.k=String(c.k);
+  const now=new Date().toISOString(), id=rec.id || S.db.collection('onb').doc().id, prev=(rawOnbByBoard.get(b)||new Map()).get(id)||{};
+  const stored={board:b, createdAt:prev.createdAt||now, createdBy:prev.createdBy||S.me.id||null, updatedAt:now, updatedBy:S.me.id||null, enc:await encryptObj(c, key)};
+  try{ await S.db.collection('onb').doc(id).set(stored); }catch(e){ console.warn('onb', e); toast(t('saveFail'), true); return null; }
+  const m=rawOnbByBoard.get(b) || rawOnbByBoard.set(b, new Map()).get(b); m.set(id, stored); onbSeen.set(id, {enc:stored.enc, key, c});
+  S.onb.set(id, {...c, id, board:b});
+  return id;
+}
+async function removeOnb(id){ const r=S.onb.get(id); try{ await S.db.collection('onb').doc(id).delete(); }catch(e){ console.warn('onb delete', e); toast(t('saveFail'), true); return false; } S.onb.delete(id); onbSeen.delete(id); const m=r && rawOnbByBoard.get(r.board); if(m) m.delete(id); return true; }
+
+/* ----- the dates of the steps ----- */
+function onbAll(b){ b=b||S.board; return [...S.onb.values()].filter(r=> r.board===b && parseISO(r.start)); }
+const onbIsActive=(r)=> !r.st || r.st==='active';
+function onbActive(b){ return onbAll(b).filter(onbIsActive); }
+// the days of the calendar's official holidays; the Eid days are the ones Article 53 leaves out of the probation
+const ONB_EID=/عيد\s*(ال)?فطر|عيد\s*(ال)?[أا]ضحى|عرف[ةه]|\bEid\b|Arafa/i;
+function onbDays(pick){ const s=new Set(); for(const e of S.cal.values()){ if(e.board!==S.board || e.c!=='holiday' || !pick(e)) continue; const a=parseISO(e.d); if(!a) continue; let z=parseISO(e.e)||a; if(z<a) z=a; for(let x=a, i=0; x<=z && i<45; x=addDays(x,1), i++) s.add(toISO(x)); } return s; }
+const onbCtx=()=>({hol:onbDays(()=>true), eids:onbDays(e=> ONB_EID.test(e.t||''))});
+// the working day on or before a date (Friday, Saturday and official holidays are not working days)
+function onbWork(iso, hol){ let d=parseISO(iso); for(let i=0; i<21; i++){ const w=d.getDay(); if(w!==5 && w!==6 && !hol.has(toISO(d))) break; d=addDays(d,-1); } return toISO(d); }
+function onbEnd(r, eids){
+  const n=Math.min(ONB_MAX, Math.max(1, Number(r.days)||ONB_DAYS)), s=parseISO(r.start), base=n-1+(Number(r.sick)||0); let add=0;
+  for(let k=0; k<8; k++){ const end=toISO(addDays(s, base+add)); let c=0; for(const iso of eids){ if(iso>=r.start && iso<=end) c++; } if(c===add) break; add=c; }
+  return {end:toISO(addDays(s, base+add)), eid:add};
+}
+function onbPlan(r, ctx){
+  ctx=ctx||onbCtx();
+  const s=parseISO(r.start), today=todayISO(), E=onbEnd(r, ctx.eids), ms=r.ms||{}, chk=r.chk||{}, rev=r.rev||{}, closed=!onbIsActive(r), out=[];
+  const at=(n)=> onbWork(toISO(addDays(s, n)), ctx.hol), m75=at(74), m15=onbWork(toISO(addDays(parseISO(E.end), -15)), ctx.hol);
+  const last=toISO(addDays(parseISO(E.end), -5));   // a probation shorter than the programme: the final review keeps five days before the end, later steps drop out
+  for(const m of ONB_MS){
+    const k=m[0]; let d, note=m[4];
+    if(k==='pre') d=at(-1); else if(k==='d1') d=r.start; else if(k==='m15') d=m15; else if(k==='end') d=E.end;
+    else { const raw=toISO(addDays(s, m[1])); if(raw<=last) d=at(m[1]); else if(k==='r90'){ d=onbWork(last, ctx.hol); note=null; } else continue; }
+    if(k==='m15' && (m15<=r.start || (out.some(x=>x.k==='m75') && Math.abs(daysBetween(m75, m15))<5))) continue;   // one reminder when the two fall together
+    let done='', part=null;
+    if(k==='pre' || k==='d1'){ const l=ONB_CHK.filter(c=>c[1]===k), n=l.filter(c=>chk[c[0]]).length; part=[n, l.length]; if(n===l.length) done=l.map(c=>chk[c[0]]).sort().pop(); }
+    else if(k==='end'){ if(closed) done=r.out||today; }
+    else if(rev[k] && rev[k].d) done=rev[k].d;
+    else if(ms[k] && ms[k].done) done=ms[k].done;
+    const skip= !done && !!(ms[k] && ms[k].skip), open= !done && !skip && !closed;
+    out.push({k, t:m[2], who:m[3], note, d, done, skip, part, open, late: open && d<today});
+  }
+  out.sort((a,b)=> a.k==='end'? 1 : b.k==='end'? -1 : a.d<b.d? -1 : a.d>b.d? 1 : 0);
+  return {steps:out, end:E.end, eid:E.eid, len:daysBetween(r.start, E.end)+1};
+}
+function onbStage(r, end){ if(!onbIsActive(r)) return r.st; const today=todayISO(), n=daysBetween(r.start, today)+1; return n<1? 'prep' : n<=30? 's1' : n<=60? 's2' : n<=90? 's3' : today<=end? 's4' : 'over'; }
+const onbStageName=(k)=> ONB_STAGE[k]? optL(ONB_STAGE[k]) : optL((ONB_ST.find(s=>s[0]===k)||ONB_ST[0])[1]);
+const onbWho=(r, w)=> (w==='mg' && r.mgr)? onbt('mgr')(r.mgr) : optL(ONB_OWN[w]);
+const onbNext=(P)=> P.steps.find(x=>x.open && x.k!=='end') || null;
+function onbSkipBefore(rec, from, ctx){ const ms={...(rec.ms||{})}; for(const x of onbPlan({...rec, st:'active', chk:{}, ms:{}, rev:{}}, ctx).steps){ if(x.d<from && x.k!=='end') ms[x.k]={skip:true}; } return ms; }
+// The steps of everyone in probation as calendar entries: "Hiring", and the end of probation under the expiry dates.
+function onbCalEntries(){
+  if(!hasOnb(S.board)) return []; const ctx=onbCtx(), out=[];
+  for(const r of onbActive()){ for(const x of onbPlan(r, ctx).steps){ if(x.skip) continue;
+      out.push({onb:r, step:x, id:r.id+':'+x.k, t:`${optL(x.t)} · ${r.name}`, d:x.d, c:x.k==='end'?'expiry':'hiring', st:x.done?'done':(x.late?'late':'todo'), o:onbWho(r, x.who)}); } }
+  return out;
+}
+
+/* ----- the tab: everyone in probation ----- */
+function onbHeadHTML(){
+  const b=S.board, ro=!canWrite(), lockBtn = keyOf(b) && memberOf(b) ? `<button class="btn" data-action="lock" type="button">${esc(t('lock'))}</button>` : '';
+  return `<div class="vhead"><h1>${esc(boardName(b))}</h1><div class="actions">${lockBtn}${ro? '' : `<button class="btn primary" data-action="onb-add" type="button">+ ${esc(onbt('add'))}</button>`}</div></div>${secTabsHTML()}`;
+}
+const onbDue=(d)=> dueHTML({due:d, status:'todo'});
+function onbRenderBody(body){
+  const U=S.onbUI; if(U.open && !S.onb.get(U.open)) U.open=null;
+  const a=document.activeElement, fk=(a && a.dataset && a.dataset.fk && body.contains(a))? a.dataset.fk : (U.fk||'');
+  body.innerHTML= U.open? onbPageHTML(S.onb.get(U.open)) : onbListHTML();
+  if(fk){ const el=body.querySelector(`[data-fk="${fk}"]`); if(el && !el.disabled) try{ el.focus({preventScroll:true}); }catch(e){} }
+}
+function onbListHTML(){
+  const U=S.onbUI, ctx=onbCtx(), today=todayISO(), wk=toISO(addDays(parseISO(today),7));
+  const all=onbAll().map(r=>({r, P:onbPlan(r, ctx)})), act=all.filter(x=>onbIsActive(x.r)), list=(U.all? all : act);
+  let due=0, late=0; for(const x of act) for(const sx of x.P.steps){ if(!sx.open) continue; if(sx.d<today) late++; else if(sx.d<=wk) due++; }
+  const sum=`<div class="onb-sum"><div class="k"><b class="num">${act.length}</b><span>${esc(onbt('sIn'))}</span></div><div class="k"><b class="num">${due}</b><span>${esc(onbt('sDue'))}</span></div><div class="k${late?' bad':''}"><b class="num">${late}</b><span>${esc(onbt('sLate'))}</span></div>${all.length>act.length? `<label class="onb-all"><input type="checkbox" data-action="onb-all" ${U.all?'checked':''}> ${esc(onbt('all'))}</label>` : ''}</div>`;
+  if(!list.length) return `<div class="onb">${sum}<div class="empty"><b>${esc(onbt('none'))}</b>${esc(onbt('noneHint'))}</div></div>`;
+  const key=(x)=>{ const n=onbNext(x.P); return (onbIsActive(x.r)?'0':'1')+(n? n.d : x.P.end)+x.r.start; };
+  list.sort((a,b)=> key(a)<key(b)? -1 : 1);
+  const rows=list.map(({r,P})=>{
+    const on=onbIsActive(r), n=daysBetween(r.start, today)+1, st=onbStage(r, P.end), nx=on? onbNext(P) : null, pct=Math.max(0, Math.min(100, Math.round(n/P.len*100)));
+    const meta=[r.title, r.dept, r.mgr? onbt('mgr')(r.mgr) : ''].filter(Boolean).map(x=>`<bdi>${esc(x)}</bdi>`).join('');
+    const chip=`<span class="onb-st ${st}">${esc(onbStageName(st))}</span>`;
+    const day= !on? chip : `<div class="onb-dl">${n<1? `<span class="muted">${esc(onbt('startsIn')(1-n))}</span>` : `<b class="num">${esc(onbt('dayOf')(Math.min(n,P.len), P.len))}</b>`}${chip}</div><span class="onb-bar"><i style="width:${pct}%"></i></span>`;
+    return `<tr class="task${on?'':' done'}"><td class="title" role="button" tabindex="0" data-action="onb-open" data-id="${esc(r.id)}"><div class="t"><bdi>${esc(r.name)}</bdi></div><div class="meta">${meta}</div></td><td>${day}</td><td class="onb-nx">${nx? `<div class="t2">${esc(optL(nx.t))}</div>${onbDue(nx.d)}` : `<span class="muted">${esc(on? onbt('noNext') : '·')}</span>`}</td><td>${on? `<span class="due">${esc(fmtDate(P.end))}<span class="dl">${esc(today<=P.end? onbt('left')(daysBetween(today, P.end)) : t('overdueBy')(daysBetween(P.end, today)))}</span></span>` : `<span class="due">${esc(fmtDate(r.out||P.end))}</span>`}</td></tr>`; }).join('');
+  return `<div class="onb">${sum}<div class="tscroll"><table class="ttable onb-t"><thead><tr><th>${esc(onbt('cEmp'))}</th><th>${esc(onbt('cDayStage'))}</th><th>${esc(onbt('cNext'))}</th><th>${esc(onbt('cEnd'))}</th></tr></thead><tbody>${rows}</tbody></table></div><p class="onb-law">${esc(onbt('law'))}</p></div>`;
+}
+
+/* ----- one employee: the path of the probation, the steps and the checklist ----- */
+function onbTrackHTML(r, P){
+  const len=P.len, today=todayISO(), n=daysBetween(r.start, today)+1, pos=(d)=> Math.max(0, Math.min(100, (daysBetween(r.start, d)+0.5)/len*100)), cur=onbStage(r, P.end);
+  const bands=[['s1',Math.min(30,len)],['s2',Math.min(30,len-30)],['s3',Math.min(30,len-60)],['s4',len-90]].filter(b=>b[1]>0).map(b=>`<span class="b${b[0]===cur?' cur':''}" style="flex-grow:${b[1]}">${esc(onbStageName(b[0]))}</span>`).join('');
+  const dots=P.steps.filter(x=>x.k!=='pre').map(x=>`<i class="d${x.done?' ok':x.skip?' sk':x.late?' lt':''}${x.k==='end'?' end':''}" style="inset-inline-start:${pos(x.d).toFixed(2)}%" title="${esc(optL(x.t)+' · '+fmtDate(x.d))}"></i>`).join('');
+  const p=pos(today), now=(onbIsActive(r) && n>=1 && n<=len)? `<i class="now${p>72?' e':''}" style="inset-inline-start:${p.toFixed(2)}%"><b class="num">${esc(onbt('dayOf')(n, len))}</b></i>` : '';
+  return `<div class="onb-track" role="img" aria-label="${esc(onbt('track')+': '+(n>=1 && n<=len? onbt('dayOf')(n, len) : onbStageName(cur)))}"><div class="trk"><div class="bands">${bands}</div><div class="line">${dots}</div>${now}</div><div class="ends num"><span>${esc(fmtDate(r.start))}</span><span>${esc(fmtDate(P.end))}</span></div></div>`;
+}
+function onbStateHTML(x, r){
+  if(x.k==='end' && x.done && r && !onbIsActive(r)) return `<span class="s${r.st==='confirmed'?' ok':''}">${esc(onbt('stOn')(onbStageName(r.st), fmtDate(x.done)))}</span>`;
+  if(x.done) return `<span class="s ok">${esc(onbt('doneOn')(fmtDate(x.done)))}</span>`;
+  if(x.skip) return `<span class="s">${esc(onbt('preProg'))}</span>`;
+  if(!x.open) return `<span class="s">${esc(onbt('closed'))}</span>`;
+  const n=daysBetween(todayISO(), x.d);
+  return n<0? `<span class="s lt">${esc(t('overdueBy')(-n))}</span>` : n===0? `<span class="s td">${esc(onbt('today'))}</span>` : `<span class="s">${esc(x.k==='end'? onbt('left')(n) : onbt('inDays')(n))}</span>`;
+}
+function onbPageHTML(r){
+  const P=onbPlan(r), on=onbIsActive(r), ro=!canWrite() || !on, today=todayISO(), wk=toISO(addDays(parseISO(today),7)), st=onbStage(r, P.end), chk=r.chk||{};
+  const bd=(l)=> l.filter(Boolean).map(x=>`<bdi>${esc(x)}</bdi>`).join(' · ');
+  const meta=bd([r.title, r.dept, r.no? onbt('empNo')(r.no) : '']), meta2=bd([r.mgr? onbt('mgr')(r.mgr) : '', r.buddy? onbt('buddy')(r.buddy) : '', onbt(r.start<=today? 'started' : 'starts')(fmtDate(r.start))]);
+  const steps=P.steps.map(x=>{
+    const can= !ro && !x.part && x.k!=='end';
+    const act= x.part? `<span class="num muted">${x.part[0]} / ${x.part[1]}</span>` : !can? '' : x.done? `<button type="button" class="btn sm" data-action="onb-untick" data-k="${x.k}" data-fk="s-${x.k}">${esc(onbt('undo'))}</button>` : `<button type="button" class="btn sm${(x.open && x.d<=wk)?' primary':''}" data-action="onb-tick" data-k="${x.k}" data-fk="s-${x.k}">${esc(onbt('tick'))}</button>`;
+    return `<li class="${(x.done && !(x.k==='end' && r.st!=='confirmed'))?'ok':(x.skip||!x.open)?'sk':x.late?'lt':''}"><i class="mk${x.k==='end'?' end':''}"></i><div class="what"><b>${esc(optL(x.t))}</b><small>${esc(onbWho(r, x.who))}${x.note? ' · '+esc(optL(x.note)) : ''}</small></div><div class="when num">${esc(fmtDate(x.d))}</div><div class="st">${onbStateHTML(x, r)}</div><div class="go">${act}</div></li>`; }).join('');
+  const box=(part)=> ONB_CHK.filter(c=>c[1]===part).map(c=>{ const v=chk[c[0]]||''; return `<div class="onb-c${v?' on':''}"><label><input type="checkbox" data-action="onb-chk" data-k="${c[0]}" data-fk="c-${c[0]}" ${v?'checked':''} ${ro?'disabled':''}><span class="tx">${esc(optL(c[2]))}</span></label><span class="ow">${esc(onbWho(r, c[3]))}</span><span class="dt">${v? (ro? `<span class="num">${esc(fmtDate(v))}</span>` : `<input type="date" class="num" data-action="onb-chkd" data-k="${c[0]}" value="${esc(v)}" aria-label="${esc(onbt('chkDate'))}">`) : ''}</span></div>`; }).join('');
+  const cnt=(part)=>{ const l=ONB_CHK.filter(c=>c[1]===part); return `${l.filter(c=>chk[c[0]]).length} / ${l.length}`; };
+  const notes=[P.eid? onbt('eidNote')(P.eid) : '', Number(r.sick)>0? onbt('sickNote')(Number(r.sick)) : ''].filter(Boolean).join(' · ');
+  return `<div class="onb onb-page" data-id="${esc(r.id)}">
+    <div class="onb-top"><button type="button" class="btn" data-action="onb-back">${L()==='ar'?'›':'‹'} ${esc(onbt('back'))}</button><span class="sp"></span>${canWrite()? `<button type="button" class="btn" data-action="onb-edit">${esc(onbt('edit'))}</button>` : ''}</div>
+    <header class="onb-h"><div><h2><bdi>${esc(r.name)}</bdi></h2>${meta? `<p>${meta}</p>` : ''}<p>${meta2}</p></div><span class="onb-st ${st}">${esc(onbStageName(st))}</span></header>
+    ${onbTrackHTML(r, P)}
+    ${notes? `<p class="onb-law">${esc(notes)}</p>` : ''}
+    <section class="onb-sec"><h3>${esc(onbt('steps'))}</h3><ol class="onb-steps">${steps}</ol></section>
+    <section class="onb-sec"><h3>${esc(onbt('chk'))}</h3><div class="onb-cg"><h4><span>${esc(onbt('chkPre'))}</span><span class="num">${cnt('pre')}</span></h4>${box('pre')}</div><div class="onb-cg"><h4><span>${esc(onbt('chkD1'))}</span><span class="num">${cnt('d1')}</span></h4>${box('d1')}</div></section>
+    <p class="onb-law">${esc(onbt('law'))}</p></div>`;
+}
+function onbRefresh(){ const body=$('#body'); if(body && S.view==='board' && S.section==='onb' && hasOnb(S.board)) onbRenderBody(body); }
+function onbShow(id){ S.section='onb'; S.report=null; S.edit=null; S.onbUI.open=id||null; setHash(); S.mainKey=''; render(); const m=$('#main'); if(m) m.scrollTop=0; }
+
+/* ----- the employee form ----- */
+function onbOpenForm(id){
+  const U=S.onbUI; if(!canWrite()) return;
+  if(id){ const r=S.onb.get(id); if(!r) return; U.dlg={id, confirm:false, draft:{name:r.name||'', no:r.no||'', title:r.title||'', dept:r.dept||'', mgr:r.mgr||'', buddy:r.buddy||'', start:r.start, days:r.days||ONB_DAYS, sick:r.sick||0, st:r.st||'active', out:r.out||''}}; }
+  else U.dlg={id:null, confirm:false, draft:{name:'', no:'', title:'', dept:'', mgr:'', buddy:'', start:todayISO(), days:ONB_DAYS, sick:0, st:'active', out:'', fromNow:true}};
+  onbDlgRender(); setTimeout(()=>{ const el=$('#ob-name'); if(el) el.focus(); }, 30);
+}
+function onbDlgRender(){
+  let host=$('#onbhost'); const D=S.onbUI.dlg;
+  if(!D){ if(host) host.innerHTML=''; return; }
+  if(!host){ host=document.createElement('div'); host.id='onbhost'; document.getElementById('app').appendChild(host); }
+  const x=D.draft, inp=(id,f,label,type,extra)=> field(id, label, `<input id="${id}" data-of="${f}" ${type?`type="${type}"`:'dir="auto"'} value="${esc(x[f])}" autocomplete="off" ${extra||''}>`);
+  host.innerHTML=`<div class="onb-ov" data-action="onb-ov"><div class="onb-dlg" role="dialog" aria-modal="true" aria-labelledby="ob-h"><h3 id="ob-h">${esc(onbt(D.id?'dlgEdit':'dlgAdd'))}</h3>
+    <div class="fgrid">${inp('ob-name','name',onbt('fName'),'','maxlength="120"')}${inp('ob-no','no',onbt('fNo'),'','maxlength="20"')}${inp('ob-title','title',onbt('fTitle'),'','maxlength="120"')}${inp('ob-dept','dept',onbt('fDept'),'','maxlength="80"')}${inp('ob-mgr','mgr',onbt('fMgr'),'','maxlength="120"')}${inp('ob-buddy','buddy',onbt('fBuddy'),'','maxlength="120"')}${inp('ob-start','start',onbt('fStart'),'date')}${inp('ob-days','days',onbt('fDays'),'number',`min="1" max="${ONB_MAX}"`)}${inp('ob-sick','sick',onbt('fSick'),'number','min="0" max="180"')}
+      ${D.id? field('ob-st', onbt('fSt'), `<select id="ob-st" data-of="st">${ONB_ST.map(s=>`<option value="${s[0]}" ${x.st===s[0]?'selected':''}>${esc(optL(s[1]))}</option>`).join('')}</select>`) + (x.st!=='active'? inp('ob-out','out',onbt('fOut'),'date') : '') : ((parseISO(x.start) && x.start<todayISO())? `<label class="full onb-from"><input type="checkbox" id="ob-from" data-action="onb-from" ${x.fromNow?'checked':''}><span>${esc(onbt('fromNow'))}</span></label>` : '')}</div>
+    <div class="onb-acts"><button type="button" class="btn primary" data-action="onb-save">${esc(onbt('save'))}</button><button type="button" class="btn" data-action="onb-cancel">${esc(onbt('cancel'))}</button><span class="sp"></span>${D.id? `<button type="button" class="btn${D.confirm?' primary':''}" data-action="onb-del">${esc(onbt(D.confirm?'delAsk':'del'))}</button>` : ''}</div></div></div>`;
+}
+async function onbSaveForm(){
+  const U=S.onbUI, D=U.dlg; if(!D || !canWrite()) return false; const x=D.draft; x.name=String(x.name||'').trim();
+  if(!x.name || !parseISO(x.start)){ const el=$(!x.name? '#ob-name' : '#ob-start'); if(el){ el.classList.add('bad'); el.focus(); } return false; }
+  const prev=D.id? S.onb.get(D.id) : null, rec={...(prev||{}), ...x, id:D.id, board:S.board};
+  if(rec.st==='active') rec.out=''; else if(!parseISO(rec.out)) rec.out=todayISO();
+  if(!prev && x.fromNow && x.start<todayISO()) rec.ms=onbSkipBefore(rec, todayISO());
+  const id=await saveOnb(rec); if(!id) return false;
+  U.dlg=null; onbDlgRender(); if(!prev) U.open=id; S.mainKey=''; render(); calRefresh(); return true;
+}
+async function onbPatch(id, fn, fk){
+  const r=S.onb.get(id); if(!r || !canWrite()) return; const next={...r, chk:{...(r.chk||{})}, ms:{...(r.ms||{})}}; fn(next);
+  const U=S.onbUI; U.fk=fk||''; clearTimeout(U.fkT); U.fkT=setTimeout(()=>{ U.fk=''; }, 1500);   // the control keeps the focus through the re-renders that follow a save
+  await saveOnb(next); onbRefresh(); calRefresh(); refreshSecCounts();
+}
+
+/* ----- bulk load and maintenance from the console, for the open department only ----- */
+const onbOk=()=> hasOnb(S.board) && !!keyOf(S.board) && canWrite();
+// A list of {name,no,title,dept,mgr,buddy,start,days,sick,k,from}. An item whose key "k" is already there updates that record.
+// "from": the steps dated before that day are marked as before tracking began, so a record loaded mid-way does not open late.
+async function onbImport(list){
+  const b=S.board; if(!onbOk()) return 'locked';
+  const byK=new Map(); for(const r of S.onb.values()) if(r.board===b && r.k) byK.set(r.k, r);
+  const ctx=onbCtx(); let n=0;
+  for(const e of list){ const old=e.k? byK.get(String(e.k)) : null, rec=old? {...old, ...e, id:old.id, board:b} : {...e, id:null, board:b}; const from=rec.from; delete rec.from;
+    if(from && !old && parseISO(rec.start)) rec.ms=onbSkipBefore(rec, from, ctx);
+    if(await saveOnb(rec)) n++; }
+  onbRefresh(); calRefresh(); refreshSecCounts(); return n;
+}
+window.__marnOnb={
+  list:()=> onbOk()? onbAll().map(r=>({...r})) : [],
+  plan:(id)=>{ const r=S.onb.get(id); return (r && onbOk())? onbPlan(r) : null; },
+  import:onbImport,
+  remove:async(ids)=>{ const b=S.board; if(!onbOk()) return 'locked'; let n=0; for(const id of ids){ const r=S.onb.get(id); if(r && r.board===b && await removeOnb(id)) n++; } onbRefresh(); calRefresh(); refreshSecCounts(); return n; }
+};
+
+/* ----- events ----- */
+document.addEventListener('click', async (ev)=>{
+  const el=ev.target.closest('[data-action]'); if(!el) return; const a=el.dataset.action, U=S.onbUI;
+  if(a==='sec'){ if(el.dataset.sec==='onb' && U.open){ U.open=null; onbRefresh(); } return; }      // the tab itself leads to the list
+  if(a.slice(0,4)!=='onb-') return;
+  const pid=()=>{ const p=el.closest('.onb-page'); return p? p.dataset.id : null; };
+  if(a==='onb-open') onbShow(el.dataset.id);
+  else if(a==='onb-back'){ U.open=null; onbRefresh(); const m=$('#main'); if(m) m.scrollTop=0; }
+  else if(a==='onb-add') onbOpenForm(null);
+  else if(a==='onb-edit') onbOpenForm(pid());
+  else if(a==='onb-ov'){ if(ev.target===el){ U.dlg=null; onbDlgRender(); } }
+  else if(a==='onb-cancel'){ U.dlg=null; onbDlgRender(); }
+  else if(a==='onb-save'){ el.disabled=true; if(!(await onbSaveForm())) el.disabled=false; }
+  else if(a==='onb-del'){ const D=U.dlg; if(!D || !D.id || !canWrite()) return; if(!D.confirm){ D.confirm=true; onbDlgRender(); return; } el.disabled=true; if(await removeOnb(D.id)){ U.dlg=null; U.open=null; onbDlgRender(); S.mainKey=''; render(); calRefresh(); } else el.disabled=false; }
+  else if(a==='onb-tick' || a==='onb-untick'){ const id=pid(), k=el.dataset.k; if(!id || !k) return; el.disabled=true; await onbPatch(id, (r)=>{ if(a==='onb-tick') r.ms[k]={done:todayISO()}; else delete r.ms[k]; }, el.dataset.fk); }
+});
+document.addEventListener('change', async (ev)=>{
+  const el=ev.target; if(!el.dataset) return; const a=el.dataset.action;
+  if(a==='onb-all'){ S.onbUI.all=el.checked; onbRefresh(); return; }
+  if(a==='onb-from'){ if(S.onbUI.dlg) S.onbUI.dlg.draft.fromNow=el.checked; return; }
+  if(el.id==='ob-start' && S.onbUI.dlg && !S.onbUI.dlg.id){ onbDlgRender(); const n=$('#ob-start'); if(n) n.focus(); return; }
+  if(a==='onb-chk' || a==='onb-chkd'){ const p=el.closest('.onb-page'); if(!p) return; const k=el.dataset.k, v= a==='onb-chk'? (el.checked? todayISO() : '') : (parseISO(el.value)? el.value : null); if(v===null) return;
+    el.disabled=true; await onbPatch(p.dataset.id, (r)=>{ if(v) r.chk[k]=v; else delete r.chk[k]; }, 'c-'+k); return; }
+  if(el.dataset.of==='st' && S.onbUI.dlg && el.closest('#onbhost')){ S.onbUI.dlg.draft.st=el.value; if(el.value!=='active' && !S.onbUI.dlg.draft.out) S.onbUI.dlg.draft.out=todayISO(); onbDlgRender(); const n=$('#ob-st'); if(n) n.focus(); }
+});
+document.addEventListener('input', (ev)=>{ const el=ev.target, D=S.onbUI.dlg; if(!D || !el.dataset || !el.dataset.of || !el.closest('#onbhost')) return; D.draft[el.dataset.of]=el.value; el.classList.remove('bad'); });
+document.addEventListener('keydown', (ev)=>{
+  if(ev.key==='Escape' && S.onbUI.dlg){ S.onbUI.dlg=null; onbDlgRender(); return; }
+  if(ev.key==='Enter' && S.onbUI.dlg && ev.target.closest && ev.target.closest('#onbhost') && ev.target.tagName==='INPUT'){ ev.preventDefault(); const b=$('#onbhost [data-action="onb-save"]'); if(b) b.click(); return; }
+  if((ev.key==='Enter' || ev.key===' ') && ev.target.matches && ev.target.matches('.onb [role="button"][data-action]')){ ev.preventDefault(); ev.target.click(); }
+});
+
 /* ---------- boot ---------- */
 async function boot(){
   try{ const l=localStorage.getItem('marn.lang'); if(l==='en'||l==='ar') S.lang=l; }catch(e){}
   try{ const v=localStorage.getItem('marn.bview'); if(['table','kanban','timeline','matrix'].includes(v)) S.boardView=v; }catch(e){}
   const hash=(location.hash||'').replace('#','');
   const [h1,h2]=hash.split('/');
-  if(['home','ceo','access','mine','overdue','activity'].includes(h1)) S.view=h1; else if(BOARDS.some(b=>b.id===h1)){ S.view='board'; S.board=h1; if(SECTIONS.includes(h2) || (h2==='cal' && hasCal(h1))) S.section=h2; } else if(h1==='ox' && oxPage(h2)){ S.view='ox'; S.oxPage=h2; }
+  if(['home','ceo','access','mine','overdue','activity'].includes(h1)) S.view=h1; else if(BOARDS.some(b=>b.id===h1)){ S.view='board'; S.board=h1; if(SECTIONS.includes(h2) || ((h2==='cal' || h2==='onb') && hasCal(h1))) S.section=h2; } else if(h1==='ox' && oxPage(h2)){ S.view='ox'; S.oxPage=h2; }
   setLang(S.lang);
   await restoreKey();
   const caps = window.__marnCapsPromise ? await window.__marnCapsPromise : (window.__marnCaps || null);
