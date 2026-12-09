@@ -1209,6 +1209,122 @@ svg.fish .more{fill:var(--g5);font-size:12px;font-weight:700}
   .onb-c .ow{grid-column:1;grid-row:2;padding-inline-start:27px}
   .onb-c .dt{grid-column:2;grid-row:1 / span 2}
 }
+/* part two: indicators, goals, reviews, decision and their forms */
+.onb-t td.title .t .onb-st{margin-inline-start:8px;font-weight:500;vertical-align:1px}
+.onb-kpi{margin-top:22px}
+.onb-kpi h3{margin:0 0 8px;font-size:15px;font-weight:700}
+.onb-kg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--g2);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow-1)}
+.onb-kg .k{min-width:0;padding:12px 16px;border-inline-end:1px solid var(--g2)}
+.onb-kg .k:last-child{border-inline-end:0}
+.onb-kg .l{display:block;font-size:12.5px;color:var(--g5)}
+.onb-kg b{display:block;font-size:24px;line-height:1.3;font-weight:700}
+.onb-kg .ok b{color:var(--accent)}
+.onb-kg .bad b::after{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--fg);margin-inline-start:8px;vertical-align:4px}
+.onb-kg .na b{color:var(--g4)}
+.onb-kg small{display:block;font-size:12px;color:var(--g5)}
+.onb-sh{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.onb-sh h3{margin:0;margin-inline-end:auto}
+.onb-sh .muted{font-size:12.5px}
+.onb-h4{margin:16px 0 8px;font-size:13px;font-weight:700}
+.onb-none{margin:0;padding:12px 14px;border:1px dashed var(--g3);border-radius:var(--radius);color:var(--g5);font-size:13px}
+.onb-gt{min-width:560px}
+.onb-gt th{cursor:default}
+.onb-gt td{white-space:normal}
+.onb-gt th:nth-child(3),.onb-gt th:nth-child(4){width:128px}
+.onb-g,.onb-res{display:inline-block;border:1px solid var(--g3);border-radius:999px;padding:0 9px;font-size:12px;line-height:20px;white-space:nowrap;color:var(--g6)}
+.onb-g.y,.onb-res.ok{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.onb-g.n,.onb-res.risk{background:var(--fg);border-color:var(--fg);color:var(--bg)}
+.onb-g.na{border-style:dashed;color:var(--g5)}
+.onb-rvs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.onb-rv{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:12px 14px;border:1px solid var(--g2);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow-1)}
+.onb-rv h4{margin:0 0 2px;font-size:14px;font-weight:700}
+.onb-rv p{margin:0;font-size:12.5px;color:var(--g5)}
+.onb-rv .big{font-size:24px;line-height:1.3;font-weight:700;color:var(--fg)}
+.onb-rv .big small{font-size:12.5px;font-weight:400;color:var(--g5)}
+.onb-rv .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:10px}
+.onb-dd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;border:1px solid var(--g2);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow-1)}
+.onb-dd>div{min-width:0;padding:10px 14px;border-inline-end:1px solid var(--g2)}
+.onb-dd>div:nth-child(3){border-inline-end:0}
+.onb-dd .full{grid-column:1 / -1;border-inline-end:0;border-top:1px solid var(--g2)}
+.onb-dd dt{font-size:12px;color:var(--g5)}
+.onb-dd dd{margin:2px 0 0;font-weight:500;white-space:pre-wrap}
+@container (max-width:760px){
+  .onb-kg{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .onb-kg .k:nth-child(2){border-inline-end:0}
+  .onb-kg .k:nth-child(-n+2){border-bottom:1px solid var(--g2)}
+  .onb-rvs{grid-template-columns:minmax(0,1fr)}
+  .onb-dd{grid-template-columns:minmax(0,1fr)}
+  .onb-dd>div{border-inline-end:0;border-top:1px solid var(--g2)}
+  .onb-dd>div:first-child{border-top:0}
+}
+.onb-d2{width:min(680px,100%)}
+.onb-d2.wide{width:min(940px,100%)}
+.onb-d2 h4{margin:16px 0 8px;font-size:13px;font-weight:700}
+.onb-d2 h4 small{margin-inline-start:6px;font-weight:400;color:var(--g5)}
+.onb-d2>.field{margin-top:10px}
+.onb-d2 .field textarea{min-height:58px}
+.onb-d2 .bad{border-color:var(--fg);box-shadow:0 0 0 2px var(--g3)}
+.onb-gr{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.2fr) 150px 128px;align-items:center;gap:6px 8px;margin-bottom:6px}
+.onb-gr.h{margin-bottom:4px;font-size:12px;color:var(--g5)}
+.onb-gr input:not([type="checkbox"]),.onb-gr select{width:100%;min-width:0;height:34px;padding:0 9px;border:1px solid var(--g3);border-radius:var(--radius-s);background:var(--surface);color:var(--fg);font:inherit}
+.onb-ck{display:flex;align-items:center;height:34px}
+.onb-ck input,.onb-pick input{flex:none;width:17px;height:17px;margin:0;accent-color:var(--accent)}
+.onb-d2 .fgrid{margin-top:12px}
+.onb-chk>summary{display:flex;align-items:center;gap:10px;margin-bottom:8px;cursor:pointer;list-style:none}
+.onb-chk>summary::-webkit-details-marker{display:none}
+.onb-chk>summary h3{margin:0}
+.onb-chk>summary::after{content:"";flex:none;width:8px;height:8px;margin:-4px 4px 0;margin-inline-start:auto;border:solid var(--g5);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.onb-chk[open]>summary::after{margin-top:4px;transform:rotate(-135deg)}
+.onb-chk:not([open])>summary{margin-bottom:0;padding:10px 16px;border:1px solid var(--g2);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow-1)}
+.onb-ax{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--g2)}
+.onb-ax .sc{flex:none;display:flex;gap:4px}
+.onb-ax label{position:relative;cursor:pointer}
+.onb-ax input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}
+.onb-ax b{display:grid;place-items:center;width:32px;height:30px;border:1px solid var(--g3);border-radius:var(--radius-s);font-weight:500;color:var(--g6)}
+.onb-ax input:checked+b{background:var(--fg);border-color:var(--fg);color:var(--bg)}
+.onb-ax input:focus-visible+b{outline:2px solid var(--fg);outline-offset:2px}
+.onb-pick{display:flex;flex-wrap:wrap;gap:8px 18px}
+.onb-pick label{display:flex;align-items:center;gap:7px;cursor:pointer}
+.onb-pick input.bad{box-shadow:0 0 0 2px var(--fg)}
+@media (max-width:700px){
+  .onb-gr{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding-bottom:8px;border-bottom:1px solid var(--g2)}
+  .onb-gr.h{display:none}
+}
+/* the printed forms */
+#onbprint{display:none}
+@page onbf{size:A4;margin:14mm}
+@media print{
+  html.onb-printing body>*:not(#onbprint){display:none!important}
+  html.onb-printing body{background:#fff}
+  html.onb-printing #onbprint{display:block!important;page:onbf;color:#1B191A;font-family:var(--font-latin);font-size:10pt;line-height:1.5;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  html.onb-printing #onbprint[dir="rtl"]{font-family:var(--font-arabic)}
+  #onbprint .pf{break-after:page}
+  #onbprint .pf:last-child{break-after:auto}
+  #onbprint .pf-h{display:flex;align-items:center;gap:14px;padding-bottom:6px;margin-bottom:9px;border-bottom:2px solid #056D69}
+  #onbprint .pf-logo svg{display:block;height:26px;width:auto}
+  #onbprint h1{margin:0;font-size:15pt;line-height:1.3}
+  #onbprint .pf-h p{margin:0;font-size:8.5pt;color:#6E6861}
+  #onbprint h2{margin:8px 0 4px;font-size:10.5pt;break-after:avoid}
+  #onbprint table{width:100%;table-layout:fixed;border-collapse:collapse;margin:0 0 6px;break-inside:avoid}
+  #onbprint .w16{width:16%}
+  #onbprint .w22{width:22%}
+  #onbprint .w28{width:28%}
+  #onbprint th,#onbprint td{padding:3px 7px;border:1px solid #CFC8BD;text-align:start;vertical-align:top;font-size:9.5pt}
+  #onbprint th{background:#F3EFE8;font-weight:700}
+  #onbprint th.g{background:#fff;font-size:9pt;color:#3B3837}
+  #onbprint .pf-info th{width:19%}
+  #onbprint .pf-info td{width:31%}
+  #onbprint tr.r td{height:20px}
+  #onbprint .c{width:34px;text-align:center}
+  #onbprint .cd{width:52px;text-align:center}
+  #onbprint .pf-box{min-height:46px;padding:5px 8px;border:1px solid #CFC8BD;white-space:pre-wrap;font-size:9.5pt}
+  #onbprint .pf-opts{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0 0 6px}
+  #onbprint .pf-sig{display:flex;gap:18px;margin-top:12px;break-inside:avoid}
+  #onbprint .pf-sig div{flex:1}
+  #onbprint .pf-sig b{font-size:9.5pt}
+  #onbprint .pf-sig i{display:block;height:28px;border-bottom:1px solid #1B191A}
+  #onbprint .pf-sig small{font-size:8pt;color:#6E6861}
+}
 @media print{
   .topbar,.rail,#idbar,.vhead .actions,.vhead .back,.sectabs,.pviewbar .tabs,.toasts,#drawerhost{display:none!important}
   #app,.shell,.main{display:block!important;height:auto!important;overflow:visible!important;padding:0!important}
@@ -5138,7 +5254,7 @@ function onbListHTML(){
   const all=onbAll().map(r=>({r, P:onbPlan(r, ctx)})), act=all.filter(x=>onbIsActive(x.r)), list=(U.all? all : act);
   let due=0, late=0; for(const x of act) for(const sx of x.P.steps){ if(!sx.open) continue; if(sx.d<today) late++; else if(sx.d<=wk) due++; }
   const sum=`<div class="onb-sum"><div class="k"><b class="num">${act.length}</b><span>${esc(onbt('sIn'))}</span></div><div class="k"><b class="num">${due}</b><span>${esc(onbt('sDue'))}</span></div><div class="k${late?' bad':''}"><b class="num">${late}</b><span>${esc(onbt('sLate'))}</span></div>${all.length>act.length? `<label class="onb-all"><input type="checkbox" data-action="onb-all" ${U.all?'checked':''}> ${esc(onbt('all'))}</label>` : ''}</div>`;
-  if(!list.length) return `<div class="onb">${sum}<div class="empty"><b>${esc(onbt('none'))}</b>${esc(onbt('noneHint'))}</div></div>`;
+  if(!list.length) return `<div class="onb">${sum}<div class="empty"><b>${esc(onbt('none'))}</b>${esc(onbt('noneHint'))}</div>${all.length? onbKpiHTML() : ''}</div>`;
   const key=(x)=>{ const n=onbNext(x.P); return (onbIsActive(x.r)?'0':'1')+(n? n.d : x.P.end)+x.r.start; };
   list.sort((a,b)=> key(a)<key(b)? -1 : 1);
   const rows=list.map(({r,P})=>{
@@ -5146,8 +5262,8 @@ function onbListHTML(){
     const meta=[r.title, r.dept, r.mgr? onbt('mgr')(r.mgr) : ''].filter(Boolean).map(x=>`<bdi>${esc(x)}</bdi>`).join('');
     const chip=`<span class="onb-st ${st}">${esc(onbStageName(st))}</span>`;
     const day= !on? chip : `<div class="onb-dl">${n<1? `<span class="muted">${esc(onbt('startsIn')(1-n))}</span>` : `<b class="num">${esc(onbt('dayOf')(Math.min(n,P.len), P.len))}</b>`}${chip}</div><span class="onb-bar"><i style="width:${pct}%"></i></span>`;
-    return `<tr class="task${on?'':' done'}"><td class="title" role="button" tabindex="0" data-action="onb-open" data-id="${esc(r.id)}"><div class="t"><bdi>${esc(r.name)}</bdi></div><div class="meta">${meta}</div></td><td>${day}</td><td class="onb-nx">${nx? `<div class="t2">${esc(optL(nx.t))}</div>${onbDue(nx.d)}` : `<span class="muted">${esc(on? onbt('noNext') : '·')}</span>`}</td><td>${on? `<span class="due">${esc(fmtDate(P.end))}<span class="dl">${esc(today<=P.end? onbt('left')(daysBetween(today, P.end)) : t('overdueBy')(daysBetween(P.end, today)))}</span></span>` : `<span class="due">${esc(fmtDate(r.out||P.end))}</span>`}</td></tr>`; }).join('');
-  return `<div class="onb">${sum}<div class="tscroll"><table class="ttable onb-t"><thead><tr><th>${esc(onbt('cEmp'))}</th><th>${esc(onbt('cDayStage'))}</th><th>${esc(onbt('cNext'))}</th><th>${esc(onbt('cEnd'))}</th></tr></thead><tbody>${rows}</tbody></table></div><p class="onb-law">${esc(onbt('law'))}</p></div>`;
+    return `<tr class="task${on?'':' done'}"><td class="title" role="button" tabindex="0" data-action="onb-open" data-id="${esc(r.id)}"><div class="t"><bdi>${esc(r.name)}</bdi>${onbRiskChip(r)}</div><div class="meta">${meta}</div></td><td>${day}</td><td class="onb-nx">${nx? `<div class="t2">${esc(optL(nx.t))}</div>${onbDue(nx.d)}` : `<span class="muted">${esc(on? onbt('noNext') : '·')}</span>`}</td><td>${on? `<span class="due">${esc(fmtDate(P.end))}<span class="dl">${esc(today<=P.end? onbt('left')(daysBetween(today, P.end)) : t('overdueBy')(daysBetween(P.end, today)))}</span></span>` : `<span class="due">${esc(fmtDate(r.out||P.end))}</span>`}</td></tr>`; }).join('');
+  return `<div class="onb">${sum}<div class="tscroll"><table class="ttable onb-t"><thead><tr><th>${esc(onbt('cEmp'))}</th><th>${esc(onbt('cDayStage'))}</th><th>${esc(onbt('cNext'))}</th><th>${esc(onbt('cEnd'))}</th></tr></thead><tbody>${rows}</tbody></table></div>${onbKpiHTML()}<p class="onb-law">${esc(onbt('law'))}</p></div>`;
 }
 
 /* ----- one employee: the path of the probation, the steps and the checklist ----- */
@@ -5171,23 +5287,24 @@ function onbPageHTML(r){
   const bd=(l)=> l.filter(Boolean).map(x=>`<bdi>${esc(x)}</bdi>`).join(' · ');
   const meta=bd([r.title, r.dept, r.no? onbt('empNo')(r.no) : '']), meta2=bd([r.mgr? onbt('mgr')(r.mgr) : '', r.buddy? onbt('buddy')(r.buddy) : '', onbt(r.start<=today? 'started' : 'starts')(fmtDate(r.start))]);
   const steps=P.steps.map(x=>{
-    const can= !ro && !x.part && x.k!=='end';
-    const act= x.part? `<span class="num muted">${x.part[0]} / ${x.part[1]}</span>` : !can? '' : x.done? `<button type="button" class="btn sm" data-action="onb-untick" data-k="${x.k}" data-fk="s-${x.k}">${esc(onbt('undo'))}</button>` : `<button type="button" class="btn sm${(x.open && x.d<=wk)?' primary':''}" data-action="onb-tick" data-k="${x.k}" data-fk="s-${x.k}">${esc(onbt('tick'))}</button>`;
+    const can= !ro && !x.part && x.k!=='end', isRev=ONB_REVS.some(v=>v[0]===x.k), hasRev=isRev && !!((r.rev||{})[x.k]||{}).d;
+    const act= x.part? `<span class="num muted">${x.part[0]} / ${x.part[1]}</span>` : (isRev && (hasRev || !x.done))? ((canWrite() && (on || hasRev))? `<button type="button" class="btn sm${(!hasRev && x.open && x.d<=wk)?' primary':''}" data-action="onb-rev" data-k="${x.k}" data-fk="s-${x.k}">${esc(onbt(hasRev? 'view2' : 'rec2'))}</button>` : '') : !can? '' : x.done? `<button type="button" class="btn sm" data-action="onb-untick" data-k="${x.k}" data-fk="s-${x.k}">${esc(onbt('undo'))}</button>` : `<button type="button" class="btn sm${(x.open && x.d<=wk)?' primary':''}" data-action="onb-tick" data-k="${x.k}" data-fk="s-${x.k}">${esc(onbt('tick'))}</button>`;
     return `<li class="${(x.done && !(x.k==='end' && r.st!=='confirmed'))?'ok':(x.skip||!x.open)?'sk':x.late?'lt':''}"><i class="mk${x.k==='end'?' end':''}"></i><div class="what"><b>${esc(optL(x.t))}</b><small>${esc(onbWho(r, x.who))}${x.note? ' · '+esc(optL(x.note)) : ''}</small></div><div class="when num">${esc(fmtDate(x.d))}</div><div class="st">${onbStateHTML(x, r)}</div><div class="go">${act}</div></li>`; }).join('');
   const box=(part)=> ONB_CHK.filter(c=>c[1]===part).map(c=>{ const v=chk[c[0]]||''; return `<div class="onb-c${v?' on':''}"><label><input type="checkbox" data-action="onb-chk" data-k="${c[0]}" data-fk="c-${c[0]}" ${v?'checked':''} ${ro?'disabled':''}><span class="tx">${esc(optL(c[2]))}</span></label><span class="ow">${esc(onbWho(r, c[3]))}</span><span class="dt">${v? (ro? `<span class="num">${esc(fmtDate(v))}</span>` : `<input type="date" class="num" data-action="onb-chkd" data-k="${c[0]}" value="${esc(v)}" aria-label="${esc(onbt('chkDate'))}">`) : ''}</span></div>`; }).join('');
   const cnt=(part)=>{ const l=ONB_CHK.filter(c=>c[1]===part); return `${l.filter(c=>chk[c[0]]).length} / ${l.length}`; };
   const notes=[P.eid? onbt('eidNote')(P.eid) : '', Number(r.sick)>0? onbt('sickNote')(Number(r.sick)) : ''].filter(Boolean).join(' · ');
   return `<div class="onb onb-page" data-id="${esc(r.id)}">
-    <div class="onb-top"><button type="button" class="btn" data-action="onb-back">${L()==='ar'?'›':'‹'} ${esc(onbt('back'))}</button><span class="sp"></span>${canWrite()? `<button type="button" class="btn" data-action="onb-edit">${esc(onbt('edit'))}</button>` : ''}</div>
-    <header class="onb-h"><div><h2><bdi>${esc(r.name)}</bdi></h2>${meta? `<p>${meta}</p>` : ''}<p>${meta2}</p></div><span class="onb-st ${st}">${esc(onbStageName(st))}</span></header>
+    <div class="onb-top"><button type="button" class="btn" data-action="onb-back">${L()==='ar'?'›':'‹'} ${esc(onbt('back'))}</button><span class="sp"></span><button type="button" class="btn" data-action="onb-print" data-f="all">${esc(onbt('print'))}</button>${canWrite()? `<button type="button" class="btn" data-action="onb-edit">${esc(onbt('edit'))}</button>` : ''}</div>
+    <header class="onb-h"><div><h2><bdi>${esc(r.name)}</bdi></h2>${meta? `<p>${meta}</p>` : ''}<p>${meta2}</p></div>${onbRiskChip(r)}<span class="onb-st ${st}">${esc(onbStageName(st))}</span></header>
     ${onbTrackHTML(r, P)}
     ${notes? `<p class="onb-law">${esc(notes)}</p>` : ''}
-    <section class="onb-sec"><h3>${esc(onbt('steps'))}</h3><ol class="onb-steps">${steps}</ol></section>
-    <section class="onb-sec"><h3>${esc(onbt('chk'))}</h3><div class="onb-cg"><h4><span>${esc(onbt('chkPre'))}</span><span class="num">${cnt('pre')}</span></h4>${box('pre')}</div><div class="onb-cg"><h4><span>${esc(onbt('chkD1'))}</span><span class="num">${cnt('d1')}</span></h4>${box('d1')}</div></section>
+    <section class="onb-sec"><h3>${esc(onbt('steps'))}</h3><ol class="onb-steps">${steps}</ol><p class="onb-law">${esc(onbt('weekly'))}</p></section>
+    <details class="onb-sec onb-chk"${(S.onbUI.chk!=null? S.onbUI.chk : P.steps.some(x=>x.part && !x.done && !x.skip))? ' open' : ''}><summary><h3>${esc(onbt('chk'))}</h3><span class="num muted">${ONB_CHK.filter(c=>chk[c[0]]).length} / ${ONB_CHK.length}</span></summary><div class="onb-cg"><h4><span>${esc(onbt('chkPre'))}</span><span class="num">${cnt('pre')}</span></h4>${box('pre')}</div><div class="onb-cg"><h4><span>${esc(onbt('chkD1'))}</span><span class="num">${cnt('d1')}</span></h4>${box('d1')}</div></details>
+    ${onb2PageHTML(r, P)}
     <p class="onb-law">${esc(onbt('law'))}</p></div>`;
 }
 function onbRefresh(){ const body=$('#body'); if(body && S.view==='board' && S.section==='onb' && hasOnb(S.board)) onbRenderBody(body); }
-function onbShow(id){ S.section='onb'; S.report=null; S.edit=null; S.onbUI.open=id||null; setHash(); S.mainKey=''; render(); const m=$('#main'); if(m) m.scrollTop=0; }
+function onbShow(id){ S.section='onb'; S.report=null; S.edit=null; S.onbUI.open=id||null; S.onbUI.chk=null; setHash(); S.mainKey=''; render(); const m=$('#main'); if(m) m.scrollTop=0; }
 
 /* ----- the employee form ----- */
 function onbOpenForm(id){
@@ -5248,7 +5365,7 @@ document.addEventListener('click', async (ev)=>{
   if(a.slice(0,4)!=='onb-') return;
   const pid=()=>{ const p=el.closest('.onb-page'); return p? p.dataset.id : null; };
   if(a==='onb-open') onbShow(el.dataset.id);
-  else if(a==='onb-back'){ U.open=null; onbRefresh(); const m=$('#main'); if(m) m.scrollTop=0; }
+  else if(a==='onb-back'){ U.open=null; U.chk=null; onbRefresh(); const m=$('#main'); if(m) m.scrollTop=0; }
   else if(a==='onb-add') onbOpenForm(null);
   else if(a==='onb-edit') onbOpenForm(pid());
   else if(a==='onb-ov'){ if(ev.target===el){ U.dlg=null; onbDlgRender(); } }
@@ -5272,6 +5389,183 @@ document.addEventListener('keydown', (ev)=>{
   if(ev.key==='Enter' && S.onbUI.dlg && ev.target.closest && ev.target.closest('#onbhost') && ev.target.tagName==='INPUT'){ ev.preventDefault(); const b=$('#onbhost [data-action="onb-save"]'); if(b) b.click(); return; }
   if((ev.key==='Enter' || ev.key===' ') && ev.target.matches && ev.target.matches('.onb [role="button"][data-action]')){ ev.preventDefault(); ev.target.click(); }
 });
+
+/* ---------- Onboarding and probation, part two (9 December 2026) ----------
+   The forms of the plan, kept on the employee's record: the 90-day goals and the training plan, the three reviews
+   (days 30, 60 and 90: seven ratings, three answers, an overall result), the probation decision, a print view of the
+   forms filled in from the record, and the four indicators of the programme. Human Capital records each review from
+   the manager's signed form; "serious concerns" in the latest review flags the employee. */
+Object.assign(ONB_T.ar, {
+  goals:'أهداف الـ 90 يومًا', goalsNone:'لم تُسجَّل الأهداف بعد.', goalsDlg:'أهداف الـ 90 يومًا وخطة التدريب', rec2:'تسجيل', edit2:'تعديل', view2:'عرض', gGoal:'الهدف', gMeas:'المقياس', gDate:'التاريخ', gSt:'الحالة',
+  stg:(k)=>({s1:'الأيام 1 إلى 30: تعلّم', s2:'الأيام 31 إلى 60: ساهم', s3:'الأيام 61 إلى 90: امتلك'})[k], train:'خطة التدريب', trainNone:'لا برامج تدريب مسجلة بعد.', tProg:'البرنامج', tHow:'الطريقة', tDone:'أُنجز', addRow:'+ سطر',
+  revs:'المراجعات', revOf:(n)=>`مراجعة اليوم ${n}`, revAdd:'تسجيل المراجعة', revView:'عرض وتعديل', revDue:(d)=>`موعدها ${d}`, revOn:(d)=>`أُجريت في ${d}`, revDate:'تاريخ المراجعة', revAxes:'محاور التقييم', revScale:'1 ضعيف، 5 ممتاز', revAvg:'متوسط التقييم',
+  q1:'ما الذي سار بشكل جيد؟', q2:'ما الذي يحتاج إلى تحسين، وما الدعم المطلوب؟', q3:'ملاحظات الموظف', ov:'النتيجة العامة', sat:'رضا الموظف الجديد: استبيان اليوم 30 (من 5)', revDel:'حذف المراجعة', revHint:'تُسجَّل المراجعة من نموذج المدير الموقّع.',
+  dec:'قرار فترة التجربة', decSum:'ملخص المراجعات', decGoals:'نسبة تحقيق الأهداف', decRec:'توصية المدير المباشر', decUntil:'التمديد حتى تاريخ (بحد أقصى 180 يومًا إجمالًا)', decWhy:'الأسباب', decHc:'رأي رأس المال البشري', decFin:'القرار المعتمد', decFinNone:'لم يُعتمد بعد', decDate:'تاريخ القرار',
+  decNone:'لم تُسجَّل توصية بعد.', decNote:'اعتماد التثبيت أو إنهاء العقد يُغلق متابعة الموظف، واعتماد التمديد يمدّ فترة التجربة حتى التاريخ المحدد.', risk:'مخاوف جدية', print:'طباعة النماذج', printOne:'طباعة', f1:'نموذج خطة الـ 30-60-90 يومًا', f2:(n)=>`نموذج مراجعة اليوم ${n}`, f3:'نموذج قرار فترة التجربة',
+  sgMgr:'المدير المباشر', sgEmp:'الموظف', sgHc:'رأس المال البشري', sgHead:'مدير الإدارة', sgDate:'التاريخ والتوقيع', item:'البند', done2:'تم', endProb:'نهاية فترة التجربة', org:'شركة أعمال مرن · إدارة رأس المال البشري', axis:'المحور', review:'المراجعة',
+  weekly:'اللقاء الأسبوعي الفردي بين الموظف ومديره المباشر مستمر طوال الفترة، ولا يُسجَّل هنا كخطوة.', kpi:'مؤشرات البرنامج', k1:'جاهزية اليوم الأول كاملة', k2:'المراجعات في موعدها', k3:'المغادرون خلال أول 90 يومًا', k4:'رضا الموظف الجديد', target:(x)=>`المستهدف ${x}`, basis:(a,b)=>`${a} من ${b}`, noData:'لا بيانات بعد', t1:'100%', t2:'95% فأكثر', t3:'أقل من 10%', t4:'4 من 5 فأكثر', surveys:(n)=>`${n} استبيان` });
+Object.assign(ONB_T.en, {
+  goals:'90-day goals', goalsNone:'No goals recorded yet.', goalsDlg:'90-day goals and training plan', rec2:'Record', edit2:'Edit', view2:'View', gGoal:'Goal', gMeas:'Measure', gDate:'Date', gSt:'Status',
+  stg:(k)=>({s1:'Days 1 to 30: Learn', s2:'Days 31 to 60: Contribute', s3:'Days 61 to 90: Own'})[k], train:'Training plan', trainNone:'No training recorded yet.', tProg:'Programme', tHow:'Method', tDone:'Completed', addRow:'+ Row',
+  revs:'Reviews', revOf:(n)=>`Day ${n} review`, revAdd:'Record the review', revView:'View and edit', revDue:(d)=>`Due ${d}`, revOn:(d)=>`Held on ${d}`, revDate:'Review date', revAxes:'Rating axes', revScale:'1 weak, 5 excellent', revAvg:'Average rating',
+  q1:'What went well?', q2:'What needs to improve, and what support is needed?', q3:"The employee's notes", ov:'Overall result', sat:'New joiner satisfaction: day-30 survey (out of 5)', revDel:'Delete the review', revHint:"The review is recorded from the manager's signed form.",
+  dec:'Probation decision', decSum:'Summary of the reviews', decGoals:'Goal achievement', decRec:"The direct manager's recommendation", decUntil:'Extend until (180 days in total at most)', decWhy:'Reasons', decHc:"Human Capital's opinion", decFin:'Approved decision', decFinNone:'Not approved yet', decDate:'Decision date',
+  decNone:'No recommendation recorded yet.', decNote:'Approving a confirmation or an end of contract closes the tracking; approving an extension moves the end of probation to the date given.', risk:'Serious concerns', print:'Print the forms', printOne:'Print', f1:'30-60-90 day plan form', f2:(n)=>`Day ${n} review form`, f3:'Probation decision form',
+  sgMgr:'Direct manager', sgEmp:'Employee', sgHc:'Human Capital', sgHead:'Department head', sgDate:'Date and signature', item:'Item', done2:'Done', endProb:'End of probation', org:'Marn · Human Capital department', axis:'Axis', review:'Review',
+  weekly:'The weekly one-to-one between the employee and the direct manager runs throughout and is not recorded here as a step.', kpi:'Programme indicators', k1:'Fully ready on day one', k2:'Reviews on time', k3:'Leavers in the first 90 days', k4:'New joiner satisfaction', target:(x)=>`Target ${x}`, basis:(a,b)=>`${a} of ${b}`, noData:'No data yet', t1:'100%', t2:'95% or more', t3:'Below 10%', t4:'4 of 5 or more', surveys:(n)=> n===1? '1 survey' : `${n} surveys` });
+const ONB_AX=[O('Understanding of the role and responsibilities','فهم الدور والمسؤوليات'), O('Quality and accuracy of work','جودة العمل ودقته'), O('Productivity and meeting deadlines','الإنتاجية والالتزام بالمواعيد'), O('Knowledge of the systems and tools','المعرفة بالأنظمة والأدوات'),
+  O('Communication and teamwork','التواصل والعمل مع الفريق'), O('Attendance and following the policies','الالتزام بالحضور والسياسات'), O('Initiative and learning','المبادرة والتعلم')];
+const ONB_OV=[['ok',O('On track','على المسار الصحيح')],['watch',O('Needs follow-up and support','يحتاج متابعة ودعم')],['risk',O('Serious concerns','مخاوف جدية')]];
+const ONB_GS=[['',O('Not rated','لم يُقيَّم')],['y',O('Achieved','تحقق')],['p',O('Partly','جزئي')],['n',O('Not achieved','لا')]];
+const ONB_HOW=[['in',O('Internal','داخلي')],['ex',O('External','خارجي')],['self',O('Self-study','ذاتي')]];
+const ONB_REC=[['confirm',O('Confirm','تثبيت')],['extend',O('Extend','تمديد')],['end',O('Do not confirm and end the contract (Article 53)','عدم التثبيت وإنهاء العقد (المادة 53)')]];
+const ONB_REVS=[['r30',30],['r60',60],['r90',90]], ONB_STG=['s1','s2','s3'];
+const onbOpt=(l,k)=>{ const o=l.find(x=>x[0]===(k||'')); return o? optL(o[1]) : ''; };
+const onbRevAvg=(v)=>{ const l=((v&&v.sc)||[]).map(Number).filter(x=>x>=1 && x<=5); return l.length? l.reduce((a,b)=>a+b,0)/l.length : null; };
+function onbGoalPct(r){ const l=[]; for(const s of ONB_STG) for(const g of ((r.goals||{})[s]||[])){ if(g && g.g && g.st) l.push(g.st==='y'? 1 : g.st==='p'? 0.5 : 0); } return l.length? Math.round(l.reduce((a,b)=>a+b,0)/l.length*100) : null; }
+// the latest review recorded decides the flag
+function onbRisk(r){ if(!onbIsActive(r)) return false; const v=[...ONB_REVS].reverse().map(x=>(r.rev||{})[x[0]]).find(v=>v && v.d); return !!v && v.ov==='risk'; }
+const onbRiskChip=(r)=> onbRisk(r)? `<span class="onb-st over">${esc(onbt('risk'))}</span>` : '';
+
+/* ----- the four indicators of the programme ----- */
+function onbKpis(){
+  const ctx=onbCtx(), today=todayISO(), all=onbAll().filter(r=> r.start<=today);
+  let rd=0, rn=0, ot=0, on=0, lv=0;
+  for(const r of all){
+    const ms=r.ms||{}, rev=r.rev||{}, chk=r.chk||{}, s=parseISO(r.start), steps=onbPlan(r, ctx).steps;
+    if(!(ms.pre && ms.pre.skip) && !(ms.d1 && ms.d1.skip)){ rn++; if(ONB_CHK.every(c=> chk[c[0]] && chk[c[0]]<=r.start)) rd++; }
+    for(const [k,day] of ONB_REVS){ const sx=steps.find(x=>x.k===k); if(!sx || sx.skip) continue; const raw=toISO(addDays(s, day-1)), due= sx.d>raw? sx.d : (raw<=steps[steps.length-1].d? raw : sx.d), done=(rev[k] && rev[k].d) || (ms[k] && ms[k].done) || '';
+      if(!done && (due>=today || !onbIsActive(r))) continue; on++; if(done && done<=due) ot++; }
+    if((r.st==='ended' || r.st==='left') && r.out && daysBetween(r.start, r.out)<90) lv++;
+  }
+  const sat=all.map(r=>Number(r.sat)).filter(x=> x>=1 && x<=5), pc=(a,b)=> b? Math.round(a/b*100) : null, avg= sat.length? Math.round(sat.reduce((a,b)=>a+b,0)/sat.length*10)/10 : null;
+  return [ {k:'k1', v:pc(rd,rn), txt:(v)=>v+'%', ok:(v)=>v>=100, t:'t1', b: rn? onbt('basis')(rd, rn) : ''},
+           {k:'k2', v:pc(ot,on), txt:(v)=>v+'%', ok:(v)=>v>=95, t:'t2', b: on? onbt('basis')(ot, on) : ''},
+           {k:'k3', v:pc(lv,all.length), txt:(v)=>v+'%', ok:(v)=>v<10, t:'t3', b: all.length? onbt('basis')(lv, all.length) : ''},
+           {k:'k4', v:avg, txt:(v)=>v.toFixed(1), ok:(v)=>v>=4, t:'t4', b: sat.length? onbt('surveys')(sat.length) : ''} ];
+}
+function onbKpiHTML(){
+  return `<section class="onb-kpi" aria-label="${esc(onbt('kpi'))}"><h3>${esc(onbt('kpi'))}</h3><div class="onb-kg">${onbKpis().map(x=>{ const has=x.v!==null, good=has && x.ok(x.v);
+    return `<div class="k${!has?' na':good?' ok':' bad'}"><span class="l">${esc(onbt(x.k))}</span><b class="num">${has? esc(x.txt(x.v)) : '·'}</b><small>${esc(onbt('target')(onbt(x.t)))}${has && x.b? ' · '+esc(x.b) : ''}${has? '' : ' · '+esc(onbt('noData'))}</small></div>`; }).join('')}</div></section>`;
+}
+
+/* ----- the employee's page: goals, training, reviews, decision ----- */
+function onb2PageHTML(r, P){
+  const ro=!canWrite(), G=r.goals||{}, T=(r.train||[]).filter(x=>x && x.p), rev=r.rev||{}, dec=r.dec||{};
+  const btn=(a,l,x)=> ro? '' : `<button type="button" class="btn sm" data-action="${a}" ${x||''}>${esc(l)}</button>`, pr=(f)=>`<button type="button" class="btn sm" data-action="onb-print" data-f="${f}">${esc(onbt('printOne'))}</button>`;
+  const hasG=ONB_STG.some(s=>(G[s]||[]).some(g=>g && g.g));
+  const gRows=ONB_STG.map(s=>{ const l=(G[s]||[]).filter(g=>g && g.g); return l.length? `<tr class="group"><td colspan="4">${esc(onbt('stg')(s))}</td></tr>`+l.map(g=>`<tr><td><bdi>${esc(g.g)}</bdi></td><td><bdi>${esc(g.m||'')}</bdi></td><td class="num">${g.d? esc(fmtDate(g.d)) : ''}</td><td><span class="onb-g ${g.st||'na'}">${esc(onbOpt(ONB_GS, g.st))}</span></td></tr>`).join('') : ''; }).join('');
+  const goals= hasG? `<div class="tscroll"><table class="ttable onb-gt"><thead><tr><th>${esc(onbt('gGoal'))}</th><th>${esc(onbt('gMeas'))}</th><th>${esc(onbt('gDate'))}</th><th>${esc(onbt('gSt'))}</th></tr></thead><tbody>${gRows}</tbody></table></div>` : `<p class="onb-none">${esc(onbt('goalsNone'))}</p>`;
+  const train= T.length? `<div class="tscroll"><table class="ttable onb-gt"><thead><tr><th>${esc(onbt('tProg'))}</th><th>${esc(onbt('tHow'))}</th><th>${esc(onbt('gDate'))}</th><th>${esc(onbt('gSt'))}</th></tr></thead><tbody>${T.map(x=>`<tr><td><bdi>${esc(x.p)}</bdi></td><td>${esc(onbOpt(ONB_HOW, x.how))}</td><td class="num">${x.d? esc(fmtDate(x.d)) : ''}</td><td>${x.done? `<span class="onb-g y">${esc(onbt('tDone'))}</span>` : ''}</td></tr>`).join('')}</tbody></table></div>` : `<p class="onb-none">${esc(onbt('trainNone'))}</p>`;
+  const cards=ONB_REVS.map(([k,n])=>{ const v=rev[k], has=!!(v && v.d), sx=P.steps.find(x=>x.k===k), avg=onbRevAvg(v);
+    return `<div class="onb-rv${has?' on':''}"><h4>${esc(onbt('revOf')(n))}</h4>${has? `<p class="num">${esc(onbt('revOn')(fmtDate(v.d)))}</p><p class="big num">${avg!==null? avg.toFixed(1) : '·'}<small> / 5</small></p><span class="onb-res ${v.ov||''}">${esc(onbOpt(ONB_OV, v.ov))}</span>` : `<p class="muted num">${sx? esc(onbt('revDue')(fmtDate(sx.d))) : '·'}</p>`}<div class="acts">${onbIsActive(r) || has? btn('onb-rev', onbt(has?'revView':'revAdd'), `data-k="${k}" data-fk="v-${k}"`) : ''}${pr(k)}</div></div>`; }).join('');
+  const gp=onbGoalPct(r), hasD=!!(dec.rec || dec.fin || dec.why || dec.hc);
+  const decH= hasD? `<dl class="onb-dd"><div><dt>${esc(onbt('decRec'))}</dt><dd>${dec.rec? esc(onbOpt(ONB_REC, dec.rec))+(dec.rec==='extend' && dec.until? ' · '+esc(fmtDate(dec.until)) : '') : '·'}</dd></div><div><dt>${esc(onbt('decGoals'))}</dt><dd class="num">${gp!==null? gp+'%' : '·'}</dd></div><div><dt>${esc(onbt('decFin'))}</dt><dd>${dec.fin? esc(onbOpt(ONB_REC, dec.fin))+(dec.fd? ' · '+esc(fmtDate(dec.fd)) : '') : esc(onbt('decFinNone'))}</dd></div>${dec.why? `<div class="full"><dt>${esc(onbt('decWhy'))}</dt><dd><bdi>${esc(dec.why)}</bdi></dd></div>` : ''}${dec.hc? `<div class="full"><dt>${esc(onbt('decHc'))}</dt><dd><bdi>${esc(dec.hc)}</bdi></dd></div>` : ''}</dl>` : `<p class="onb-none">${esc(onbt('decNone'))}</p>`;
+  return `<section class="onb-sec"><div class="onb-sh"><h3>${esc(onbt('goals'))}</h3>${btn('onb-goals', onbt(hasG || T.length? 'edit2' : 'rec2'), 'data-fk="v-goals"')}${pr('plan')}</div>${goals}<h4 class="onb-h4">${esc(onbt('train'))}</h4>${train}</section>
+    <section class="onb-sec"><div class="onb-sh"><h3>${esc(onbt('revs'))}</h3><span class="muted">${esc(onbt('revHint'))}</span></div><div class="onb-rvs">${cards}</div></section>
+    <section class="onb-sec"><div class="onb-sh"><h3>${esc(onbt('dec'))}</h3>${btn('onb-dec', onbt(hasD? 'edit2' : 'rec2'), 'data-fk="v-dec"')}${pr('dec')}</div>${decH}</section>`;
+}
+
+/* ----- the forms: goals and training, a review, the decision ----- */
+function onb2Open(type, id, k){
+  const r=S.onb.get(id); if(!r || !canWrite()) return; let draft;
+  if(type==='goals'){ const G=r.goals||{}, T=(r.train||[]).filter(x=>x && x.p).map(x=>({p:x.p, how:x.how||'in', d:x.d||'', done:!!x.done}));
+    draft={goals:{}, train:T}; for(const s of ONB_STG) draft.goals[s]=[0,1,2].map(i=>{ const g=(G[s]||[])[i]||{}; return {g:g.g||'', m:g.m||'', d:g.d||'', st:g.st||''}; });
+    while(draft.train.length<3) draft.train.push({p:'', how:'in', d:'', done:false}); }
+  else if(type==='rev'){ const v=(r.rev||{})[k]||{}; draft={d:v.d||todayISO(), sc:ONB_AX.map((_,i)=> Number((v.sc||[])[i])||0), q1:v.q1||'', q2:v.q2||'', q3:v.q3||'', ov:v.ov||'', sat: r.sat? String(r.sat) : ''}; }
+  else { const d=r.dec||{}; draft={rec:d.rec||'', until:d.until||'', why:d.why||'', hc:d.hc||'', fin:d.fin||'', fd:d.fd||''}; }
+  S.onbUI.d2={type, id, k, draft, had: type==='rev' && !!((r.rev||{})[k]||{}).d, confirm:false}; onb2Dlg();
+  setTimeout(()=>{ const el=$('#onb2host input, #onb2host select, #onb2host textarea'); if(el) el.focus(); }, 30);
+}
+function onb2Close(){ const D=S.onbUI.d2; S.onbUI.d2=null; onb2Dlg(); if(D){ const el=document.querySelector(`.onb-page [data-fk="v-${D.type==='rev'? D.k : D.type}"]`); if(el) try{ el.focus({preventScroll:true}); }catch(e){} } }
+function onb2Dlg(){
+  let host=$('#onb2host'); const D=S.onbUI.d2;
+  if(!D){ if(host) host.innerHTML=''; return; }
+  if(!host){ host=document.createElement('div'); host.id='onb2host'; document.getElementById('app').appendChild(host); }
+  const r=S.onb.get(D.id), x=D.draft; if(!r){ S.onbUI.d2=null; host.innerHTML=''; return; }
+  const sel=(path, list, val, lab)=>`<select data-o2="${path}" aria-label="${esc(lab)}">${list.map(o=>`<option value="${o[0]}" ${o[0]===(val||'')?'selected':''}>${esc(optL(o[1]))}</option>`).join('')}</select>`;
+  let title, inner, wide='';
+  if(D.type==='goals'){ title=onbt('goalsDlg'); wide=' wide';
+    const head=`<div class="onb-gr h"><span>${esc(onbt('gGoal'))}</span><span>${esc(onbt('gMeas'))}</span><span>${esc(onbt('gDate'))}</span><span>${esc(onbt('gSt'))}</span></div>`;
+    inner=ONB_STG.map(s=>`<h4>${esc(onbt('stg')(s))}</h4>${head}${x.goals[s].map((g,i)=>`<div class="onb-gr"><input dir="auto" maxlength="300" data-o2="goals.${s}.${i}.g" value="${esc(g.g)}" aria-label="${esc(onbt('gGoal'))}"><input dir="auto" maxlength="200" data-o2="goals.${s}.${i}.m" value="${esc(g.m)}" aria-label="${esc(onbt('gMeas'))}"><input type="date" data-o2="goals.${s}.${i}.d" value="${esc(g.d)}" aria-label="${esc(onbt('gDate'))}">${sel(`goals.${s}.${i}.st`, ONB_GS, g.st, onbt('gSt'))}</div>`).join('')}`).join('')
+      + `<h4>${esc(onbt('train'))}</h4><div class="onb-gr h"><span>${esc(onbt('tProg'))}</span><span>${esc(onbt('tHow'))}</span><span>${esc(onbt('gDate'))}</span><span>${esc(onbt('tDone'))}</span></div>${x.train.map((t,i)=>`<div class="onb-gr"><input dir="auto" maxlength="200" data-o2="train.${i}.p" value="${esc(t.p)}" aria-label="${esc(onbt('tProg'))}">${sel(`train.${i}.how`, ONB_HOW, t.how, onbt('tHow'))}<input type="date" data-o2="train.${i}.d" value="${esc(t.d)}" aria-label="${esc(onbt('gDate'))}"><span class="onb-ck"><input type="checkbox" data-o2="train.${i}.done" ${t.done?'checked':''} aria-label="${esc(onbt('tDone'))}"></span></div>`).join('')}${x.train.length<8? `<button type="button" class="btn sm" data-action="onb2-row">${esc(onbt('addRow'))}</button>` : ''}`; }
+  else if(D.type==='rev'){ const n=(ONB_REVS.find(v=>v[0]===D.k)||[])[1]; title=`${onbt('revOf')(n)} · ${r.name}`;
+    inner=`<div class="fgrid">${field('o2-d', onbt('revDate'), `<input id="o2-d" type="date" data-o2="d" value="${esc(x.d)}">`)}</div>
+      <h4>${esc(onbt('revAxes'))} <small>${esc(onbt('revScale'))}</small></h4>${ONB_AX.map((a,i)=>`<div class="onb-ax" role="radiogroup" aria-label="${esc(optL(a))}"><span>${esc(optL(a))}</span><span class="sc">${[1,2,3,4,5].map(v=>`<label><input type="radio" name="o2sc${i}" value="${v}" data-o2="sc.${i}" ${x.sc[i]===v?'checked':''}><b class="num">${v}</b></label>`).join('')}</span></div>`).join('')}
+      ${['q1','q2','q3'].map(q=>`<div class="field"><label for="o2-${q}">${esc(onbt(q))}</label><textarea id="o2-${q}" dir="auto" rows="2" maxlength="2000" data-o2="${q}">${esc(x[q])}</textarea></div>`).join('')}
+      <h4 id="o2-ovh">${esc(onbt('ov'))}</h4><div class="onb-pick" role="radiogroup" aria-labelledby="o2-ovh">${ONB_OV.map(o=>`<label><input type="radio" name="o2ov" value="${o[0]}" data-o2="ov" ${x.ov===o[0]?'checked':''}><span>${esc(optL(o[1]))}</span></label>`).join('')}</div>
+      ${D.k==='r30'? `<div class="fgrid">${field('o2-sat', onbt('sat'), `<select id="o2-sat" data-o2="sat"><option value=""></option>${[1,2,3,4,5].map(v=>`<option value="${v}" ${String(x.sat)===String(v)?'selected':''}>${v}</option>`).join('')}</select>`)}</div>` : ''}`; }
+  else { title=`${onbt('dec')} · ${r.name}`; const rev=r.rev||{}, gp=onbGoalPct(r);
+    inner=`<h4>${esc(onbt('decSum'))}</h4><div class="tscroll"><table class="ttable onb-gt"><thead><tr><th>${esc(onbt('review'))}</th><th>${esc(onbt('gDate'))}</th><th>${esc(onbt('revAvg'))}</th><th>${esc(onbt('ov'))}</th></tr></thead><tbody>${ONB_REVS.map(([k,n])=>{ const v=rev[k]||{}, a=onbRevAvg(v); return `<tr><td>${esc(onbt('revOf')(n))}</td><td class="num">${v.d? esc(fmtDate(v.d)) : '·'}</td><td class="num">${a!==null? a.toFixed(1)+' / 5' : '·'}</td><td>${esc(onbOpt(ONB_OV, v.ov)||'·')}</td></tr>`; }).join('')}<tr><td colspan="2">${esc(onbt('decGoals'))}</td><td class="num" colspan="2">${gp!==null? gp+'%' : '·'}</td></tr></tbody></table></div>
+      <h4 id="o2-rech">${esc(onbt('decRec'))}</h4><div class="onb-pick" role="radiogroup" aria-labelledby="o2-rech">${ONB_REC.map(o=>`<label><input type="radio" name="o2rec" value="${o[0]}" data-o2="rec" ${x.rec===o[0]?'checked':''}><span>${esc(optL(o[1]))}</span></label>`).join('')}</div>
+      <div class="fgrid">${(x.rec==='extend' || x.fin==='extend')? field('o2-until', onbt('decUntil'), `<input id="o2-until" type="date" data-o2="until" value="${esc(x.until)}">`) : ''}</div>
+      <div class="field"><label for="o2-why">${esc(onbt('decWhy'))}</label><textarea id="o2-why" dir="auto" rows="2" maxlength="2000" data-o2="why">${esc(x.why)}</textarea></div>
+      <div class="field"><label for="o2-hc">${esc(onbt('decHc'))}</label><textarea id="o2-hc" dir="auto" rows="2" maxlength="2000" data-o2="hc">${esc(x.hc)}</textarea></div>
+      <div class="fgrid">${field('o2-fin', onbt('decFin'), `<select id="o2-fin" data-o2="fin"><option value="">${esc(onbt('decFinNone'))}</option>${ONB_REC.map(o=>`<option value="${o[0]}" ${x.fin===o[0]?'selected':''}>${esc(optL(o[1]))}</option>`).join('')}</select>`)}${x.fin? field('o2-fd', onbt('decDate'), `<input id="o2-fd" type="date" data-o2="fd" value="${esc(x.fd)}">`) : ''}</div><p class="onb-law">${esc(onbt('decNote'))}</p>`; }
+  host.innerHTML=`<div class="onb-ov" data-action="onb2-ov"><div class="onb-dlg onb-d2${wide}" role="dialog" aria-modal="true" aria-labelledby="o2-h"><h3 id="o2-h"><bdi>${esc(title)}</bdi></h3>${inner}
+    <div class="onb-acts"><button type="button" class="btn primary" data-action="onb2-save">${esc(onbt('save'))}</button><button type="button" class="btn" data-action="onb2-cancel">${esc(onbt('cancel'))}</button><span class="sp"></span>${D.had? `<button type="button" class="btn${D.confirm?' primary':''}" data-action="onb2-del">${esc(onbt(D.confirm?'delAsk':'revDel'))}</button>` : ''}</div></div></div>`;
+}
+async function onb2Save(){
+  const D=S.onbUI.d2, r=D && S.onb.get(D.id); if(!D || !r || !canWrite()) return false; const x=D.draft, next={...r}, bad=(q)=>{ const el=$(q); if(el){ el.classList.add('bad'); el.focus(); } return false; };
+  if(D.type==='goals'){ next.goals={}; for(const s of ONB_STG) next.goals[s]=x.goals[s].map(g=>({g:String(g.g||'').trim(), m:String(g.m||'').trim(), d:parseISO(g.d)? g.d : '', st:g.st||''})).filter(g=>g.g);
+    next.train=x.train.map(t=>({p:String(t.p||'').trim(), how:t.how||'in', d:parseISO(t.d)? t.d : '', done:!!t.done})).filter(t=>t.p); }
+  else if(D.type==='rev'){ if(!parseISO(x.d)) return bad('#o2-d'); if(!x.ov) return bad('#onb2host input[name="o2ov"]');
+    next.rev={...(r.rev||{}), [D.k]:{d:x.d, sc:x.sc.map(v=>Number(v)||0), q1:String(x.q1||'').trim(), q2:String(x.q2||'').trim(), q3:String(x.q3||'').trim(), ov:x.ov}}; if(D.k==='r30') next.sat= x.sat? Number(x.sat) : ''; }
+  else { if((x.rec==='extend' || x.fin==='extend') && x.until && !parseISO(x.until)) return bad('#o2-until');
+    const was=(r.dec||{}).fin||'', fd= x.fin? (parseISO(x.fd)? x.fd : todayISO()) : '';
+    next.dec={rec:x.rec||'', until:(x.rec==='extend' || x.fin==='extend')? (x.until||'') : '', why:String(x.why||'').trim(), hc:String(x.hc||'').trim(), fin:x.fin||'', fd};
+    if(x.fin==='confirm'){ next.st='confirmed'; next.out=fd; } else if(x.fin==='end'){ next.st='ended'; next.out=fd; }
+    else { if(was==='confirm' || was==='end'){ next.st='active'; next.out=''; }
+      if(x.fin==='extend' && parseISO(x.until)){ next.st='active'; next.out=''; next.days=Math.min(ONB_MAX, Math.max(Number(r.days)||ONB_DAYS, daysBetween(r.start, x.until)+1)); } } }
+  if(!(await saveOnb(next))) return false;
+  onb2Close(); onbRefresh(); calRefresh(); refreshSecCounts(); return true;
+}
+
+/* ----- printing: the three forms, filled in from the record ----- */
+function onb2PrintHTML(r, which){
+  const P=onbPlan(r), chk=r.chk||{}, G=r.goals||{}, rev=r.rev||{}, dec=r.dec||{}, e=(v)=> (v==null || v==='')? '' : `<bdi>${esc(String(v))}</bdi>`, dt=(v)=> v? esc(fmtDate(v)) : '', box=(on)=> on? '☑' : '☐';
+  const head=(t)=>`<header class="pf-h"><div class="pf-logo">${L()==='ar'? LOGO_AR : LOGO_EN}</div><div><h1>${esc(t)}</h1><p>${esc(onbt('org'))}</p></div></header>`;
+  const info=`<table class="pf-info"><tr><th>${esc(onbt('fName'))}</th><td>${e(r.name)}</td><th>${esc(onbt('fNo'))}</th><td>${e(r.no)}</td></tr><tr><th>${esc(onbt('fTitle'))}</th><td>${e(r.title)}</td><th>${esc(onbt('fDept'))}</th><td>${e(r.dept)}</td></tr><tr><th>${esc(onbt('fMgr'))}</th><td>${e(r.mgr)}</td><th>${esc(onbt('fBuddy'))}</th><td>${e(r.buddy)}</td></tr><tr><th>${esc(onbt('fStart'))}</th><td>${dt(r.start)}</td><th>${esc(onbt('endProb'))}</th><td>${dt(P.end)}</td></tr></table>`;
+  const sig=(l)=>`<div class="pf-sig">${l.map(k=>`<div><b>${esc(onbt(k))}</b><i></i><small>${esc(onbt('sgDate'))}</small></div>`).join('')}</div>`;
+  const F={
+    plan:()=> head(onbt('f1'))+info+`<h2>${esc(onbt('chk'))}</h2><table><tr><th>${esc(onbt('item'))}</th><th class="w22">${esc(onbt('owner'))}</th><th class="w16">${esc(onbt('gDate'))}</th><th class="cd">${esc(onbt('done2'))}</th></tr>${ONB_CHK.map(c=>`<tr><td>${esc(optL(c[2]))}</td><td>${esc(optL(ONB_OWN[c[3]]))}</td><td>${dt(chk[c[0]])}</td><td class="cd">${box(chk[c[0]])}</td></tr>`).join('')}</table>`
+      + `<h2>${esc(onbt('goals'))}</h2><table><tr><th>${esc(onbt('gGoal'))}</th><th class="w28">${esc(onbt('gMeas'))}</th><th class="w16">${esc(onbt('gDate'))}</th><th class="w22">${esc(onbt('gSt'))} (${ONB_GS.slice(1).map(o=>esc(optL(o[1]))).join(' / ')})</th></tr>${ONB_STG.map(s=>`<tr><th class="g" colspan="4">${esc(onbt('stg')(s))}</th></tr>${[0,1,2].map(i=>{ const g=(G[s]||[])[i]||{}; return `<tr class="r"><td>${e(g.g)}</td><td>${e(g.m)}</td><td>${dt(g.d)}</td><td>${g.st? esc(onbOpt(ONB_GS, g.st)) : ''}</td></tr>`; }).join('')}`).join('')}</table>`
+      + `<h2>${esc(onbt('train'))}</h2><table><tr><th>${esc(onbt('tProg'))}</th><th class="w22">${esc(onbt('tHow'))}</th><th class="w16">${esc(onbt('gDate'))}</th><th class="cd">${esc(onbt('done2'))}</th></tr>${[0,1,2].map(i=>(r.train||[])[i]||{}).concat((r.train||[]).slice(3)).map(t=>`<tr class="r"><td>${e(t.p)}</td><td>${t.p? esc(onbOpt(ONB_HOW, t.how)) : ''}</td><td>${dt(t.d)}</td><td class="cd">${box(t.done)}</td></tr>`).join('')}</table>`+sig(['sgMgr','sgEmp','sgHc']),
+    rev:(k,n)=>{ const v=rev[k]||{}; return head(onbt('f2')(n))+info+`<table class="pf-info"><tr><th>${esc(onbt('revDate'))}</th><td>${dt(v.d)}</td></tr></table><h2>${esc(onbt('revAxes'))} (${esc(onbt('revScale'))})</h2><table><tr><th>${esc(onbt('axis'))}</th>${[1,2,3,4,5].map(i=>`<th class="c">${i}</th>`).join('')}</tr>${ONB_AX.map((a,i)=>`<tr><td>${esc(optL(a))}</td>${[1,2,3,4,5].map(s=>`<td class="c">${Number((v.sc||[])[i])===s? '●' : '○'}</td>`).join('')}</tr>`).join('')}</table>`
+      + ['q1','q2','q3'].map(q=>`<h2>${esc(onbt(q))}</h2><div class="pf-box">${e(v[q])}</div>`).join('') + `<h2>${esc(onbt('ov'))}</h2><p class="pf-opts">${ONB_OV.map(o=>`<span>${box(v.ov===o[0])} ${esc(optL(o[1]))}</span>`).join('')}</p>`+sig(['sgMgr','sgEmp','sgHc']); },
+    dec:()=>{ const gp=onbGoalPct(r); return head(onbt('f3'))+info+`<h2>${esc(onbt('decSum'))}</h2><table><tr><th>${esc(onbt('review'))}</th><th class="w22">${esc(onbt('gDate'))}</th><th class="w22">${esc(onbt('revAvg'))}</th><th class="w28">${esc(onbt('ov'))}</th></tr>${ONB_REVS.map(([k,n])=>{ const v=rev[k]||{}, a=onbRevAvg(v); return `<tr class="r"><td>${esc(onbt('revOf')(n))}</td><td>${dt(v.d)}</td><td>${a!==null? a.toFixed(1)+' / 5' : ''}</td><td>${esc(onbOpt(ONB_OV, v.ov))}</td></tr>`; }).join('')}<tr class="r"><th colspan="2">${esc(onbt('decGoals'))}</th><td colspan="2">${gp!==null? gp+'%' : ''}</td></tr></table>`
+      + `<h2>${esc(onbt('decRec'))}</h2><p class="pf-opts">${ONB_REC.map(o=>`<span>${box(dec.rec===o[0])} ${esc(optL(o[1]))}</span>`).join('')}</p><table class="pf-info"><tr><th>${esc(onbt('decUntil'))}</th><td>${dt(dec.until)}</td></tr></table><h2>${esc(onbt('decWhy'))}</h2><div class="pf-box">${e(dec.why)}</div><h2>${esc(onbt('decHc'))}</h2><div class="pf-box">${e(dec.hc)}</div>`+sig(['sgMgr','sgHead','sgHc','sgEmp']); } };
+  const order= which==='all'? ['plan','r30','r60','r90','dec'] : [which];
+  return order.map(k=>{ const rv=ONB_REVS.find(x=>x[0]===k); return `<section class="pf">${rv? F.rev(k, rv[1]) : F[k]? F[k]() : ''}</section>`; }).join('');
+}
+function onb2Print(id, which){
+  const r=S.onb.get(id); if(!r) return; let host=document.getElementById('onbprint');
+  if(!host){ host=document.createElement('div'); host.id='onbprint'; document.body.appendChild(host); }
+  host.dir= L()==='ar'? 'rtl' : 'ltr'; host.lang=L(); host.innerHTML=onb2PrintHTML(r, which||'all');
+  const root=document.documentElement, off=()=>{ root.classList.remove('onb-printing'); host.innerHTML=''; window.removeEventListener('afterprint', off); };
+  root.classList.add('onb-printing'); window.addEventListener('afterprint', off); setTimeout(()=>{ try{ window.print(); }catch(e){ off(); } }, 60);
+}
+window.__marnOnb.printHTML=(id, which)=>{ const r=S.onb.get(id); return (r && onbOk())? onb2PrintHTML(r, which||'all') : ''; };
+
+/* ----- events of part two ----- */
+document.addEventListener('click', async (ev)=>{
+  const el=ev.target.closest('[data-action]'); if(!el) return; const a=el.dataset.action, U=S.onbUI, D=U.d2, pid=()=>{ const p=el.closest('.onb-page'); return p? p.dataset.id : null; };
+  if(a==='onb-goals') onb2Open('goals', pid());
+  else if(a==='onb-rev') onb2Open('rev', pid(), el.dataset.k);
+  else if(a==='onb-dec') onb2Open('dec', pid());
+  else if(a==='onb-print') onb2Print(pid(), el.dataset.f);
+  else if(a==='onb2-ov'){ if(ev.target===el) onb2Close(); }
+  else if(a==='onb2-cancel') onb2Close();
+  else if(a==='onb2-row'){ if(D && D.type==='goals' && D.draft.train.length<8){ D.draft.train.push({p:'', how:'in', d:'', done:false}); onb2Dlg(); const l=document.querySelectorAll('#onb2host [data-o2$=".p"]'); if(l.length) l[l.length-1].focus(); } }
+  else if(a==='onb2-save'){ el.disabled=true; if(!(await onb2Save())) el.disabled=false; }
+  else if(a==='onb2-del'){ if(!D || D.type!=='rev' || !canWrite()) return; if(!D.confirm){ D.confirm=true; onb2Dlg(); return; } const r=S.onb.get(D.id); if(!r) return; el.disabled=true; const rev={...(r.rev||{})}; delete rev[D.k]; const next={...r, rev}; if(D.k==='r30') next.sat=''; if(await saveOnb(next)){ onb2Close(); onbRefresh(); calRefresh(); } else el.disabled=false; }
+});
+function onb2Set(el){ const D=S.onbUI.d2; if(!D || !el.dataset || !el.dataset.o2 || !el.closest('#onb2host')) return false; const p=el.dataset.o2.split('.'); let o=D.draft; for(let i=0; i<p.length-1; i++){ o=o[p[i]]; if(o==null) return false; }
+  o[p[p.length-1]]= el.type==='checkbox'? el.checked : (p[0]==='sc'? Number(el.value) : el.value); el.classList.remove('bad'); return true; }
+document.addEventListener('input', (ev)=>{ onb2Set(ev.target); });
+document.addEventListener('change', (ev)=>{ const el=ev.target; if(!onb2Set(el)) return; const D=S.onbUI.d2; if(D.type==='dec' && (el.dataset.o2==='rec' || el.dataset.o2==='fin')){ if(el.dataset.o2==='fin' && el.value && !D.draft.fd) D.draft.fd=todayISO(); onb2Dlg(); const n=document.querySelector(el.dataset.o2==='fin'? '#o2-fin' : `#onb2host input[name="o2rec"][value="${el.value}"]`); if(n) n.focus(); } });
+document.addEventListener('keydown', (ev)=>{ if(ev.key==='Escape' && S.onbUI.d2){ onb2Close(); } });
+document.addEventListener('toggle', (ev)=>{ const el=ev.target; if(el && el.matches && el.matches('details.onb-chk')) S.onbUI.chk=el.open; }, true);
 
 /* ---------- boot ---------- */
 async function boot(){
