@@ -985,9 +985,16 @@ svg.fish .more{fill:var(--g5);font-size:12px;font-weight:700}
 .cx-expc h3{margin:0;font-size:17px;font-weight:700;color:#7F1D1D}
 .cx-exps{display:flex;flex-wrap:wrap;gap:10px}
 .cx-exp{display:flex;align-items:center;justify-content:space-between;gap:14px;min-width:296px;padding:10px 12px;border:1px solid #ECECEC;border-radius:12px;background:#fff;font:inherit;color:inherit;cursor:pointer;text-align:start}
+.cx-exps.all{display:grid;grid-template-columns:repeat(auto-fill,minmax(296px,1fr));max-height:392px;overflow-y:auto;padding-inline-end:6px;overscroll-behavior:contain}
+.cx-exps.many .cx-exp{max-width:none}
+.cx-exps.many:not(.all) .cx-exp{flex:1 1 0;min-width:0}
 .cx-exp b{display:block;font-size:15px;font-weight:600}
 .cx-exp small{display:block;font-size:12.5px;color:var(--cx-dim);margin-top:2px}
 .cx-left{background:#FBECD4;color:#72542D;border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}
+.cx-expn{display:inline-block;min-width:24px;padding:1px 8px;border-radius:999px;background:#FBE3E0;color:#B42318;font-size:12.5px;font-weight:700;text-align:center;vertical-align:2px}
+.cx-expa{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cx-expt{height:42px;padding:0 14px;border:1px solid #F3D0CC;border-radius:12px;background:#fff;color:#7F1D1D;font:inherit;font-size:14.5px;font-weight:600;cursor:pointer;white-space:nowrap}
+.cx-expt:hover{background:#FFF8F7}
 .cx-none{margin:0;font-size:14px;color:var(--cx-mute)}
 .cx-main{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:20px;margin-top:16px;align-items:start}
 .cx-grid{overflow:hidden}
@@ -1040,6 +1047,8 @@ svg.fish .more{fill:var(--g5);font-size:12px;font-weight:700}
 .cx-dlg :disabled{background:#F9FAFB;color:var(--cx-mute)}
 .cx-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .cx-acts{display:flex;align-items:center;gap:8px;margin-top:20px}
+@container (max-width:1047px){ .cx-exps.many:not(.all) .cx-exp:nth-child(n+3){display:none} }
+@container (min-width:1048px){ .cx-expt[data-n="3"]{display:none} }
 @container (max-width:940px){
   .cx-main{grid-template-columns:minmax(0,1fr) 268px;gap:12px}
   .cx-side{padding:14px}
@@ -1052,7 +1061,9 @@ svg.fish .more{fill:var(--g5);font-size:12px;font-weight:700}
 }
 @container (max-width:700px){
   .cx-main{grid-template-columns:minmax(0,1fr)}
-  .cx-exp{min-width:0;width:100%}
+  .cx-exp{min-width:0;width:100%;max-width:none}
+  .cx-exps.many:not(.all) .cx-exp{flex:1 1 100%}
+  .cx-exps.all{grid-template-columns:minmax(0,1fr)}
   .cx-head h2{font-size:22px}
   .cx-year{font-size:36px}
 }
@@ -4555,12 +4566,16 @@ document.addEventListener('keydown', (ev)=>{ if(ev.key==='Enter' && ev.target.id
    A month calendar on the Human Capital department page, rebuilt from the department's shared 2027 calendar: events by
    category with a status, an owner, notes and a "what shall we do?" suggestion; category filters; a panel for the selected
    day; and the upcoming expiry dates with a countdown. Events live in the "cal" collection, one document per event,
-   encrypted with the department password like the tasks. */
+   encrypted with the department password like the tasks.
+   9 December 2026: the department's own plan was loaded on top (duties with owner, and one alert per employment
+   contract), so the expiry panel shows the nearest ones in one row with a "show all" switch, there is an Administration category,
+   the calendar opens on today, and an event may carry a source key "k" so that a later load updates it instead of
+   adding a twin. */
 const CAL_BOARDS=['human-capital'];
 const hasCal=(b)=> CAL_BOARDS.includes(b);
 const CAL_CATS=[   // key, name, background, text
   ['holiday',O('Official holiday','إجازة رسمية'),'#0E5E6F','#FFFFFF'],
-  ['gosi',O('Social insurance','تأمينات'),'#DCE7F5','#1D4E89'],
+  ['gosi',O('Insurance','تأمينات'),'#DCE7F5','#1D4E89'],
   ['payroll',O('Payroll','رواتب'),'#F6E0C8','#8A4B0F'],
   ['reports',O('Reports','تقارير'),'#F6EBC4','#6B5310'],
   ['compliance',O('Compliance','امتثال'),'#E7E9EC','#3C4450'],
@@ -4570,6 +4585,7 @@ const CAL_CATS=[   // key, name, background, text
   ['engagement',O('Engagement and culture','ارتباط وثقافة'),'#F6E4E6','#8E2B49'],
   ['comp',O('Compensation','تعويضات'),'#F1EFE3','#5E5A1F'],
   ['leave',O('Leave','إجازات'),'#DCEBEA','#0E4A57'],
+  ['admin',O('Administration','شؤون إدارية'),'#E6EFCF','#4B5F12'],
   ['celebration',O('Celebration','احتفالية'),'#1E6B45','#FFFFFF'],
   ['occasion',O('Public occasions','مناسبات عامة'),'#4C2F8F','#FFFFFF'],
   ['thursday',O('Marn Thursday','خميس مرن'),'#C2410C','#FFFFFF'],
@@ -4578,7 +4594,7 @@ const CAL_CATS=[   // key, name, background, text
 const CAL_ST=[['todo',O('Not started','لم يبدأ')],['doing',O('In progress','قيد التنفيذ')],['done',O('Completed','مكتمل')],['late',O('Late','متأخر')]];
 const CAL_T={
   ar:{ sec:'التقويم', org:'إدارة رأس المال البشري · شركة أعمال مرن', title:'تقويم رأس المال البشري', today:'اليوم', add:'إضافة موعد', addDay:'إضافة موعد في هذا اليوم',
-    expTitle:'تواريخ الانتهاء القادمة', addExp:'إضافة تاريخ انتهاء', noExp:'لا توجد تواريخ انتهاء قادمة.', left:(n)=> n===0? 'اليوم' : `باقي ${n} يوم`,
+    expTitle:'تواريخ الانتهاء القادمة', expMore:'عرض الكل', expLess:'عرض الأقرب فقط', addExp:'إضافة تاريخ انتهاء', noExp:'لا توجد تواريخ انتهاء قادمة.', left:(n)=> n===0? 'اليوم' : `باقي ${n} يوم`,
     none:'لا توجد مواعيد', count:(n)=>`${n} مواعيد`, empty:'لا يوجد شيء في هذا اليوم.', legHol:'يوم إجازة رسمية', legWk:'الجمعة والسبت بخط رمادي',
     help:'اضغط على أي يوم لعرض مواعيده، واضغط على أي موعد لتعديله أو تغيير حالته أو حذفه. المناسبات والاحتفاليات تحتها خيار "وش بنسوي؟" لعرض المقترح. التعديلات تُحفَظ تلقائيًا ويراها كل من يفتح التقويم. تواريخ رمضان والعيدين تقديرية حسب تقويم أم القرى.',
     sug:'وش بنسوي؟ عرض المقترح', more:(n)=>`+${n} أخرى`, dlgAdd:'إضافة موعد', dlgEdit:'تعديل موعد', dlgExp:'إضافة تاريخ انتهاء', fTitle:'النشاط', fDate:'التاريخ', fStatus:'الحالة',
@@ -4587,7 +4603,7 @@ const CAL_T={
     wd:['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],
     mo:['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'] },
   en:{ sec:'Calendar', org:'Human Capital department · Marn', title:'Human Capital calendar', today:'Today', add:'Add event', addDay:'Add an event on this day',
-    expTitle:'Upcoming expiry dates', addExp:'Add expiry date', noExp:'No upcoming expiry dates.', left:(n)=> n===0? 'Today' : n===1? '1 day left' : `${n} days left`,
+    expTitle:'Upcoming expiry dates', expMore:'Show all', expLess:'Show the nearest only', addExp:'Add expiry date', noExp:'No upcoming expiry dates.', left:(n)=> n===0? 'Today' : n===1? '1 day left' : `${n} days left`,
     none:'No events', count:(n)=> n===1? '1 event' : `${n} events`, empty:'Nothing on this day.', legHol:'Official holiday', legWk:'Friday and Saturday in grey',
     help:'Click any day to see its events, and click any event to edit it, change its status or delete it. Occasions and celebrations carry a "what shall we do?" option that shows the suggestion. Changes are saved automatically and everyone who opens the calendar sees them. The dates of Ramadan and the two Eids are estimates from the Umm al-Qura calendar.',
     sug:'What shall we do? Show the suggestion', more:(n)=>`+${n} more`, dlgAdd:'Add event', dlgEdit:'Edit event', dlgExp:'Add expiry date', fTitle:'Activity', fDate:'Date', fStatus:'Status',
@@ -4598,7 +4614,8 @@ const CAL_T={
 };
 const calt=(k)=> CAL_T[L()][k] ?? CAL_T.en[k] ?? k;
 SICON.cal = IC('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>');
-S.cal=new Map(); S.calUI={y:2027, m:0, sel:'2027-01-01', off:{}, open:{}, dlg:null, init:false};
+S.cal=new Map(); S.calUI={y:2027, m:0, sel:'2027-01-01', off:{}, open:{}, dlg:null, init:false, expAll:false};
+const CAL_EXP_MAX=3;   // one row of the expiry panel; the styles hide the third where only two fit
 
 /* ----- storage: one encrypted document per event ----- */
 const rawCalByBoard=new Map(), calSeen=new Map();
@@ -4616,6 +4633,7 @@ async function saveCal(ev){
   const now=new Date().toISOString(), id=ev.id || S.db.collection('cal').doc().id, prev=(rawCalByBoard.get(b)||new Map()).get(id)||{};
   const c={t:String(ev.t||''), d:ev.d, st:CAL_ST.some(s=>s[0]===ev.st)? ev.st : 'todo', c:CAL_CATS.some(x=>x[0]===ev.c)? ev.c : 'reports', o:String(ev.o||''), n:String(ev.n||''), s:String(ev.s||'')};
   if(ev.e && ev.e>ev.d) c.e=ev.e;
+  if(ev.k) c.k=String(ev.k);
   const stored={board:b, ord:Number(ev.ord ?? prev.ord) || Date.now(), createdAt:prev.createdAt||now, createdBy:prev.createdBy||S.me.id||null, updatedAt:now, updatedBy:S.me.id||null, enc:await encryptObj(c, key)};
   try{ await S.db.collection('cal').doc(id).set(stored); }catch(e){ console.warn('cal', e); toast(t('saveFail'), true); return null; }
   const m=rawCalByBoard.get(b) || rawCalByBoard.set(b, new Map()).get(b); m.set(id, stored); calSeen.set(id, {enc:stored.enc, key, c});
@@ -4623,20 +4641,32 @@ async function saveCal(ev){
   return id;
 }
 async function removeCal(id){ const r=S.cal.get(id); try{ await S.db.collection('cal').doc(id).delete(); }catch(e){ console.warn('cal delete', e); toast(t('saveFail'), true); return false; } S.cal.delete(id); calSeen.delete(id); const m=r && rawCalByBoard.get(r.board); if(m) m.delete(id); return true; }
-// First load of a year of events (run once by an administrator): a list of {d,t,c,st,o,n,s,e,ord}.
+// Bulk load (run by an administrator from the console): a list of {d,t,c,st,o,n,s,e,ord,k}. An item whose key "k" is already
+// on the calendar updates that event with the fields it brings (the rest, such as the status, stays); the others are added.
+const calOk=()=> hasCal(S.board) && !!keyOf(S.board) && canWrite();
+async function calBatch(list, fn){ let n=0; for(let i=0; i<list.length; i+=20){ const r=await Promise.all(list.slice(i,i+20).map(fn)); n+=r.filter(Boolean).length; } calRefresh(); return n; }
 async function calImport(list, force){
-  const b=S.board; if(!hasCal(b) || !keyOf(b) || !canWrite()) return 'locked';
+  const b=S.board; if(!calOk()) return 'locked';
   if(!force && [...S.cal.values()].some(e=>e.board===b)) return 'not empty';
-  let n=0; for(let i=0; i<list.length; i+=20){ const r=await Promise.all(list.slice(i,i+20).map(e=> saveCal({...e, id:null, board:b}))); n+=r.filter(Boolean).length; }
-  calRefresh(); return n;
+  const byK=new Map(); for(const e of S.cal.values()) if(e.board===b && e.k) byK.set(e.k, e);
+  return calBatch(list, (e)=>{ const old=e.k? byK.get(String(e.k)) : null; return saveCal(old? {...old, ...e, id:old.id, board:b} : {...e, id:null, board:b}); });
 }
 window.__marnCalImport=calImport;
+// Maintenance from the console, for the open department only: read the events, change some by id, remove some by id.
+window.__marnCal={
+  list:()=> calOk()? calAll().map(e=>({...e})) : [],
+  put:async(list)=>{ const b=S.board; if(!calOk()) return 'locked'; return calBatch(list, (e)=>{ const old=S.cal.get(e.id); return (old && old.board===b)? saveCal({...old, ...e, id:old.id, board:b}) : null; }); },
+  remove:async(ids)=>{ const b=S.board; if(!calOk()) return 'locked'; let n=0; for(const id of ids){ const old=S.cal.get(id); if(old && old.board===b && await removeCal(id)) n++; } calRefresh(); return n; }
+};
 
 /* ----- dates and lookups ----- */
 const calISO=(y,m,d)=> `${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
 function calLong(iso){ const d=parseISO(iso); return d? `${calt('wd')[d.getDay()]} ${d.getDate()} ${calt('mo')[d.getMonth()]} ${d.getFullYear()}` : ''; }
 const calCat=(k)=> CAL_CATS.find(c=>c[0]===k) || CAL_CATS[3];
 const calDot=(c)=> c[3]==='#FFFFFF'? c[2] : c[3];
+// A title that opens with Latin text (a name after one short Arabic word) is laid out left to right in the narrow day cell,
+// so the cut falls at the end of the name and not at its beginning.
+const calChipDir=(t)=> /^[^A-Za-z]{0,6}[A-Za-z]{2}/.test(String(t||''))? 'ltr' : 'auto';
 function calAll(){ return [...S.cal.values()].filter(e=> e.board===S.board && parseISO(e.d)); }
 function calIndex(){
   const U=S.calUI, by=new Map(), hol=new Set();
@@ -4648,7 +4678,7 @@ function calIndex(){
   for(const l of by.values()) l.sort((a,b)=> (a.ord||0)-(b.ord||0));
   return {by, hol};
 }
-function calInit(){ const U=S.calUI; if(U.init) return; U.init=true; const iso=todayISO(), d=parseISO(iso); if(d.getFullYear()>=2027){ U.y=d.getFullYear(); U.m=d.getMonth(); U.sel=iso; } }
+function calInit(){ const U=S.calUI; if(U.init) return; U.init=true; const iso=todayISO(), d=parseISO(iso); if(d){ U.y=d.getFullYear(); U.m=d.getMonth(); U.sel=iso; } }
 
 /* ----- the page ----- */
 function calHeadHTML(){
@@ -4660,12 +4690,14 @@ function calRenderBody(body){
   const U=S.calUI, X=calIndex(), ro=!canWrite(), today=todayISO();
   const filters=CAL_CATS.map(c=>`<button type="button" class="cx-f${U.off[c[0]]?' off':''}" data-action="cal-filter" data-c="${c[0]}" aria-pressed="${!U.off[c[0]]}" style="background:${c[2]};color:${c[3]}">${esc(optL(c[1]))}</button>`).join('');
   const exp=calAll().filter(e=> e.c==='expiry' && e.d>=today).sort((a,b)=> a.d<b.d? -1 : a.d>b.d? 1 : (a.ord||0)-(b.ord||0));
-  const expHTML= exp.length? exp.map(e=>`<button type="button" class="cx-exp" data-action="cal-go" data-d="${e.d}"><span><b dir="auto">${esc(e.t)}</b><small>${esc(calLong(e.d))}</small></span><span class="cx-left">${esc(calt('left')(daysBetween(today, e.d)))}</span></button>`).join('') : `<p class="cx-none">${esc(calt('noExp'))}</p>`;
+  const expShown= (exp.length>CAL_EXP_MAX && !U.expAll)? exp.slice(0, CAL_EXP_MAX) : exp;
+  const expHTML= exp.length? expShown.map(e=>`<button type="button" class="cx-exp" data-action="cal-go" data-d="${e.d}"><span><b dir="auto">${esc(e.t)}</b><small>${esc(calLong(e.d))}</small></span><span class="cx-left">${esc(calt('left')(daysBetween(today, e.d)))}</span></button>`).join('') : `<p class="cx-none">${esc(calt('noExp'))}</p>`;
+  const expMany= exp.length>=CAL_EXP_MAX, expTog= expMany? `<button type="button" class="cx-expt" data-n="${exp.length}" data-action="cal-expall" aria-expanded="${!!U.expAll}">${esc(calt(U.expAll? 'expLess' : 'expMore'))}</button>` : '';
   const lead=new Date(U.y, U.m, 1).getDay(), dim=new Date(U.y, U.m+1, 0).getDate(), cells=[];
   for(let i=0; i<lead; i++) cells.push('<div class="cx-c blank"></div>');
   for(let d=1; d<=dim; d++){
     const iso=calISO(U.y, U.m, d), dow=(lead+d-1)%7, l=X.by.get(iso)||[];
-    const evs=l.slice(0,3).map(e=>{ const c=calCat(e.c); return `<span class="cx-e" dir="auto" style="background:${c[2]};color:${c[3]}">${esc(e.t)}</span>`; }).join('') + (l.length>3? `<span class="cx-more">${esc(calt('more')(l.length-3))}</span>` : '');
+    const evs=l.slice(0,3).map(e=>{ const c=calCat(e.c); return `<span class="cx-e" dir="${calChipDir(e.t)}" title="${esc(e.t)}" style="background:${c[2]};color:${c[3]}">${esc(e.t)}</span>`; }).join('') + (l.length>3? `<span class="cx-more">${esc(calt('more')(l.length-3))}</span>` : '');
     cells.push(`<div class="cx-c${X.hol.has(iso)?' hol':''}${iso===U.sel?' sel':''}${iso===today?' today':''}${dow>=5?' wk':''}" role="button" tabindex="0" aria-label="${esc(calLong(iso))}" data-action="cal-day" data-d="${iso}"><span class="cx-n">${d}</span>${evs}</div>`);
   }
   while(cells.length%7) cells.push('<div class="cx-c blank"></div>');
@@ -4680,7 +4712,7 @@ function calRenderBody(body){
     <header class="cx-head"><div><small>${esc(calt('org'))}</small><h2>${esc(calt('title'))}</h2></div><div class="cx-year num">${U.y}</div></header>
     <div class="cx-bar"><button type="button" class="cx-nb" data-action="cal-prev" aria-label="${esc(calt('prev'))}">‹</button><div class="cx-mo num" aria-live="polite">${esc(calt('mo')[U.m])} ${U.y}</div><button type="button" class="cx-nb" data-action="cal-next" aria-label="${esc(calt('next'))}">›</button><button type="button" class="cx-nb t" data-action="cal-today">${esc(calt('today'))}</button><span class="cx-sp"></span>${ro? '' : `<button type="button" class="cx-btn" data-action="cal-add">+ ${esc(calt('add'))}</button>`}</div>
     <div class="cx-fs" role="group" aria-label="${esc(calt('filters'))}">${filters}</div>
-    <section class="cx-card cx-expc"><header><h3>${esc(calt('expTitle'))}</h3>${ro? '' : `<button type="button" class="cx-btn red" data-action="cal-addexp">+ ${esc(calt('addExp'))}</button>`}</header><div class="cx-exps">${expHTML}</div></section>
+    <section class="cx-card cx-expc"><header><h3>${esc(calt('expTitle'))}${expMany? ` <span class="cx-expn num">${exp.length}</span>` : ''}</h3><div class="cx-expa">${expTog}${ro? '' : `<button type="button" class="cx-btn red" data-action="cal-addexp">+ ${esc(calt('addExp'))}</button>`}</div></header><div class="cx-exps${expMany?' many':''}${U.expAll?' all':''}">${expHTML}</div></section>
     <div class="cx-main">
       <section class="cx-card cx-grid"><div class="cx-wd">${calt('wd').map(w=>`<span>${esc(w)}</span>`).join('')}</div><div class="cx-days">${cells.join('')}</div></section>
       <aside class="cx-card cx-side"><h3 class="num">${esc(calLong(U.sel))}</h3><div class="cx-cnt num">${esc(dl.length? calt('count')(dl.length) : calt('none'))}</div>
@@ -4710,7 +4742,7 @@ function calDlgRender(){
   const x=D.draft, ro=!canWrite(), dis=ro?'disabled':'', title=calt(D.mode==='edit'?'dlgEdit' : D.mode==='exp'?'dlgExp' : 'dlgAdd');
   host.innerHTML=`<div class="calx cx-ov" data-action="cal-ov"><div class="cx-dlg" role="dialog" aria-modal="true" aria-labelledby="cx-h">
     <h3 id="cx-h">${esc(title)}</h3>
-    <label for="cx-t">${esc(calt('fTitle'))}</label><input id="cx-t" dir="auto" data-cf="t" value="${esc(x.t)}" maxlength="200" autocomplete="off" ${dis}>
+    <label for="cx-t">${esc(calt('fTitle'))}</label><input id="cx-t" dir="auto" data-cf="t" value="${esc(x.t)}" maxlength="300" autocomplete="off" ${dis}>
     <div class="cx-2"><div><label for="cx-d">${esc(calt('fDate'))}</label><input id="cx-d" type="date" data-cf="d" value="${esc(x.d)}" ${dis}></div>
       <div><label for="cx-st">${esc(calt('fStatus'))}</label><select id="cx-st" data-cf="st" ${dis}>${CAL_ST.map(s=>`<option value="${s[0]}" ${x.st===s[0]?'selected':''}>${esc(optL(s[1]))}</option>`).join('')}</select></div></div>
     <div class="cx-2"><div><label for="cx-c">${esc(calt('fCat'))}</label><select id="cx-c" data-cf="c" ${dis}>${CAL_CATS.map(c=>`<option value="${c[0]}" ${x.c===c[0]?'selected':''}>${esc(optL(c[1]))}</option>`).join('')}</select></div>
@@ -4739,6 +4771,7 @@ document.addEventListener('click', async (ev)=>{
   else if(a==='cal-filter'){ U.off[el.dataset.c]=!U.off[el.dataset.c]; calRefresh(); }
   else if(a==='cal-day'){ U.sel=el.dataset.d; calRefresh(); }
   else if(a==='cal-go') calGo(el.dataset.d);
+  else if(a==='cal-expall'){ U.expAll=!U.expAll; calRefresh(); }
   else if(a==='cal-sug'){ U.open[el.dataset.id]=!U.open[el.dataset.id]; calRefresh(); }
   else if(a==='cal-ev') calOpen(el.dataset.id);
   else if(a==='cal-add') calOpen(null);
