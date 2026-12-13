@@ -1399,6 +1399,242 @@ svg.fish .more{fill:var(--g5);font-size:12px;font-weight:700}
   #onbprint.mexp .on{color:#056D69;font-weight:700}
   #onbprint.mexp .off{padding:0 6px;border-radius:3px;background:#1B191A;color:#fff;font-weight:700}
 }
+
+/* ---------- company pages: achievements, pending with Jahez, product roadmap, sales against target ---------- */
+.co-sub{margin:-6px 0 16px;max-width:760px;color:var(--g5);font-size:13.5px;line-height:1.6}
+.co-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.co-bar>b{min-width:64px;text-align:center;font-size:18px;font-weight:700}
+.co-bar .btn.sm{width:32px;padding:0;justify-content:center;font-size:16px;line-height:1}
+.co-bar .btn.sm.wide{width:auto;padding:0 12px;font-size:13px}
+.co-bar .sp,.co-chips .sp{flex:1}
+.co-chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 16px}
+.co-chip{height:30px;padding:0 12px;border-radius:999px;border:1px solid var(--g3);background:var(--surface);color:var(--g6);font:inherit;font-size:13px;white-space:nowrap;cursor:pointer}
+.co-chip:hover{border-color:var(--fg);color:var(--fg)}
+.co-chip .num{margin-inline-start:3px;font-size:12px;color:var(--g5)}
+.co-chip.on{background:var(--fg);border-color:var(--fg);color:var(--bg)}
+.co-chip.on .num{color:inherit;opacity:.75}
+.co-tag{display:inline-block;border:1px solid var(--g3);border-radius:999px;padding:0 9px;font-size:11.5px;font-weight:500;line-height:20px;white-space:nowrap;color:var(--g6)}
+.co-tag.draft{border-style:dashed;color:var(--g5)}
+.co-tag.ok,.co-tag.hi{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.co-ck{display:flex;align-items:center;gap:8px;font-size:13.5px;cursor:pointer}
+.co-ck input{flex:none;width:17px;height:17px;margin:0;accent-color:var(--accent)}
+.co-m{font-size:22px;font-weight:700;line-height:1.2;color:var(--accent)}
+.ach-hero .l small{display:block;margin-top:2px;font-size:13.5px;opacity:.9}
+.co-card{display:flex;flex-direction:column;gap:6px;cursor:pointer}
+.co-card .t{font-weight:700;line-height:1.45}
+.co-card .dep{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.co-card.draft{border-style:dashed}
+.co-card.draft::before{opacity:.25}
+.co-kg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:16px;border:1px solid var(--g2);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow-1)}
+.co-kg.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.co-kg .k{min-width:0;padding:12px 16px;border-inline-end:1px solid var(--g2)}
+.co-kg .k:last-child{border-inline-end:0}
+.co-kg b{display:block;font-size:26px;line-height:1.2;font-weight:700}
+.co-kg span{font-size:12.5px;color:var(--g5)}
+.co-kg .bad b::after{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--fg);margin-inline-start:8px;vertical-align:5px}
+.co-state{margin-bottom:26px;padding:22px 24px;border-radius:calc(var(--radius) + 4px);background:var(--fg);color:var(--bg)}
+.co-state h2{margin:0;font-size:28px;line-height:1.25;font-weight:700}
+.co-state p{margin:4px 0 16px;font-size:14px;opacity:.72}
+.co-state .co-kg{margin:0;background:transparent;box-shadow:none;border-color:color-mix(in srgb,var(--bg) 24%,transparent)}
+.co-state .co-kg .k{border-color:color-mix(in srgb,var(--bg) 24%,transparent)}
+.co-state .co-kg span{color:color-mix(in srgb,var(--bg) 72%,transparent)}
+.co-his{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.co-hi{padding:16px 18px;border:1px solid var(--accent);border-radius:var(--radius);background:var(--accent-soft);cursor:pointer}
+.co-hi .co-m{font-size:28px}
+.co-hi .t{margin-top:4px;font-weight:700;line-height:1.45}
+.co-hi .dep{margin-top:6px;font-size:12px;color:var(--g5)}
+.co-ol{margin:0;padding:0;list-style:none;counter-reset:co;border:1px solid var(--g2);border-radius:var(--radius);background:var(--surface)}
+.co-ol li{position:relative;counter-increment:co;padding:12px 16px;padding-inline-start:48px;border-bottom:1px solid var(--g2);cursor:pointer}
+.co-ol li:last-child{border-bottom:0}
+.co-ol li::before{content:counter(co);position:absolute;inset-inline-start:16px;top:12px;font-weight:700;color:var(--g4);font-variant-numeric:tabular-nums}
+.co-ol li:hover{background:var(--g1)}
+.co-ol .t{font-weight:700;line-height:1.45}
+.co-ol .t b{color:var(--accent)}
+.co-ol .imp{margin-top:2px;font-size:13px;line-height:1.55;color:var(--g6)}
+.co-jt{table-layout:fixed;min-width:800px}
+.co-jt th,.co-st th{cursor:default}
+.co-jt th:nth-child(2){width:138px}
+.co-jt th:nth-child(3){width:124px}
+.co-jt th:nth-child(4){width:112px}
+.co-jt th:nth-child(5){width:136px}
+.co-jt th:nth-child(6){width:112px}
+.co-jt td small,.co-st td.title small{display:block;margin-top:2px;font-size:12px;font-weight:400;line-height:1.5;color:var(--g5)}
+.co-jt td{vertical-align:top}
+.co-jt td.title .t{-webkit-line-clamp:3}
+.co-jt td,.co-st td{white-space:normal}
+.co-jt td.title,.co-st td.title{min-width:0;max-width:none}
+.co-jt tr.task{cursor:pointer}
+.co-jt tr.closed td{color:var(--g5)}
+.co-age.a2::after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--fg);margin-inline-start:6px;vertical-align:2px}
+.co-age.a3{display:inline-block;min-width:34px;padding:0 9px;border-radius:999px;background:var(--fg);color:var(--bg);text-align:center}
+.co-late{font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.co-lvl{display:inline-flex;align-items:center;gap:3px;font-size:12px;white-space:nowrap;color:var(--g6)}
+.co-lvl i{width:8px;height:8px;border-radius:50%;border:1px solid var(--g4)}
+.co-lvl.l1 i:nth-child(1),.co-lvl.l2 i:nth-child(-n+2),.co-lvl.l3 i{background:var(--fg);border-color:var(--fg)}
+.co-lvl span{margin-inline-start:4px}
+.co-jt .co-lvl{display:flex;height:21px}
+.hcm-st.co-drop{border-style:dashed;color:var(--g5)}
+.co-next{margin-bottom:18px}
+.co-next h3,.co-tray h3,.co-split h3,.co-chart h3{margin:0 0 10px;font-size:15px;font-weight:700}
+.co-nx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.co-nxc{display:flex;gap:14px;min-width:0;padding:14px 16px;border:1px solid var(--g2);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow-1);cursor:pointer}
+.co-nxc:hover,.co-hi:hover{border-color:var(--fg)}
+.co-nxc .when{flex:none;min-width:76px;padding-inline-end:14px;border-inline-end:1px solid var(--g2);text-align:center}
+.co-nxc .when b{display:block;font-size:19px;line-height:1.3;color:var(--accent)}
+.co-nxc .when span{font-size:12px;color:var(--g5)}
+.co-nxc .tx{min-width:0}
+.co-nxc .t{font-weight:700;line-height:1.4}
+.co-nxc .imp{margin:2px 0 8px;font-size:13px;line-height:1.5;color:var(--g6);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.co-nxc .dep{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:12px;color:var(--g5)}
+.co-vmore{margin:0 0 12px}
+.co-vt{margin-top:4px}
+.co-vm{display:grid;grid-template-columns:92px minmax(0,1fr);gap:0 20px}
+.co-vm>header{padding-top:1px;text-align:end}
+.co-vm>header b{display:block;font-size:17px;line-height:1.3;font-weight:700}
+.co-vm>header span{display:block;font-size:12px;color:var(--g5)}
+.co-vm>header em{display:inline-block;margin-top:5px;padding:0 9px;border-radius:999px;background:var(--fg);color:var(--bg);font-style:normal;font-size:11px;font-weight:500;line-height:20px}
+.co-vm.past>header b{color:var(--g5)}
+.co-vm .its{position:relative;display:flex;flex-direction:column;gap:10px;min-width:0;padding-bottom:24px;padding-inline-start:24px;border-inline-start:2px solid var(--g3)}
+.co-vm .its::before{content:"";position:absolute;top:5px;inset-inline-start:-8px;box-sizing:border-box;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--fg)}
+.co-vm.past .its::before{border-color:var(--g4)}
+.co-vm.now .its::before{background:var(--fg)}
+.co-vm:last-child .its{padding-bottom:6px}
+.co-vm .its>p{margin:2px 0 0;font-size:13px}
+.co-vf{min-width:0;padding:14px 16px;border:1px solid var(--g2);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow-1);cursor:pointer}
+.co-vf:hover{border-color:var(--fg)}
+.co-vf .hd{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+.co-vf .t{margin-inline-end:4px;font-size:15.5px;font-weight:700;line-height:1.4}
+.co-vf .meta{margin-top:2px;font-size:12.5px;color:var(--g5)}
+.co-vf .vp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 22px;margin-top:10px;padding-top:10px;border-top:1px solid var(--g2)}
+.co-vf .vp>div:only-child{grid-column:1/-1}
+.co-vf .vp span{display:block;margin-bottom:2px;font-size:11.5px;color:var(--g5)}
+.co-vf .vp p{margin:0;font-size:13.5px;line-height:1.6}
+.co-vf.s-live{border-inline-start:3px solid var(--accent)}
+.co-vf.s-hold{border-inline-start:3px solid var(--fg)}
+.co-vm.past .co-vf{box-shadow:none}
+.co-vn{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.co-tlw{overflow:auto;border:1px solid var(--g2);border-radius:var(--radius);background:var(--surface)}
+.co-tl{display:grid;grid-template-columns:minmax(128px,170px) repeat(var(--n),minmax(108px,1fr));min-width:calc(150px + var(--n)*108px);font-size:12.5px}
+.co-tl .hd{position:sticky;top:0;z-index:2;padding:8px 10px;background:var(--g1);border-bottom:1px solid var(--g2);border-inline-end:1px solid var(--g2)}
+.co-tl .hd b{display:block;font-weight:700}
+.co-tl .hd span{font-size:11px;color:var(--g5)}
+.co-tl .hd.now{background:var(--fg);color:var(--bg)}
+.co-tl .hd.now span{color:inherit;opacity:.72}
+.co-tl .hd.corner{position:sticky;inset-inline-start:0;z-index:4;color:var(--g5);font-weight:500}
+.co-tl .ln{position:sticky;inset-inline-start:0;z-index:1;padding:10px;font-weight:700;line-height:1.4;background:var(--surface);border-bottom:1px solid var(--g2);border-inline-end:1px solid var(--g2)}
+.co-tl .cl{display:flex;flex-direction:column;gap:5px;min-height:56px;padding:6px;border-bottom:1px solid var(--g2);border-inline-end:1px solid var(--g2)}
+.co-tl .cl.now{background:var(--g1);border-inline-start:2px solid var(--fg)}
+.co-ft{display:flex;align-items:center;gap:6px;width:100%;padding:5px 8px;border:1px solid var(--g4);border-radius:8px;background:var(--surface);color:var(--fg);font:inherit;font-size:12.5px;line-height:1.35;text-align:start;cursor:pointer}
+.co-ft>span{flex:1;min-width:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.co-ft .q{flex:none;font-style:normal;color:var(--g5)}
+.co-ft:hover{border-color:var(--fg)}
+.co-ft.s-plan{border-style:dashed;color:var(--g6)}
+.co-ft.s-dev{background:var(--g2);border-color:var(--g2)}
+.co-ft.s-test{border-color:var(--fg);box-shadow:inset 3px 0 0 var(--fg)}
+#app[dir="rtl"] .co-ft.s-test{box-shadow:inset -3px 0 0 var(--fg)}
+.co-ft.s-live{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.co-ft.s-hold{background:var(--fg);border-color:var(--fg);color:var(--bg)}
+.co-ft.s-live .q,.co-ft.s-hold .q{color:inherit}
+.co-ft.demo{display:inline-flex;width:auto;padding:2px 9px;font-size:11.5px;cursor:default}
+.co-leg{display:inline-flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.co-tray{margin-top:16px}
+.co-tray .fts{display:flex;flex-wrap:wrap;gap:6px}
+.co-tray .co-ft{width:auto;max-width:280px}
+.co-bigs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:18px}
+.co-big{display:flex;flex-direction:column;gap:4px;min-width:0;padding:16px 18px;border:1px solid var(--g2);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow-1)}
+.co-big .l{font-size:12.5px;color:var(--g5)}
+.co-big>b{font-size:32px;line-height:1.15;font-weight:700;letter-spacing:-.01em}
+.co-big>b small{font-size:13px;font-weight:500;color:var(--g5)}
+.co-big .of{font-size:13px;color:var(--g6)}
+.co-big .of b.ok,.co-ok{color:var(--accent);font-weight:700}
+.co-big .ft{font-size:12px;color:var(--g5)}
+.co-meter{height:6px;margin-top:6px;border-radius:999px;background:var(--g2);overflow:hidden}
+.co-meter i{display:block;height:100%;border-radius:999px;background:var(--fg)}
+.co-meter.ok i{background:var(--accent)}
+.co-chart{margin-bottom:16px;padding:14px 16px 10px;border:1px solid var(--g2);border-radius:var(--radius);background:var(--surface)}
+.co-chart .hdr{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.co-chart h3{margin:0}
+.co-chart .bars{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:8px;align-items:end}
+.co-chart .cb{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}
+.co-chart .plot{position:relative;width:100%;height:150px;border-bottom:1px solid var(--g3)}
+.co-chart .cb-fill{position:absolute;bottom:0;inset-inline:22%;min-height:0;border-radius:4px 4px 0 0;background:var(--g5)}
+.co-chart .cb-fill.ok{background:var(--accent)}
+.co-chart .tm{position:absolute;inset-inline:8%;height:2px;background:var(--fg);transform:translateY(1px)}
+.co-chart .cb.future .tm{background:var(--g4)}
+.co-chart .v{height:14px;font-size:11px;color:var(--g6)}
+.co-chart .m{max-width:100%;font-size:11.5px;color:var(--g5);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.co-chart .cb.cur .m{color:var(--fg);font-weight:700}
+.co-lg{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--g6)}
+.co-lg.a::before{content:"";width:10px;height:10px;border-radius:2px;background:var(--g5)}
+.co-lg.t::before{content:"";width:14px;height:2px;background:var(--fg)}
+.co-st{table-layout:fixed;min-width:720px}
+.co-st th:nth-child(2),.co-st th:nth-child(3),.co-st th:nth-child(4),.co-st th:nth-child(5){width:124px}
+.co-st th:nth-child(6){width:100px}
+.co-st th:nth-child(7){width:72px}
+.co-st td.title{cursor:default}
+.co-st tr.future td{color:var(--g5)}
+.co-st tr.task:hover td{background:transparent}
+.co-st.sm{min-width:0}
+.co-st.sm th:nth-child(3){width:150px}
+.co-split .tscroll{max-width:620px}
+.co-split .co-hint{margin-top:6px}
+.co-cks{display:flex;flex-direction:column;gap:8px}
+.co-st.sm th:nth-child(1){width:auto}
+.co-st.sm th:nth-child(2){width:170px}
+.co-split{margin-top:18px}
+.co-dlg{width:min(780px,100%)}
+.co-dlg textarea{min-height:72px}
+.co-dlg .bad,.mex-dlg .bad{border-color:var(--fg)!important;box-shadow:0 0 0 2px var(--g3)!important}
+.co-err{margin:10px 0 0;font-size:13px;font-weight:700}
+.co-hint{display:block;margin-top:3px;font-size:11.5px;color:var(--g5)}
+.co-view .tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px}
+.co-view h3{margin:0 0 12px;font-size:20px;line-height:1.4}
+.co-view .co-m.big{margin-bottom:4px;font-size:34px}
+.co-view .vb{margin:0 0 12px}
+.co-view .vb>span,.co-view .vr>span{display:block;margin-bottom:2px;font-size:12px;color:var(--g5)}
+.co-view .vb p{margin:0;line-height:1.65;white-space:pre-wrap}
+.co-view .vg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;margin:0 0 12px;padding:12px 14px;border:1px solid var(--g2);border-radius:var(--radius);background:var(--surface)}
+.co-view .vr{min-width:0}
+.co-log{margin:0;padding:0;list-style:none;border:1px solid var(--g2);border-radius:var(--radius)}
+.co-log li{display:flex;gap:12px;padding:8px 12px;border-bottom:1px solid var(--g2)}
+.co-log li:last-child{border-bottom:0}
+.co-log li>span{flex:none;min-width:96px;font-size:12px;color:var(--g5)}
+.co-log small{display:block;font-size:11.5px;color:var(--g5)}
+.co-upd{margin:10px 0 0;font-size:12px}
+.co-doors{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.co-door{display:flex;align-items:center;gap:12px;min-width:0;padding:12px 14px;border:1px solid var(--g2);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow-1);color:inherit;text-decoration:none}
+.co-door:hover{border-color:var(--g4)}
+.co-door .ibox{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--g1)}
+.co-door .ibox .ic{width:19px;height:19px}
+.co-door .tx{display:flex;flex-direction:column;min-width:0}
+.co-door .tx b{font-size:13.5px;line-height:1.35}
+.co-door .tx .num{font-size:20px;font-weight:700;line-height:1.25}
+.co-acc{align-items:center;margin-top:2px}
+.co-accl{flex-basis:100%;font-size:11px;color:var(--g5)}
+@media (max-width:1100px){ .co-doors{grid-template-columns:repeat(3,minmax(0,1fr))} .co-nx{grid-template-columns:minmax(0,1fr)} }
+@media (max-width:760px){ .co-bigs{grid-template-columns:minmax(0,1fr)} .co-kg.four{grid-template-columns:repeat(2,minmax(0,1fr))} .co-kg.four .k:nth-child(2){border-inline-end:0} .co-kg.four .k:nth-child(-n+2){border-bottom:1px solid var(--g2)} .co-view .vg{grid-template-columns:minmax(0,1fr)} }
+@media (max-width:640px){
+  .co-doors{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .co-vm{grid-template-columns:minmax(0,1fr)}
+  .co-vm>header{display:flex;gap:8px;align-items:baseline;margin-bottom:8px;padding-inline-start:26px;text-align:start}
+  .co-vm>header em{margin-top:0}
+  .co-vm .its{padding-inline-start:18px;margin-inline-start:6px}
+  .co-vm .its::before{top:-26px}
+  .co-vf .vp{grid-template-columns:minmax(0,1fr)}
+  .co-chart .bars{gap:3px}
+  .co-chart .v{display:none}
+  .co-jt,.co-st{display:block;min-width:0}
+  .co-jt thead,.co-st thead{display:none}
+  .co-jt tbody,.co-st tbody,.co-jt tr.group,.co-st tr.group,.co-jt tr.group td{display:block}
+  .co-st tr.group{display:none}
+  .co-jt tr.task,.co-st tr.task{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;padding:12px;border-bottom:1px solid var(--g2)}
+  .co-jt tr.task td,.co-st tr.task td{display:block;padding:0;border:0}
+  .co-jt tr.task td.title,.co-st tr.task td.title{grid-column:1/-1}
+  .co-jt tr.task td[data-l]::before,.co-st tr.task td[data-l]::before{content:attr(data-l);display:block;margin-bottom:3px;font-size:11.5px;font-weight:400;color:var(--g5)}
+  .co-st.sm{display:table}
+  .co-st.sm thead{display:table-header-group}
+  .co-st.sm tbody{display:table-row-group}
+}
 @media print{
   .topbar,.rail,#idbar,.vhead .actions,.vhead .back,.sectabs,.pviewbar .tabs,.toasts,#drawerhost{display:none!important}
   #app,.shell,.main{display:block!important;height:auto!important;overflow:visible!important;padding:0!important}
@@ -2323,6 +2559,7 @@ function renderRail(){
     if(isCEO()) h += item('ceo', t('ceoView'), S.view==='ceo');
     if(hasAnyAccess()){ h += item('mine', t('mine'), S.view==='mine'); h += item('overdue', t('overdueV'), S.view==='overdue'); }
     if(isAdmin()) h += item('access', t('accessV'), S.view==='access');
+    h += coRailHTML(true);
     const mb=BOARDS.filter(b=> canSee(b.id) || (b.id===OPX && oxPages().length));
     if(mb.length){
       h += `<span class="rsep"></span><h4>${esc(t('depts'))}</h4>`;
@@ -2330,6 +2567,7 @@ function renderRail(){
         h += `<button class="item ${S.view==='board'&&S.board===b.id?'on':''}" data-action="nav" data-nav="board:${b.id}" type="button" title="${esc(b[L()])}">${icon(b.id)}<span class="lbl">${esc(b[L()])}</span>${keyOf(b.id)?'':LOCK_SVG}<span class="cnt">${s?`<b>${s}</b> · `:''}${o}</span></button>`; }
     }
   }
+  if(S.accessLoaded && !(hasAnyAccess() || isAdmin())) h += coRailHTML(false);
   const me=S.me;
   if(me.id){
     const nm=myName()||t('you'), pos=S.members.get(me.id)?.position||'';
@@ -2354,13 +2592,14 @@ function renderMain(force){
     main.innerHTML = `<div class="notice"><h2>${esc(t('signinTitle'))}</h2><p>${esc(t('signinText'))}</p></div>`; S.mainKey=''; return;
   }
   if(!S.accessLoaded){ main.innerHTML = `<div class="notice"><h2>${esc(t('connecting'))}…</h2></div>`; S.mainKey=''; return; }
-  if(!hasAnyAccess() && !isAdmin()){ main.innerHTML = noAccessHTML(); S.mainKey=''; return; }
+  if(!hasAnyAccess() && !isAdmin()){ if(!coCanRead()){ main.innerHTML = noAccessHTML(); S.mainKey=''; return; } if(S.view!=='co'){ S.view='co'; if(!coPage(S.coPage)) S.coPage='ach'; setHash(); } }
   if(S.view==='board' && !canSee(S.board)){ S.view='home'; S.board=null; S.report=null; S.edit=null; }
   if(S.view==='board' && !sectionsFor(S.board).includes(S.section)){ S.section='tasks'; S.edit=null; }
   if(S.view==='ceo' && !isCEO()) S.view='home';
   if(S.view==='access' && !isAdmin()) S.view='home';
-  if(!['home','ceo','access','board','mine','overdue','activity','search','ox'].includes(S.view)) S.view='home';
+  if(!['home','ceo','access','board','mine','overdue','activity','search','ox','co'].includes(S.view)) S.view='home';
   if(S.view==='ox'){ if(!oxCanRead(S.oxPage)){ const f=oxPages()[0]; if(f) S.oxPage=f.id; else S.view='home'; } }
+  if(S.view==='co' && coRenderMain(main, force)) return;
   if(S.view==='ox'){ S.mainKey='ox'; if(document.activeElement && document.activeElement.id==='oxq' && $('#oxbody')){ $('#oxbody').innerHTML=oxBodyHTML(); } else { main.innerHTML=oxMainHTML(); $('#oxbody').innerHTML=oxBodyHTML(); } return; }
   const showLock = S.view==='board' && isLocked(S.board) && (!keyOf(S.board) || S.lockUI.mode==='rc' || S.lockUI.mode==='change');
   const key = [S.view,S.board,S.section,S.boardView,S.lang,keyOf(S.board)?1:0,S.lockLoaded[S.board]?1:0,S.me.canWrite,showLock?S.lockUI.mode:'',S.report?S.report.key:'',S.edit?S.edit.key:''].join('|');
@@ -2781,6 +3020,7 @@ function nav(target){
     if(keyOf(b)) logEvent(b,'open',null,'open');
   }
   else if(target.startsWith('ox:')){ if(S.oxGrp===false) S.oxGrp=null; S.view='ox'; S.oxPage=target.slice(3); S.board=null; S.oxDrawer=null; oxRenderDrawer(); }
+  else if(target.startsWith('co:')){ S.view='co'; S.coPage=target.slice(3); S.board=null; }
   else { S.view=target; S.board=null; }
   setHash(); S.mainKey=''; render(); $('#main').scrollTop=0;
 }
@@ -2911,7 +3151,7 @@ function memberOf(b){ return !!S.me.email && Array.isArray(S.mine) && S.mine.inc
 function startAccess(){
   const db=S.db, email=lc(S.me.email);
   if(!email){ S.mine=[]; S.accessLoaded=true; render(); return; }
-  db.doc('memberships/'+email).onSnapshot(snap=>{ const d=snap.exists? snap.data(): null; S.mine = d && Array.isArray(d.depts) ? d.depts : []; S.myLeads = d && Array.isArray(d.leads) ? d.leads : []; S.oxPublic = !!(d && d.ox); S.oxGrantPages = (d && Array.isArray(d.oxPages)) ? d.oxPages : null; S.accessLoaded=true; resubscribe(); render(); },
+  db.doc('memberships/'+email).onSnapshot(snap=>{ const d=snap.exists? snap.data(): null; S.mine = d && Array.isArray(d.depts) ? d.depts : []; S.myLeads = d && Array.isArray(d.leads) ? d.leads : []; S.oxPublic = !!(d && d.ox); S.oxGrantPages = (d && Array.isArray(d.oxPages)) ? d.oxPages : null; S.coDepts = (d && Array.isArray(d.coDepts)) ? d.coDepts : []; S.accessLoaded=true; resubscribe(); render(); },
     err=>{ console.warn('membership', err); S.mine=[]; S.myLeads=[]; S.accessLoaded=true; resubscribe(); render(); });
   if(isAdmin()) db.doc('access/departments').onSnapshot(snap=>{ S.access = snap.exists? snap.data(): null; if(S.access && !S.access.mirrored) mirrorAccess(S.access, accLists(null)); render(); },
     err=> console.warn('access', err));
@@ -2927,7 +3167,7 @@ async function mirrorRun(lists, before){
   for(const id of ACC_IDS){ (lists[id]||[]).forEach(e=>emails.add(lc(e))); (before[id]||[]).forEach(e=>emails.add(lc(e))); }
   let ok=true;
   const leads=(lists && lists.leads) || {};
-  for(const e of emails){ const depts=DEPT_IDS.filter(id=>(lists[id]||[]).map(lc).includes(e)); const ld=depts.filter(id=>(leads[id]||[]).map(lc).includes(e)); const isOx=(lists['ox-public']||[]).map(lc).includes(e), op=isOx && lists.oxPages && Array.isArray(lists.oxPages[e]) ? lists.oxPages[e] : null; const m={email:e, depts, leads:ld, ox:isOx, updatedAt:now, updatedBy:by}; if(op) m.oxPages=op; try{ await S.db.doc('memberships/'+e).set(m); }catch(err){ ok=false; console.warn('mirror', e, err); } }
+  for(const e of emails){ const depts=DEPT_IDS.filter(id=>(lists[id]||[]).map(lc).includes(e)); const ld=depts.filter(id=>(leads[id]||[]).map(lc).includes(e)); const isOx=(lists['ox-public']||[]).map(lc).includes(e), op=isOx && lists.oxPages && Array.isArray(lists.oxPages[e]) ? lists.oxPages[e] : null; const m={email:e, depts, leads:ld, ox:isOx, updatedAt:now, updatedBy:by}; if(op) m.oxPages=op; const cd= isOx && lists.coDepts && Array.isArray(lists.coDepts[e])? lists.coDepts[e] : null; if(cd && cd.length) m.coDepts=cd; try{ await S.db.doc('memberships/'+e).set(m); }catch(err){ ok=false; console.warn('mirror', e, err); } }
   if(ok){ try{ await S.db.doc('access/departments').update({mirrored:true}); }catch(err){ console.warn('mirror flag', err); } }
   return ok;
 }
@@ -2935,7 +3175,7 @@ function canSee(b){ return DEPT_IDS.includes(b) && (isCEO() || memberOf(b)); }
 function myBoards(){ return BOARDS.filter(b=>canSee(b.id)); }
 function hasAnyAccess(){ return isCEO() || myBoards().length>0 || !!S.oxPublic || isAnalyst(); }
 function defaultBoard(){ if(S.view==='board' && canSee(S.board)) return S.board; const mb=myBoards(); return (mb.find(b=>keyOf(b.id))||mb[0]||BOARDS[0]).id; }
-function setHash(){ try{ history.replaceState(null,'', '#'+(S.view==='board'? S.board+'/'+S.section : S.view==='ox'? 'ox/'+S.oxPage : S.view)); }catch(e){} }
+function setHash(){ try{ history.replaceState(null,'', '#'+(S.view==='board'? S.board+'/'+S.section : S.view==='ox'? 'ox/'+S.oxPage : S.view==='co'? 'co/'+S.coPage : S.view)); }catch(e){} }
 
 /* periods: the Saudi working week starts on Sunday; the monthly report covers the month just ended */
 function weekStart(iso){ const d=parseISO(iso)||new Date(); return toISO(addDays(d, -d.getDay())); }
@@ -2959,6 +3199,7 @@ function monthSnapshot(b, ym){
 const SUBS = new Map(); const rawByBoard = new Map(); const rawRepByBoard = new Map(); let membersSub = null;
 function resubscribe(){
   const db=S.db; if(!db) return;
+  coSubscribe();
   if(!membersSub && (hasAnyAccess() || isAdmin())){
     membersSub = db.collection('members').onSnapshot(snap=>{ S.members=new Map(); snap.docs.forEach(d=>{ if(d.exists) S.members.set(d.id, d.data()); }); render(); }, err=>{ console.warn('members', err); membersSub=null; });
   }
@@ -3448,6 +3689,7 @@ function homeHTML(){
     rep=`<section class="ov-card"><header><h2>${esc(ht('reps'))}</h2></header><table class="ov-rep"><thead><tr><th>${esc(ht('dept'))}</th><th>${esc(ht('wk'))}</th><th>${esc(ht('mo')(periodLabel('monthly', ym)))}</th></tr></thead><tbody>${mb.map(b=>{ const w=st(weeklyThisWeek(b.id)), m=st(monthlyFor(b.id, ym)); return `<tr class="row" data-action="nav" data-nav="board:${b.id}"><td class="n">${esc(b[L()])}</td><td><span class="pill ${w}">${esc(t('rs')[w])}</span></td><td><span class="pill ${m}">${esc(t('rs')[m])}</span></td></tr>`; }).join('')}</tbody></table></section>`; }
   h+=`<div class="ov-row ${rep?'':'one'}">${att}${rep}</div>`;
   // departments, with the Operational Excellence trackers inside their department
+  h+=coHomeHTML();
   h+=`<div class="ov-sec"><h2>${esc(ht('depts'))}</h2><p>${esc(ht('deptsSub'))}</p></div>`;
   h+=`<div class="ov-doors">${BOARDS.filter(b=>b.id!==OPX).map(ovDoor).join('')}</div>`;
   h+=ovOpx();
@@ -3493,14 +3735,14 @@ function accSeed(){ const d=accLists(S.access); if(!S.access){ const owners=((wi
 function accessHTML(){
   if(!isAdmin()) return `<div class="notice"><h2>${esc(t('accessTitle'))}</h2><p>${esc(t('adminOnly'))}</p></div>`;
   if(!S.accDraft){ S.accDraft=accSeed(); S.accLeadsDraft=accLeads(S.access); }
-  const D=S.accDraft, LD=S.accLeadsDraft||accLeads(S.access), dirty = !S.access || JSON.stringify(D)!==JSON.stringify(accLists(S.access)) || JSON.stringify(LD)!==JSON.stringify(accLeads(S.access)) || (!!S.accOxpDraft && JSON.stringify(S.accOxpDraft)!==JSON.stringify(accOxp(S.access)));
+  const D=S.accDraft, LD=S.accLeadsDraft||accLeads(S.access), dirty = !S.access || JSON.stringify(D)!==JSON.stringify(accLists(S.access)) || JSON.stringify(LD)!==JSON.stringify(accLeads(S.access)) || (!!S.accOxpDraft && JSON.stringify(S.accOxpDraft)!==JSON.stringify(accOxp(S.access))) || coAccDirty();
   const ceo=((window.MARN_CONFIG||{}).ceo||['loai@marn.com']).join(', ');
   let h=`<div class="vhead"><h1>${esc(t('accessTitle'))}</h1><span class="sub">${esc(t('accessSub'))}</span><div class="actions">${dirty&&S.access?`<button class="btn" data-action="acc-reset" type="button">${esc(t('discard'))}</button>`:''}<button class="btn primary" data-action="acc-save" type="button" ${dirty?'':'disabled'}>${esc(t('save'))}</button></div></div>`;
   if(!S.access) h+=`<div class="callout"><span class="dot"></span><span>${esc(t('accSeedNote'))}</span></div>`;
   h+=`<p class="ceo-line">${icon('ceo')}<span>${esc(t('ceoFixed')(ceo))}</span></p><p class="muted small lead-note">${esc(t('leadNote'))}</p><div class="accgrid">`;
   for(const b of ACC_COLS()){
     const l=D[b.id]||[];
-    h+=`<section class="acc-col"><header>${icon(b.id)}<h2>${esc(b[L()])}</h2><span class="num">${l.length}</span></header><ul>${l.length? l.map((e,i)=>{ const ld=(LD[b.id]||[]).includes(e); if(b.id==='ox-public'){ const g=accOxpOf(e); return `<li class="oxp-li"><div class="oxp-top"><span class="em" dir="ltr">${esc(e)}</span><button class="iconbtn sm" data-action="acc-rm" data-b="${b.id}" data-i="${i}" type="button" aria-label="${esc(t('remove'))}">×</button></div><div class="oxp-chips">${OXP_GRANT.map(p=>`<button class="leadtg ${g.includes(p)?'on':''}" data-action="acc-oxp" data-e="${esc(e)}" data-p="${p}" type="button" aria-pressed="${g.includes(p)}">${esc(OXP_SHORT[p][L()])}</button>`).join('')}</div></li>`; }
+    h+=`<section class="acc-col"><header>${icon(b.id)}<h2>${esc(b[L()])}</h2><span class="num">${l.length}</span></header><ul>${l.length? l.map((e,i)=>{ const ld=(LD[b.id]||[]).includes(e); if(b.id==='ox-public'){ const g=accOxpOf(e); return `<li class="oxp-li"><div class="oxp-top"><span class="em" dir="ltr">${esc(e)}</span><button class="iconbtn sm" data-action="acc-rm" data-b="${b.id}" data-i="${i}" type="button" aria-label="${esc(t('remove'))}">×</button></div><div class="oxp-chips">${OXP_GRANT.map(p=>`<button class="leadtg ${g.includes(p)?'on':''}" data-action="acc-oxp" data-e="${esc(e)}" data-p="${p}" type="button" aria-pressed="${g.includes(p)}">${esc(OXP_SHORT[p][L()])}</button>`).join('')}</div>${coAccRowHTML(e)}</li>`; }
     return `<li class="${ld?'islead':''}"><span class="em" dir="ltr">${esc(e)}</span>${b.id==='ox-public'?'':`<button class="leadtg ${ld?'on':''}" data-action="acc-lead" data-b="${b.id}" data-i="${i}" type="button" aria-pressed="${ld}" title="${esc(t('leadHint'))}">${esc(t('leadTag'))}</button>`}<button class="iconbtn sm" data-action="acc-rm" data-b="${b.id}" data-i="${i}" type="button" aria-label="${esc(t('remove'))}">×</button></li>`; }).join('') : `<li class="none">${esc(t('accEmpty'))}</li>`}</ul><form class="acc-add" data-acc="${b.id}"><textarea id="acc-in-${b.id}" rows="1" placeholder="name@marn.com" dir="ltr" autocomplete="off" aria-label="${esc(b[L()])}"></textarea><button class="btn" type="submit">${esc(t('add'))}</button></form></section>`;
   }
   h+=`</div>`;
@@ -3527,8 +3769,8 @@ async function accSave(){
   const changes=ACC_IDS.map(b=>({b, added:D[b].filter(e=>!before[b].includes(e)), removed:before[b].filter(e=>!D[b].includes(e)), leadsAdded:(LD[b]||[]).filter(e=>!(beforeL[b]||[]).includes(e)), leadsRemoved:(beforeL[b]||[]).filter(e=>!(LD[b]||[]).includes(e))})).filter(c=>c.added.length||c.removed.length||c.leadsAdded.length||c.leadsRemoved.length);
   const OP0=accOxp(S.access), OPd=S.accOxpDraft||OP0, OP={}; for(const e of (D['ox-public']||[])) if(Array.isArray(OPd[e])) OP[e]=OPd[e];
   const pgCh=(D['ox-public']||[]).filter(e=>JSON.stringify(OP[e]||null)!==JSON.stringify(OP0[e]||null)).map(e=>`${e}: ${(OP[e]||OXP_DEFAULT).map(p=>OXP_SHORT[p][L()]).join('، ')}`);
-  if(pgCh.length) changes.push({b:'ox-public', added:[], removed:[], leadsAdded:[], leadsRemoved:[], pages:pgCh});
-  const doc={...D, leads:LD, oxPages:OP, mirrored:false, updatedAt:now, updatedBy:by, log:[...((S.access&&S.access.log)||[]), {at:now, by, changes}].slice(-50)};
+  if(pgCh.length) changes.push({b:'ox-public', added:[], removed:[], leadsAdded:[], leadsRemoved:[], pages:pgCh}); const coCh=coAccChanges(D); if(coCh.length) changes.push({b:'ox-public', added:[], removed:[], leadsAdded:[], leadsRemoved:[], pages:coCh});
+  const doc={...D, leads:LD, oxPages:OP, coDepts:coAccOut(D), mirrored:false, updatedAt:now, updatedBy:by, log:[...((S.access&&S.access.log)||[]), {at:now, by, changes}].slice(-50)};
   try{ await S.db.doc('access/departments').set(doc); }catch(e){ console.warn(e); toast(t('saveFail'), true); return; }
   if(!(await mirrorAccess(doc, before))){ toast(t('saveFail'), true); }
   try{ await S.db.doc('oxdir/people').set({emails:[...new Set(ACC_IDS.flatMap(k=>doc[k]||[]))], updatedAt:now}); }catch(e){ console.warn('oxdir', e); }
@@ -5911,13 +6153,465 @@ document.addEventListener('change', async (ev)=>{
 });
 document.addEventListener('keydown', (ev)=>{ if(ev.key==='Escape' && S.mxUI.dlg){ S.mxUI.dlg=null; mxDlg(); } else if(ev.key==='Enter' && ev.target && ev.target.dataset && ev.target.dataset.mxf){ ev.target.blur(); } });
 
+/* ---------- Company pages (13 December 2026) ----------
+   Five pages for the whole company, read by every Marn employee (an account on marn.com). An account on another
+   domain reads them only when it also edits one of them:
+     ach    achievements by department
+     ytd    the year's confirmed achievements, ready to share with the Group (PDF)
+     jz     everything pending with the Jahez Group, with its age and escalation level (PDF)
+     road   the product roadmap as a timeline
+     sales  sales against target: year to date, month to date, what is left (HubSpot figures, corrected by Sales)
+   Records of ach, jz and road are documents of the "co" collection (field "page"); sales is one document a year in
+   "cosales". Nothing here is encrypted: the pages are open to all staff by the decision of 13 December 2026.
+   An item marked "to confirm" (a draft) shows only to the people who can edit it; the others see it once it is confirmed.
+   This keeps unchecked drafts out of the general view; it is a display rule, the database rules do not hide drafts.
+   Who edits: the administrators and the CEO everything; a department's manager (coDepts on the membership record,
+   or the lead of a portal department) that department's achievements and Jahez items; Technology the roadmap;
+   Sales the sales figures. The database rules say the same. */
+const CO_PAGES=['ach','ytd','jz','road','sales'];
+const coPage=(p)=> CO_PAGES.includes(p);
+const CO_IC={
+  ach:IC('<path d="M8 21h8M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>'),
+  ytd:IC('<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 14l2 2 4-4"/>'),
+  jz:IC('<path d="M7 3h10M7 21h10"/><path d="M8 3c0 5 8 5 8 9s-8 4-8 9"/><path d="M16 3c0 5-8 5-8 9s8 4 8 9"/>'),
+  road:IC('<path d="M3 13h18"/><circle cx="7" cy="13" r="2"/><circle cx="14" cy="13" r="2"/><path d="M14 11V5h5l-1.5 2L19 9h-5"/>'),
+  sales:IC('<path d="M4 20v-8M10 20V7M16 20v-5"/><path d="M2 20h20"/><circle cx="19" cy="6" r="2.5"/>')
+};
+const CO_ACH_ST=[['draft',O('To confirm','للتأكيد')],['ok',O('Confirmed','مؤكد')]];
+const CO_JST=[['open',O('Open','مفتوح')],['prog',O('In progress','قيد المعالجة')],['done',O('Resolved','أُنجز')],['drop',O('Dropped','أُلغي')]];
+const CO_LVL=[['0',O('Working team','فريق العمل')],['1',O('Group department head','مدير الإدارة في المجموعة')],['2',O('Group executive management','الإدارة التنفيذية للمجموعة')],['3',O('Chief Executive Officer','الرئيس التنفيذي')]];
+const CO_PR=[['high',O('High','عالية')],['med',O('Medium','متوسطة')],['low',O('Low','منخفضة')]];
+const CO_JD=[['hc',O('Group Human Capital','رأس المال البشري في المجموعة')],['od',O('Group Organizational Development','التطوير التنظيمي في المجموعة')],['fin',O('Group Finance','مالية المجموعة')],['tre',O('Group Treasury','خزينة المجموعة')],['proc',O('Group Procurement','مشتريات المجموعة')],['it',O('Group Technology','تقنية المجموعة')],['legal',O('Group Legal and Governance','الشؤون القانونية والحوكمة في المجموعة')],['mkt',O('Group Marketing','تسويق المجموعة')],['exec',O('Group executive management','الإدارة التنفيذية للمجموعة')],['other',O('Other','أخرى')]];
+const CO_RST=[['plan',O('Planned','مخطط')],['dev',O('In development','قيد التطوير')],['test',O('Pilot','تجربة')],['live',O('Released','أُطلق')],['hold',O('Delayed or on hold','متأخر أو متوقف')]];
+const CO_PROD=[['cashier',O('Cashier (POS)','الكاشير (POS)')],['inv',O('Inventory','المخزون')],['kiosk',O('Kiosk','الكشك (Kiosk)')],['pocket',O('Marn Pocket','Marn Pocket')],['kitchen',O('Cloud Kitchen','المطبخ السحابي (Cloud Kitchen)')],['pay',O('Payments','المدفوعات')],['market',O('Marketplace and integrations','المتجر والتكاملات (Marketplace)')],['ai',O('AI solutions','حلول الذكاء الاصطناعي')],['cp',O('Control Panel','لوحة التحكم')],['jahez',O('Joint products with Jahez','منتجات مشتركة مع جاهز')],['other',O('Other','أخرى')]];
+const coOpt=(l, v)=>{ const o=l.find(x=>x[0]===String(v??'')); return o? optL(o[1]) : ''; };
+const CO_T={
+ ar:{ grp:'الشركة', p_ach:'إنجازات الإدارات', p_ytd:'إنجازات العام', p_jz:'المعلّق لدى جاهز', p_road:'خارطة المنتج', p_sales:'المبيعات والمستهدف',
+  s_ach:'ما أنجزته كل إدارة. يُدخل الإنجاز مرة واحدة، فيظهر هنا وفي صفحة إنجازات العام.', s_ytd:'الإنجازات المؤكدة منذ بداية العام، جاهزة للمشاركة مع المجموعة.', s_jz:'كل بند ينتظر مجموعة جاهز، بعمره ومستوى تصعيده.', s_road:'الميزات القادمة ومواعيدها، وما تضيفه وما تحله.', s_sales:'منذ بداية العام، منذ بداية الشهر، والمتبقي من المستهدف.',
+  homeT:'صفحات الشركة', homeS:'مفتوحة لكل موظفي مرن', enter:'فتح', loading:'جارٍ التحميل…', loadErr:'تعذّر تحميل بيانات الصفحة. حدّث الصفحة، وإن تكرر فأبلغ رأس المال البشري.',
+  newAch:'+ إنجاز جديد', newJz:'+ بند جديد', newRoad:'+ ميزة جديدة', pdf:'تصدير PDF', edit:'تعديل', close:'إغلاق', save:'حفظ', cancel:'إلغاء', del:'حذف', delAsk:'تأكيد الحذف', all:'الكل', prevY:'العام السابق', nextY:'العام التالي',
+  need:'أكمل الحقول المطلوبة.', noEdit:'ليست لديك صلاحية التعديل هنا.',
+  achHero:(y)=>`الإنجازات المسجلة في ${y}`, achOk:(n)=>`مؤكدة: ${n}`, achDraft:(n)=>`للتأكيد: ${n}`, achNone:'لا إنجازات مسجلة لهذا العام بعد.', achNoneF:'لا إنجازات بهذا التصفية.', hiTag:'من أبرز الإنجازات', noShare:'لا يُشارك مع المجموعة',
+  ytdTitle:(y)=>`إنجازات مرن ${y}`, ytdAsOf:(d)=>`حتى ${d}`, ytdOnly:'تعرض هذه الصفحة الإنجازات المؤكدة فقط.', ytdWait:(n)=>`بنود بانتظار التأكيد لا تظهر هنا: ${n}.`, ytdGo:'عرض البنود التي تنتظر التأكيد', ytdTotal:'إنجازات مؤكدة', ytdDepts:'إدارات مشاركة', ytdHi:'أبرز الإنجازات', ytdNone:'لا إنجازات مؤكدة لهذا العام بعد.', ytdByDept:'الإنجازات حسب الإدارة', cDept:'الإدارة', cCount:'العدد', cAch:'الإنجاز', cImpact:'الأثر', cWhen:'التاريخ',
+  jOpen:'بنود مفتوحة', jAvg:'متوسط العمر (يوم)', jOld:'أقدم من 30 يومًا', jEsc:'مُصعّدة إلى الإدارة التنفيذية أو أعلى', jLate:'تجاوزت موعدها',
+  jvWho:'حسب الجهة في جاهز', jvDept:'حسب إدارة مرن', jvAge:'حسب العمر', jAll:'إظهار المغلقة', jNone:'لا بنود معلّقة لدى جاهز.', jNoneOpen:'لا بنود مفتوحة. فعّل «إظهار المغلقة» لرؤية ما أُغلق.',
+  cItem:'البند', cMarn:'إدارة مرن', cJahez:'الجهة في جاهز', cAsked:'طُلب في', cAge:'العمر (يوم)', cNeed:'مطلوب قبل', cLvl:'التصعيد', cSt:'الحالة', cNext:'الخطوة التالية', lvlN:(n)=>`المستوى ${n}`, draftTag:'للتأكيد', oldest:(n)=>`أقدمها بالأيام: ${n}`, cSince:(d)=>`منذ ${d}`, cAgeClosed:'العمر عند الإغلاق (يوم)', cBoth:'الجهة في جاهز · إدارة مرن',
+  jPdfT:'البنود المعلّقة لدى مجموعة جاهز', jPdfS:(n,d)=>`بنود مفتوحة: ${n} · حتى ${d}`, jLog:'سجل المتابعة', jLogNone:'لا متابعات مسجلة.',
+  rNext:'القادم', rNextNone:'لا ميزات قادمة بموعد محدد.', rNoDate:'بلا موعد محدد', rToday:'اليوم', rPrev:'الأشهر السابقة', rNextM:'الأشهر التالية', rBefore:(n)=>`قبل هذه الفترة: ${n}`, rAfter:(n)=>`بعد هذه الفترة: ${n}`, rvTime:'الخط الزمني', rvProd:'حسب المنتج', rNow:'الآن', rNowNone:'لا ميزة موعدها هذا الشهر.', rOlder:(n)=>`عرض الأشهر الأقدم (ميزات: ${n})`, rNone:'لا ميزات مسجلة بعد.', rLegend:'الحالة', rLane:'المنتج',
+  vValue:'ما تضيفه من قيمة', vProblem:'المشكلة التي تحلها', vWho:'المستفيد', vDetails:'التفاصيل', vOwner:'المسؤول', vImpact:'الأثر إن تأخر', vDetail:'المطلوب', vRef:'المرجع', vSrc:'المصدر', vUpdL:'آخر تحديث:',
+  sYtd:'منذ بداية العام', sMtd:'منذ بداية الشهر', sLeft:'المتبقي من المستهدف السنوي', sOf:(a)=>`من ${a}`, sNoT:'لم يُكتب المستهدف بعد', sNeed:(a,n)=>`المطلوب شهريًا: ${a} · الأشهر الباقية مع الشهر الحالي: ${n}`, sDaysLeft:(d)=>`الأيام الباقية من العام: ${d}`, sDone:'تحقق المستهدف السنوي', sYearEnd:'انتهى العام', sAch:(p)=>`تحقق ${p}%`, sAnnual:'المستهدف السنوي', sSetAnnual:'تعديل المستهدف السنوي والمسارات', sMonth:'الشهر', sTarget:'المستهدف', sHs:'HubSpot', sAdj:'المعدّل يدويًا', sUsed:'المعتمد في الصفحة', sPct:'نسبة التحقق', sNote:'ملاحظة', sEditM:(m)=>`أرقام ${m}`, sChart:'المبيعات الشهرية مقابل المستهدف', sActual:'المبيعات', sTargetMark:'المستهدف', sSplit:'توزيع أرقام HubSpot منذ بداية العام حسب المسار', sPipe:'المسار', sAmount:'المبلغ (ريال)', sTotal:'الإجمالي', sCounted:'محتسب في الصفحة', sYes:'محتسب', sNo:'غير محتسب', sPipesT:'المسارات المحتسبة في المبيعات', sPipesH:'أرقام HubSpot تُجمع من المسارات المختارة فقط. اختر مسارًا واحدًا على الأقل.', sPipesWhere:'تُختار المسارات المحتسبة من «تعديل المستهدف السنوي والمسارات».', sPipesNow:'المسارات المحتسبة:',
+  sSrc:(d)=>`أرقام HubSpot هي الصفقات المغلقة الرابحة (Closed Won) حسب تاريخ الإغلاق، وقُرئت في ${d}. ليست رقم المالية المعتمد. الرقم المعدّل يدويًا يحل محل رقم HubSpot في الحساب.`, sSrcNone:'لم تُقرأ أرقام HubSpot بعد. الرقم المعدّل يدويًا يحل محل رقم HubSpot في الحساب.', sSar:'ريال', sAdjHint:'اتركه فارغًا ليُعتمد رقم HubSpot.', sTHint:'اتركه فارغًا ليأخذ الشهر نصيبه من باقي المستهدف السنوي بالتساوي.',
+  accRow:'يحرّر صفحات الشركة عن:', accHint:'«التقنية» تحرّر خارطة المنتج، و«المبيعات» تحرّر أرقام المبيعات.' },
+ en:{ grp:'Company', p_ach:'Achievements by department', p_ytd:'Year achievements', p_jz:'Pending with Jahez', p_road:'Product roadmap', p_sales:'Sales against target',
+  s_ach:'What each department achieved. An achievement is entered once and shows here and on the year page.', s_ytd:'Confirmed achievements since the start of the year, ready to share with the Group.', s_jz:'Every item waiting on the Jahez Group, with its age and escalation level.', s_road:'The features that are coming, when, what they add and what they solve.', s_sales:'Year to date, month to date, and what is left of the target.',
+  homeT:'Company pages', homeS:'Open to all Marn staff', enter:'Open', loading:'Loading…', loadErr:'The page data could not be loaded. Reload the page; if it happens again, tell Human Capital.',
+  newAch:'+ New achievement', newJz:'+ New item', newRoad:'+ New feature', pdf:'Export PDF', edit:'Edit', close:'Close', save:'Save', cancel:'Cancel', del:'Delete', delAsk:'Confirm delete', all:'All', prevY:'Previous year', nextY:'Next year',
+  need:'Fill in the required fields.', noEdit:'You cannot edit here.',
+  achHero:(y)=>`Achievements recorded in ${y}`, achOk:(n)=>`confirmed: ${n}`, achDraft:(n)=>`to confirm: ${n}`, achNone:'No achievements recorded for this year yet.', achNoneF:'No achievements match this filter.', hiTag:'A top achievement', noShare:'Not shared with the Group',
+  ytdTitle:(y)=>`Marn achievements ${y}`, ytdAsOf:(d)=>`up to ${d}`, ytdOnly:'This page shows confirmed achievements only.', ytdWait:(n)=>`Waiting for confirmation, not shown here: ${n}.`, ytdGo:'Show the items waiting for confirmation', ytdTotal:'Confirmed achievements', ytdDepts:'Departments taking part', ytdHi:'Top achievements', ytdNone:'No confirmed achievements for this year yet.', ytdByDept:'Achievements by department', cDept:'Department', cCount:'Count', cAch:'Achievement', cImpact:'Impact', cWhen:'Date',
+  jOpen:'Open items', jAvg:'Average age (days)', jOld:'Older than 30 days', jEsc:'Escalated to executive management or above', jLate:'Past the date needed',
+  jvWho:'By Jahez function', jvDept:'By Marn department', jvAge:'By age', jAll:'Show closed items', jNone:'Nothing is pending with Jahez.', jNoneOpen:'No open items. Turn on "Show closed items" to see what was closed.',
+  cItem:'Item', cMarn:'Marn department', cJahez:'Jahez function', cAsked:'Asked on', cAge:'Age (days)', cNeed:'Needed by', cLvl:'Escalation', cSt:'Status', cNext:'Next step', lvlN:(n)=>`Level ${n}`, draftTag:'To confirm', oldest:(n)=>`oldest, in days: ${n}`, cSince:(d)=>`since ${d}`, cAgeClosed:'Age when closed (days)', cBoth:'Jahez function · Marn department',
+  jPdfT:'Items pending with the Jahez Group', jPdfS:(n,d)=>`Open items: ${n} · as at ${d}`, jLog:'Follow-up log', jLogNone:'No follow-ups recorded.',
+  rNext:'Coming next', rNextNone:'No upcoming features with a date.', rNoDate:'No date set', rToday:'Today', rPrev:'Earlier months', rNextM:'Later months', rBefore:(n)=>`before this period: ${n}`, rAfter:(n)=>`after this period: ${n}`, rvTime:'Timeline', rvProd:'By product', rNow:'Now', rNowNone:'No feature is due this month.', rOlder:(n)=>`Show earlier months (features: ${n})`, rNone:'No features recorded yet.', rLegend:'Status', rLane:'Product',
+  vValue:'The value it adds', vProblem:'The problem it solves', vWho:'Who benefits', vDetails:'Details', vOwner:'Owner', vImpact:'Impact if delayed', vDetail:'What is needed', vRef:'Reference', vSrc:'Source', vUpdL:'Last update:',
+  sYtd:'Year to date', sMtd:'Month to date', sLeft:'Left of the annual target', sOf:(a)=>`of ${a}`, sNoT:'The target has not been entered yet', sNeed:(a,n)=>`Needed a month: ${a} · months left, this one included: ${n}`, sDaysLeft:(d)=>`Days left in the year: ${d}`, sDone:'The annual target is met', sYearEnd:'The year has ended', sAch:(p)=>`${p}% achieved`, sAnnual:'Annual target', sSetAnnual:'Edit the annual target and pipelines', sMonth:'Month', sTarget:'Target', sHs:'HubSpot', sAdj:'Adjusted by hand', sUsed:'Used on this page', sPct:'Achieved', sNote:'Note', sEditM:(m)=>`Figures for ${m}`, sChart:'Monthly sales against target', sActual:'Sales', sTargetMark:'Target', sSplit:'HubSpot figures year to date, by pipeline', sPipe:'Pipeline', sAmount:'Amount (SAR)', sTotal:'Total', sCounted:'Counted on this page', sYes:'Counted', sNo:'Not counted', sPipesT:'Pipelines counted as sales', sPipesH:'HubSpot figures add up the chosen pipelines only. Choose at least one.', sPipesWhere:'The counted pipelines are chosen under “Edit the annual target and pipelines”.', sPipesNow:'Pipelines counted:',
+  sSrc:(d)=>`HubSpot figures are closed won deals by close date, read on ${d}. They are not Finance's certified figure. A figure adjusted by hand replaces the HubSpot figure in the calculation.`, sSrcNone:'HubSpot figures have not been read yet. A figure adjusted by hand replaces the HubSpot figure in the calculation.', sSar:'SAR', sAdjHint:'Leave empty to use the HubSpot figure.', sTHint:'Leave empty and the month takes an even share of what is left of the annual target.',
+  accRow:'Edits the company pages for:', accHint:'"Technology" edits the product roadmap, and "Sales" edits the sales figures.' }
+};
+const cot=(k)=> CO_T[L()][k] ?? CO_T.en[k] ?? k;
+S.co=new Map(); S.coSales=new Map(); S.coDepts=[]; S.coUI={year:null, dept:'', st:'', jv:'who', jall:false, rv:'time', rpast:false, rfrom:'', dlg:null, sdlg:null, acc:null, rev:0};
+
+/* ----- who reads, who edits ----- */
+const coCanRead=()=> !!S.me.email && (/@marn\.com$/.test(lc(S.me.email)) || isAdmin() || isCEO() || (S.coDepts||[]).length>0 || (S.myLeads||[]).length>0);
+const coAllDepts=()=> OX_DEPTS.map(d=>d[0]);
+const coMyDepts=()=> !canWrite()? [] : (isAdmin() || isCEO())? coAllDepts() : coAllDepts().filter(d=> (S.coDepts||[]).includes(d) || (S.myLeads||[]).includes(d));
+const coEdits=(d)=> coMyDepts().includes(d);
+const coCanAdd=(p)=> p==='road'? coEdits('technology') : p==='sales'? coEdits('sales') : coMyDepts().length>0;
+const coCanEditRec=(r)=> !!r && (r.page==='road'? coEdits('technology') : coEdits(r.dept));
+
+/* ----- data ----- */
+let coSubs=null, coSoonT=0;
+function coTouch(){ S.coRev=(S.coRev||0)+1; if(coSoonT) return; coSoonT=setTimeout(()=>{ coSoonT=0; if(S.view==='co' || S.view==='home') renderMain(); if(S.view==='co' || S.coRailN!==coOpenJz().length) renderRail(); }, 0); }
+function coSubscribe(){
+  const db=S.db; if(!db || coSubs || !S.accessLoaded || !coCanRead()) return;
+  const fail=(w)=>(err)=>{ console.warn(w, err); S.coErr=true; S.coLoaded=true; coTouch(); };
+  coSubs=[
+    db.collection('co').onSnapshot(snap=>{ const m=new Map(); snap.docs.forEach(d=>{ if(d.exists) m.set(d.id, {...d.data(), id:d.id}); }); S.co=m; S.coLoaded=true; S.coErr=false; coTouch(); }, fail('co')),
+    db.collection('cosales').onSnapshot(snap=>{ const m=new Map(); snap.docs.forEach(d=>{ if(d.exists) m.set(d.id, d.data()); }); S.coSales=m; coTouch(); }, fail('cosales'))
+  ];
+}
+const coIsDraft=(r)=> r.page==='ach'? r.st!=='ok' : !!r.draft;
+const coSees=(r)=> !!r && (!coIsDraft(r) || coCanEditRec(r));
+const coList=(p)=> [...S.co.values()].filter(r=>r.page===p && coSees(r));
+const coTx=(r, k)=>{ const a=String(r[k+'Ar']||'').trim(), e=String(r[k+'En']||'').trim(); return L()==='ar'? (a||e) : (e||a); };
+const coNum=(n)=> (n===null || n===undefined || isNaN(n))? '' : Math.round(n).toLocaleString('en-US');
+const coVal=(x)=> (x===''||x===null||x===undefined||isNaN(Number(x)))? null : Number(x);
+const coY=()=>{ const U=S.coUI; if(!/^\d{4}$/.test(String(U.year||''))) U.year=todayISO().slice(0,4); return U.year; };
+const coYm=(d)=> toISO(d).slice(0,7);
+const coYmShift=(ym, n)=>{ const [y,m]=ym.split('-').map(Number); return coYm(new Date(y, m-1+n, 1)); };
+const coMonS=(ym)=>{ const [y,m]=ym.split('-').map(Number); try{ return new Intl.DateTimeFormat(t('dateFmt'),{month:'short'}).format(new Date(y, m-1, 1)); }catch(e){ return ym; } };
+const CO_KEYS={ ach:['dept','date','tAr','tEn','mAr','mEn','iAr','iEn','hi','share','st','src'], jz:['dept','title','detail','jdept','jwho','asked','need','pr','lvl','st','impact','next','owner','ref','draft','log','closed'], road:['tAr','tEn','prod','st','eta','rel','vAr','vEn','pAr','pEn','who','details','owner','draft'] };
+async function coSave(rec){
+  const db=S.db, p=rec.page; if(!db || !CO_KEYS[p]) return null;
+  const now=new Date().toISOString(), id=rec.id || db.collection('co').doc().id, prev=S.co.get(id)||null, out={page:p};
+  for(const k of CO_KEYS[p]){ const v=rec[k]; if(v===undefined || v===null || v==='' || (Array.isArray(v) && !v.length)) continue; out[k]= typeof v==='string'? v.trim() : v; }
+  out.createdAt=prev? (prev.createdAt||now) : now; out.createdByEmail=prev? (prev.createdByEmail||myMail()) : myMail(); out.createdBy=prev? (prev.createdBy||'') : (myName()||''); out.updatedAt=now; out.updatedByEmail=myMail(); out.updatedBy=myName()||'';
+  try{ await db.collection('co').doc(id).set(out); }catch(e){ console.warn('co', e); toast(t('saveFail'), true); return null; }
+  S.co.set(id, {...out, id}); coTouch(); return id;
+}
+async function coRemove(id){ try{ await S.db.collection('co').doc(id).delete(); }catch(e){ console.warn('co', e); toast(t('saveFail'), true); return false; } S.co.delete(id); coTouch(); return true; }
+
+/* ----- shell ----- */
+function coRailHTML(sep){
+  if(!coCanRead()) return ''; const n=coOpenJz().length; S.coRailN=n;
+  return `${sep?'<span class="rsep"></span>':''}<h4>${esc(cot('grp'))}</h4>`+CO_PAGES.map(p=>`<button class="item ${S.view==='co'&&S.coPage===p?'on':''}" data-action="nav" data-nav="co:${p}" type="button" title="${esc(cot('p_'+p))}"><span class="ibox">${CO_IC[p]}</span><span class="lbl">${esc(cot('p_'+p))}</span>${p==='jz' && n? `<span class="cnt">${n}</span>` : ''}</button>`).join('');
+}
+function coHomeHTML(){
+  if(!coCanRead()) return ''; const y=todayISO().slice(0,4), ach=coList('ach').filter(r=>String(r.date||'').slice(0,4)===y), S2=coSalesCalc(y), nx=coUpcoming()[0];
+  const num={ ach:ach.length, ytd:ach.filter(r=>r.st==='ok' && r.share!==false).length, jz:coOpenJz().length, road: nx? coMonS(nx.m) : '·', sales: S2.ytdPct===null? '·' : S2.ytdPct+'%' };
+  return `<div class="ov-sec"><h2>${esc(cot('homeT'))}</h2><p>${esc(cot('homeS'))}</p></div><div class="co-doors">${CO_PAGES.map(p=>`<a href="#co/${p}" class="co-door" data-action="nav" data-nav="co:${p}"><span class="ibox">${CO_IC[p]}</span><span class="tx"><b>${esc(cot('p_'+p))}</b><span class="num">${esc(String(num[p]))}</span></span></a>`).join('')}</div>`;
+}
+function coRenderMain(main, force){
+  if(!coCanRead()){ S.view='home'; setHash(); return false; }
+  if(!coPage(S.coPage)) S.coPage='ach';
+  const k=['co', S.coPage, S.lang, S.coRev||0, S.coUI.rev||0, S.me.canWrite, (S.coDepts||[]).join(','), (S.myLeads||[]).join(',')].join('|');
+  if(k!==S.mainKey || force){ S.mainKey=k; main.innerHTML=coMainHTML(); }
+  return true;
+}
+const coBump=()=>{ S.coUI.rev++; renderMain(); };
+function coMainHTML(){
+  const p=S.coPage, U=S.coUI, acts=[];
+  if(p==='ytd' || p==='jz') acts.push(`<button class="btn" data-action="co-pdf" data-p="${p}" type="button">${esc(cot('pdf'))}</button>`);
+  if(p==='sales' && coCanAdd('sales')) acts.push(`<button class="btn" data-action="co-sdlg" data-m="" type="button">${esc(cot('sSetAnnual'))}</button>`);
+  if((p==='ach' || p==='ytd') && coCanAdd('ach')) acts.push(`<button class="btn primary" data-action="co-new" data-p="ach" type="button">${esc(cot('newAch'))}</button>`);
+  if(p==='jz' && coCanAdd('jz')) acts.push(`<button class="btn primary" data-action="co-new" data-p="jz" type="button">${esc(cot('newJz'))}</button>`);
+  if(p==='road' && coCanAdd('road')) acts.push(`<button class="btn primary" data-action="co-new" data-p="road" type="button">${esc(cot('newRoad'))}</button>`);
+  let h=`<div class="vhead"><h1>${esc(cot('p_'+p))}</h1><div class="actions">${acts.join('')}</div></div><p class="co-sub">${esc(cot('s_'+p))}</p>`;
+  if(S.coErr) return h+`<div class="empty"><b>${esc(cot('loadErr'))}</b></div>`;
+  if(!S.coLoaded) return h+`<div class="empty"><b>${esc(cot('loading'))}</b></div>`;
+  return h+`<div class="co co-${p}">${p==='ach'? coAchHTML() : p==='ytd'? coYtdHTML() : p==='jz'? coJzHTML() : p==='road'? coRoadHTML() : coSalesHTML()}</div>`;
+}
+const coYearBar=()=>{ const y=coY(); return `<div class="co-bar"><button type="button" class="btn sm" data-action="co-year" data-n="-1" aria-label="${esc(cot('prevY'))}" title="${esc(cot('prevY'))}">${L()==='ar'?'›':'‹'}</button><b class="num">${esc(y)}</b><button type="button" class="btn sm" data-action="co-year" data-n="1" aria-label="${esc(cot('nextY'))}" title="${esc(cot('nextY'))}">${L()==='ar'?'‹':'›'}</button>`; };
+const coChip=(act, val, label, on, n)=> `<button type="button" class="co-chip ${on?'on':''}" data-action="${act}" data-v="${esc(val)}" aria-pressed="${on}">${esc(label)}${n===undefined?'':` <span class="num">${n}</span>`}</button>`;
+const coTag=(cls, txt)=> `<span class="co-tag ${cls}">${esc(txt)}</span>`;
+const coBi=(v)=>{ const x=esc(String(v??'')); return '<bdi>'+(L()==='ar'? x.replace(/\(([^()\u0600-\u06FF]*[A-Za-z][^()\u0600-\u06FF]*)\)/g, '<bdi dir="ltr">($1)</bdi>') : x)+'</bdi>'; };
+
+/* ----- achievements by department ----- */
+const coAchOf=(y)=> coList('ach').filter(r=> String(r.date||'').slice(0,4)===String(y)).sort((a,b)=> String(b.date||'').localeCompare(String(a.date||'')) || coTx(a,'t').localeCompare(coTx(b,'t'), L()));
+function coAchCard(r){
+  const m=coTx(r,'m'), imp=coTx(r,'i');
+  return `<article class="ach-card co-card ${r.st==='ok'?'':'draft'}" data-action="co-open" data-id="${esc(r.id)}" tabindex="0" role="button">${m? `<div class="co-m num"><bdi>${esc(m)}</bdi></div>` : ''}<div class="t">${coBi(coTx(r,'t'))}</div>${imp? `<div class="imp">${esc(imp)}</div>` : ''}<div class="dep"><span>${r.date? esc(fmtDate(r.date)) : ''}</span>${r.hi? coTag('hi', cot('hiTag')) : ''}${r.st==='ok'? '' : coTag('draft', cot('draftTag'))}</div></article>`;
+}
+function coAchHTML(){
+  const U=S.coUI, y=coY(), all=coAchOf(y), ok=all.filter(r=>r.st==='ok').length, depts=coAllDepts().filter(d=> all.some(r=>r.dept===d));
+  if(U.dept && !depts.includes(U.dept)) U.dept=''; if(U.st && all.length===ok) U.st='';
+  let h=`${coYearBar()}</div><div class="ach-hero"><span class="n num">${all.length}</span><span class="l">${esc(cot('achHero')(y))}${(all.length && (all.length>ok || coCanAdd('ach')))? `<small class="num">${esc(cot('achOk')(ok))} · ${esc(cot('achDraft')(all.length-ok))}</small>` : ''}</span></div>`;
+  if(!all.length) return h+`<div class="empty"><b>${esc(cot('achNone'))}</b></div>`;
+  h+=`<div class="co-chips">${coChip('co-dept','', cot('all'), !U.dept, all.length)}${depts.map(d=> coChip('co-dept', d, deptName(d), U.dept===d, all.filter(r=>r.dept===d).length)).join('')}<span class="sp"></span>${all.length>ok? coChip('co-st','', cot('all'), !U.st)+CO_ACH_ST.map(s=> coChip('co-st', s[0], optL(s[1]), U.st===s[0])).join('') : ''}</div>`;
+  const list=all.filter(r=> (!U.dept || r.dept===U.dept) && (!U.st || (U.st==='ok'? r.st==='ok' : r.st!=='ok')));
+  if(!list.length) return h+`<div class="empty"><b>${esc(cot('achNoneF'))}</b></div>`;
+  for(const d of depts){ const items=list.filter(r=>r.dept===d); if(!items.length) continue;
+    h+=`<section class="ach-sec"><h3><span>${esc(deptName(d))}</span><b class="num">${items.length}</b></h3><div class="ach-grid">${items.map(coAchCard).join('')}</div></section>`; }
+  return h;
+}
+
+/* ----- the year's achievements, for the Group ----- */
+function coYtdData(y){
+  const all=coAchOf(y), ok=all.filter(r=> r.st==='ok' && r.share!==false).sort((a,b)=> String(a.date||'').localeCompare(String(b.date||''))), depts=coAllDepts().filter(d=> ok.some(r=>r.dept===d));
+  return {all, ok, depts, wait:all.filter(r=>r.st!=='ok').length, hi:ok.filter(r=>r.hi)};
+}
+function coYtdHTML(){
+  const y=coY(), D=coYtdData(y), cur= y===todayISO().slice(0,4);
+  let h=`${coYearBar()}<span class="muted">${esc(cot('ytdOnly'))}${D.wait? ' '+esc(cot('ytdWait')(D.wait)) : ''}</span>${D.wait && coCanAdd('ach')? `<button type="button" class="linkbtn" data-action="co-wait">${esc(cot('ytdGo'))}</button>` : ''}</div>`;
+  if(!D.ok.length) return h+`<div class="empty"><b>${esc(cot('ytdNone'))}</b></div>`;
+  h+=`<div class="co-state"><h2>${esc(cot('ytdTitle')(y))}</h2><p>${esc(cur? cot('ytdAsOf')(fmtDate(todayISO())) : '')}</p><div class="co-kg"><div class="k"><b class="num">${D.ok.length}</b><span>${esc(cot('ytdTotal'))}</span></div><div class="k"><b class="num">${D.depts.length}</b><span>${esc(cot('ytdDepts'))}</span></div><div class="k"><b class="num">${D.hi.length}</b><span>${esc(cot('ytdHi'))}</span></div></div></div>`;
+  if(D.hi.length) h+=`<section class="ach-sec"><h3><span>${esc(cot('ytdHi'))}</span><b class="num">${D.hi.length}</b></h3><div class="co-his">${D.hi.map(r=>`<article class="co-hi" data-action="co-open" data-id="${esc(r.id)}" tabindex="0" role="button">${coTx(r,'m')? `<div class="co-m num"><bdi>${esc(coTx(r,'m'))}</bdi></div>` : ''}<div class="t">${coBi(coTx(r,'t'))}</div><div class="dep">${esc(deptName(r.dept))}</div></article>`).join('')}</div></section>`;
+  for(const d of D.depts){ const items=D.ok.filter(r=>r.dept===d);
+    h+=`<section class="ach-sec"><h3><span>${esc(deptName(d))}</span><b class="num">${items.length}</b></h3><ol class="co-ol">${items.map(r=>`<li data-action="co-open" data-id="${esc(r.id)}" tabindex="0" role="button"><div class="t">${coTx(r,'m')? `<b class="num"><bdi>${esc(coTx(r,'m'))}</bdi></b> ` : ''}${coBi(coTx(r,'t'))}</div>${coTx(r,'i')? `<div class="imp">${esc(coTx(r,'i'))}</div>` : ''}</li>`).join('')}</ol></section>`; }
+  return h;
+}
+
+/* ----- pending with Jahez ----- */
+const coJzOpen=(r)=> r.st!=='done' && r.st!=='drop';
+const coOpenJz=()=> coList('jz').filter(coJzOpen);
+const coJzAge=(r)=>{ if(!r.asked) return null; const end= coJzOpen(r)? todayISO() : (r.closed||String(r.updatedAt||'').slice(0,10)||todayISO()); return Math.max(0, daysBetween(r.asked, end)); };
+const coJzLate=(r)=> coJzOpen(r) && !!r.need && r.need<todayISO();
+const coLvl=(r)=> Math.min(3, Math.max(0, Math.round(Number(r.lvl)||0)));
+const coLvlHTML=(r)=>{ const n=coLvl(r); return `<span class="co-lvl l${n}" title="${esc(coOpt(CO_LVL, n))}"><i></i><i></i><i></i><span>${esc(cot('lvlN')(n))}</span></span>`; };
+const coJstHTML=(r)=> `<span class="hcm-st ${r.st==='done'?'on':''} ${r.st==='drop'?'co-drop':''}">${esc(coOpt(CO_JST, r.st||'open'))}</span>`;
+function coJzGroups(list, by){
+  if(by==='age') return [['', list]];
+  const key= by==='dept'? (r)=> r.dept||'' : (r)=> r.jdept||'other', order= by==='dept'? coAllDepts() : CO_JD.map(x=>x[0]), name= by==='dept'? (k)=> deptName(k) : (k)=> coOpt(CO_JD, k);
+  const g=new Map(); for(const r of list){ const k=key(r); if(!g.has(k)) g.set(k, []); g.get(k).push(r); }
+  return [...g.entries()].sort((a,b)=> (order.indexOf(a[0])+99)%99-(order.indexOf(b[0])+99)%99).map(e=>[name(e[0])||e[0], e[1]]);
+}
+function coJzHTML(){
+  const U=S.coUI, all=coList('jz'), open=all.filter(coJzOpen), ages=open.map(coJzAge).filter(a=>a!==null), avg= ages.length? Math.round(ages.reduce((a,b)=>a+b,0)/ages.length) : null;
+  if(!all.length) return `<div class="empty"><b>${esc(cot('jNone'))}</b></div>`;
+  const tile=(v, l, bad)=> `<div class="k ${bad?'bad':''}"><b class="num">${esc(String(v))}</b><span>${esc(l)}</span></div>`, old=ages.filter(a=>a>30).length, nEsc=open.filter(r=>coLvl(r)>=2).length, late=open.filter(coJzLate).length;
+  let h=`<div class="co-kg four">${tile(open.length, cot('jOpen'))}${tile(avg===null? '·' : avg, cot('jAvg'))}${tile(old, cot('jOld'), old>0)}${tile(nEsc, cot('jEsc'))}</div>`;
+  h+=`<div class="co-chips">${[['who',cot('jvWho')],['dept',cot('jvDept')],['age',cot('jvAge')]].map(v=> coChip('co-jv', v[0], v[1], U.jv===v[0])).join('')}<span class="sp"></span>${late? `<span class="muted num">${esc(cot('jLate'))}: ${late}</span>` : ''}<label class="co-ck"><input type="checkbox" data-action="co-jall" ${U.jall?'checked':''}><span>${esc(cot('jAll'))}</span></label></div>`;
+  const list=(U.jall? all : open).slice().sort((a,b)=> (coJzOpen(b)-coJzOpen(a)) || ((coJzAge(b)??-1)-(coJzAge(a)??-1)) || String(a.title||'').localeCompare(String(b.title||''), L()));
+  if(!list.length) return h+`<div class="empty"><b>${esc(cot('jNoneOpen'))}</b></div>`;
+  const jd=(r)=> coOpt(CO_JD, r.jdept||'other'), lvl=(r)=> `<span class="co-lvl l${coLvl(r)}"><i></i><i></i><i></i></span><small>${esc(coOpt(CO_LVL, coLvl(r)))}</small>`;
+  const who=(r)=> U.jv==='who'? `<td data-l="${esc(cot('cMarn'))}">${esc(deptName(r.dept)||'')}</td>` : U.jv==='dept'? `<td data-l="${esc(cot('cJahez'))}">${esc(jd(r))}</td>` : `<td data-l="${esc(cot('cBoth'))}">${esc(jd(r))}<small>${esc(deptName(r.dept)||'')}</small></td>`;
+  const row=(r)=>{ const a=coJzAge(r), op=coJzOpen(r); return `<tr class="task ${op?'':'closed'}" data-action="co-open" data-id="${esc(r.id)}" tabindex="0"><td class="title"><div class="t">${coBi(r.title||'')}${r.draft? ' '+coTag('draft', cot('draftTag')) : ''}</div>${r.next? `<small>${esc(cot('cNext'))}: ${esc(r.next)}</small>` : ''}</td>${who(r)}<td class="num" data-l="${esc(cot('cAge'))}">${a===null? '·' : `<b class="co-age ${op && a>60?'a3':op && a>30?'a2':''}">${a}</b>`}${r.asked? `<small>${esc(cot('cSince')(fmtDate(r.asked)))}</small>` : ''}</td><td class="num" data-l="${esc(cot('cNeed'))}">${r.need? `<span class="${coJzLate(r)?'co-late':''}">${esc(fmtDate(r.need))}</span>` : '·'}</td><td data-l="${esc(cot('cLvl'))}">${lvl(r)}</td><td data-l="${esc(cot('cSt'))}">${coJstHTML(r)}</td></tr>`; };
+  const head=`<thead><tr><th>${esc(cot('cItem'))}</th><th>${esc(cot(U.jv==='who'? 'cMarn' : U.jv==='dept'? 'cJahez' : 'cBoth'))}</th><th>${esc(cot('cAge'))}</th><th>${esc(cot('cNeed'))}</th><th>${esc(cot('cLvl'))}</th><th>${esc(cot('cSt'))}</th></tr></thead>`;
+  h+=`<div class="tscroll"><table class="ttable co-jt">${head}<tbody>${coJzGroups(list, U.jv).map(g=>{ const og=g[1].filter(coJzOpen), mx=Math.max(0, ...og.map(r=>coJzAge(r)||0)); return (g[0]? `<tr class="group"><td colspan="6">${esc(g[0])} <span class="num muted">${g[1].length}${og.length && mx? ' · '+esc(cot('oldest')(mx)) : ''}</span></td></tr>` : '')+g[1].map(row).join(''); }).join('')}</tbody></table></div>`;
+  return h;
+}
+
+/* ----- product roadmap ----- */
+const coRoadM=(r)=> (r.st==='live' && /^\d{4}-\d{2}/.test(String(r.rel||'')))? String(r.rel).slice(0,7) : (/^\d{4}-\d{2}$/.test(String(r.eta||''))? r.eta : '');
+const coUpcoming=()=> coList('road').map(r=>({r, m:coRoadM(r)})).filter(o=> o.m && o.r.st!=='live' && o.m>=todayISO().slice(0,7)).sort((a,b)=> a.m.localeCompare(b.m) || coTx(a.r,'t').localeCompare(coTx(b.r,'t'), L()));
+const coFt=(r)=> `<button type="button" class="co-ft s-${esc(r.st||'plan')}" data-action="co-open" data-id="${esc(r.id)}" title="${esc(coTx(r,'t')+' · '+coOpt(CO_RST, r.st||'plan'))}"><span>${coBi(coTx(r,'t'))}</span>${r.draft? `<i class="q">${L()==='ar'?'؟':'?'}</i>` : ''}</button>`;
+const coVf=(r)=>{ const v=coTx(r,'v'), p=coTx(r,'p'), st=r.st||'plan'; return `<article class="co-vf s-${esc(st)}" data-action="co-open" data-id="${esc(r.id)}" tabindex="0" role="button"><div class="hd"><div class="t">${coBi(coTx(r,'t'))}</div><span class="co-ft s-${esc(st)} demo"><span>${esc(coOpt(CO_RST, st))}</span></span>${r.draft? coTag('draft', cot('draftTag')) : ''}</div><div class="meta">${coBi(coOpt(CO_PROD, r.prod||'other'))}${r.who? ` · ${esc(cot('vWho'))}: <bdi>${esc(r.who)}</bdi>` : ''}</div>${(v||p)? `<div class="vp">${v? `<div><span>${esc(cot('vValue'))}</span><p>${esc(v)}</p></div>` : ''}${p? `<div><span>${esc(cot('vProblem'))}</span><p>${esc(p)}</p></div>` : ''}</div>` : ''}</article>`; };
+function coRoadLine(){
+  const U=S.coUI, now=todayISO().slice(0,7), placed=coList('road').map(r=>({r, m:coRoadM(r)})), byName=(a,b)=> coTx(a.r,'t').localeCompare(coTx(b.r,'t'), L());
+  const dated=placed.filter(o=>o.m).sort((a,b)=> a.m.localeCompare(b.m) || byName(a,b)), none=placed.filter(o=>!o.m).sort(byName), from=coYmShift(now, -3), old=dated.filter(o=>o.m<from), show= U.rpast? dated : dated.filter(o=>o.m>=from);
+  const months=[...new Set(show.map(o=>o.m))]; if(!months.includes(now) && months.some(m=>m>now)) months.push(now); months.sort();
+  let h= (old.length && !U.rpast)? `<p class="co-vmore"><button type="button" class="linkbtn" data-action="co-rpast">${esc(cot('rOlder')(old.length))}</button></p>` : '';
+  h+=`<div class="co-vt">${months.map(m=>{ const its=show.filter(o=>o.m===m); return `<section class="co-vm ${m<now?'past':m===now?'now':'future'}" data-m="${m}"><header><b>${esc(coMonS(m))}</b><span class="num">${esc(m.slice(0,4))}</span>${m===now? `<em>${esc(cot('rNow'))}</em>` : ''}</header><div class="its">${its.length? its.map(o=>coVf(o.r)).join('') : `<p class="muted">${esc(cot('rNowNone'))}</p>`}</div></section>`; }).join('')}</div>`;
+  if(!months.length && !none.length) h+=`<div class="empty"><b>${esc(cot('rNextNone'))}</b></div>`;
+  if(none.length) h+=`<section class="co-tray"><h3>${esc(cot('rNoDate'))} <span class="num muted">${none.length}</span></h3><div class="co-vn">${none.map(o=>coVf(o.r)).join('')}</div></section>`;
+  return h;
+}
+function coRoadGrid(){
+  const U=S.coUI, all=coList('road'), now=todayISO().slice(0,7), N=12;
+  if(!/^\d{4}-\d{2}$/.test(U.rfrom||'')) U.rfrom=coYmShift(now, -2);
+  const months=[]; for(let i=0;i<N;i++) months.push(coYmShift(U.rfrom, i)); const last=months[N-1], up=coUpcoming().slice(0,3);
+  const placed=all.map(r=>({r, m:coRoadM(r)})), before=placed.filter(o=>o.m && o.m<months[0]).length, after=placed.filter(o=>o.m && o.m>last).length, none=placed.filter(o=>!o.m);
+  let h=`<section class="co-next"><h3>${esc(cot('rNext'))}</h3>${up.length? `<div class="co-nx">${up.map(o=>`<article class="co-nxc" data-action="co-open" data-id="${esc(o.r.id)}" tabindex="0" role="button"><div class="when"><b>${esc(coMonS(o.m))}</b><span class="num">${esc(o.m.slice(0,4))}</span></div><div class="tx"><div class="t">${coBi(coTx(o.r,'t'))}</div><div class="imp">${esc(coTx(o.r,'v'))}</div><div class="dep"><span>${coBi(coOpt(CO_PROD, o.r.prod||'other'))}</span><span class="co-ft s-${esc(o.r.st||'plan')} demo"><span>${esc(coOpt(CO_RST, o.r.st||'plan'))}</span></span></div></div></article>`).join('')}</div>` : `<p class="onb-none">${esc(cot('rNextNone'))}</p>`}</section>`;
+  h+=`<div class="co-bar"><button type="button" class="btn sm" data-action="co-rmv" data-n="-3" aria-label="${esc(cot('rPrev'))}" title="${esc(cot('rPrev'))}">${L()==='ar'?'›':'‹'}</button><button type="button" class="btn sm wide" data-action="co-rmv" data-n="0">${esc(cot('rToday'))}</button><button type="button" class="btn sm" data-action="co-rmv" data-n="3" aria-label="${esc(cot('rNextM'))}" title="${esc(cot('rNextM'))}">${L()==='ar'?'‹':'›'}</button>${before? `<span class="muted num">${esc(cot('rBefore')(before))}</span>` : ''}${after? `<span class="muted num">${esc(cot('rAfter')(after))}</span>` : ''}</div>`;
+  const lanes=CO_PROD.map(p=>p[0]).filter(p=> placed.some(o=> (o.r.prod||'other')===p && o.m && o.m>=months[0] && o.m<=last));
+  h+=`<div class="co-tlw"><div class="co-tl" style="--n:${N}"><div class="hd corner">${esc(cot('rLane'))}</div>${months.map((m,i)=>`<div class="hd ${m===now?'now':''}"><b>${esc(coMonS(m))}</b>${(i===0 || m.slice(5)==='01')? `<span class="num">${esc(m.slice(0,4))}</span>` : ''}</div>`).join('')}`;
+  for(const p of lanes){ h+=`<div class="ln">${coBi(coOpt(CO_PROD, p))}</div>`+months.map(m=>`<div class="cl ${m===now?'now':''}">${placed.filter(o=> (o.r.prod||'other')===p && o.m===m).map(o=>coFt(o.r)).join('')}</div>`).join(''); }
+  if(!lanes.length) h+=`<div class="ln"></div>`+months.map(m=>`<div class="cl ${m===now?'now':''}"></div>`).join('');
+  h+=`</div></div>`;
+  if(none.length) h+=`<section class="co-tray"><h3>${esc(cot('rNoDate'))} <span class="num muted">${none.length}</span></h3><div class="fts">${none.map(o=>coFt(o.r)).join('')}</div></section>`;
+  return h;
+}
+function coRoadHTML(){
+  const U=S.coUI; if(!coList('road').length) return `<div class="empty"><b>${esc(cot('rNone'))}</b></div>`;
+  const grid= U.rv==='prod';
+  return `<div class="co-chips">${coChip('co-rv','time', cot('rvTime'), !grid)}${coChip('co-rv','prod', cot('rvProd'), grid)}<span class="sp"></span><span class="co-leg">${CO_RST.map(s=>`<span class="co-ft s-${s[0]} demo"><span>${esc(optL(s[1]))}</span></span>`).join('')}</span></div>${grid? coRoadGrid() : coRoadLine()}`;
+}
+
+/* ----- sales against target ----- */
+function coSalesCalc(y){
+  const d=S.coSales.get(String(y))||{}, M=d.months||{}, today=todayISO(), allPipes=[...new Set(Object.keys(M).flatMap(k=> Object.keys((M[k]||{}).by||{})))], pipes= Array.isArray(d.pipes)? d.pipes.filter(p=>allPipes.includes(p)) : null, counted=(p)=> !pipes || pipes.includes(p),
+    hsOf=(x)=>{ const hs=coVal(x.hs); if(!pipes || !x.by) return hs; return pipes.reduce((a,p)=> a+(coVal(x.by[p])||0), 0); }, cy=today.slice(0,4), cm= String(y)<cy? 12 : String(y)>cy? 0 : +today.slice(5,7), annual0=coVal(d.target), rows=[];
+  const own=[]; for(let m=1;m<=12;m++){ const v=coVal((M[String(m).padStart(2,'0')]||{}).t); if(v!==null) own.push(v); }
+  const spread= (annual0!==null && own.length<12)? Math.max(0, annual0-own.reduce((a,b)=>a+b,0))/(12-own.length) : null;
+  for(let m=1;m<=12;m++){ const k=String(m).padStart(2,'0'), x=M[k]||{}, hs=hsOf(x), adj=coVal(x.adj), tOwn=coVal(x.t); rows.push({m, k, ym:y+'-'+k, hs, adj, act: adj!==null? adj : hs, t: tOwn!==null? tOwn : spread, tOwn, note:String(x.note||''), by:x.by||null, past:m<=cm, cur: m===cm && String(y)===cy}); }
+  const sum=(l, f)=> l.reduce((a,r)=> a+(f(r)||0), 0), done=rows.filter(r=>r.past), any=done.some(r=>r.act!==null);
+  const annual= annual0!==null? annual0 : (rows.every(r=>r.tOwn!==null)? sum(rows, r=>r.tOwn) : null), ytd= any? sum(done, r=>r.act) : null, ytdT= done.length && done.every(r=>r.t!==null)? sum(done, r=>r.t) : null;
+  const left= annual!==null? Math.max(0, annual-(ytd||0)) : null, monthsLeft= String(y)>cy? 12 : String(y)<cy? 0 : 12-cm+1, cur=rows.find(r=>r.cur)||null, pct=(a,b)=> (a===null || !b)? null : Math.round(a/b*100);
+  const by={}; for(const r of done) if(r.by) for(const k of Object.keys(r.by)) by[k]=(by[k]||0)+(coVal(r.by[k])||0);
+  return {y:String(y), rows, cm, annual, ytd, ytdT, ytdPct:pct(ytd, ytdT), yearPct:pct(ytd, annual), left, monthsLeft, need: (left!==null && left>0 && monthsLeft>1)? left/monthsLeft : null, daysLeft: String(y)===cy? Math.max(0, daysBetween(today, y+'-12-31')) : null, cur, curPct: cur? pct(cur.act, cur.t) : null, hsAt:d.hsAt||'', by, allPipes, pipes, counted, max:Math.max(1, ...rows.map(r=>Math.max(r.act||0, r.t||0)))};
+}
+function coSalesHTML(){
+  const y=coY(), C=coSalesCalc(y), ed=coCanAdd('sales'), sar=cot('sSar'), amt=(v)=> v===null? '·' : coNum(v);
+  const meter=(p)=> p===null? '' : `<div class="co-meter ${p>=100?'ok':''}" role="img" aria-label="${p}%"><i style="width:${Math.min(100, Math.max(0, p))}%"></i></div>`;
+  const big=(label, v, ofv, p, foot)=> `<div class="co-big"><span class="l">${esc(label)}</span><b class="num">${v===null? '·' : esc(coNum(v))}<small>${v===null? '' : ' '+esc(sar)}</small></b>${ofv!==null? `<span class="of num">${esc(cot('sOf')(coNum(ofv)))}${p===null? '' : ` · <b class="${p>=100?'ok':''}">${p}%</b>`}</span>` : `<span class="of">${esc(cot('sNoT'))}</span>`}${meter(p)}${foot? `<span class="ft num">${esc(foot)}</span>` : ''}</div>`;
+  const leftFoot= C.left===null? '' : C.left===0? cot('sDone') : C.monthsLeft===0? cot('sYearEnd') : C.need!==null? cot('sNeed')(coNum(C.need), C.monthsLeft) : C.daysLeft!==null? cot('sDaysLeft')(C.daysLeft) : '';
+  let h=`${coYearBar()}<span class="sp"></span><span class="muted num">${esc(cot('sAnnual'))}: ${C.annual===null? '·' : esc(coNum(C.annual))+' '+esc(sar)}</span></div>`;
+  h+=`<div class="co-bigs">${big(cot('sYtd'), C.ytd, C.ytdT, C.ytdPct)}${C.cur? big(cot('sMtd')+' · '+coMonS(C.cur.ym), C.cur.act, C.cur.t, C.curPct) : ''}<div class="co-big"><span class="l">${esc(cot('sLeft'))}</span><b class="num">${C.left===null? '·' : esc(coNum(C.left))}<small>${C.left===null? '' : ' '+esc(sar)}</small></b>${C.annual!==null? `<span class="of num">${esc(cot('sOf')(coNum(C.annual)))}${C.yearPct===null? '' : ` · <b class="${C.yearPct>=100?'ok':''}">${esc(cot('sAch')(C.yearPct))}</b>`}</span>` : `<span class="of">${esc(cot('sNoT'))}</span>`}${meter(C.yearPct)}${leftFoot? `<span class="ft num">${esc(leftFoot)}</span>` : ''}</div></div>`;
+  h+=`<section class="co-chart"><div class="hdr"><h3>${esc(cot('sChart'))}</h3><span class="co-leg"><span class="co-lg a">${esc(cot('sActual'))}</span><span class="co-lg t">${esc(cot('sTargetMark'))}</span></span></div><div class="bars" role="img" aria-label="${esc(cot('sChart'))}">${C.rows.map(r=>{ const hA= r.act===null? 0 : Math.round(r.act/C.max*100), hT= r.t===null? null : Math.round(r.t/C.max*100), ok= r.act!==null && r.t!==null && r.act>=r.t; return `<div class="cb ${r.cur?'cur':''} ${r.past?'':'future'}" title="${esc(coMonS(r.ym))}: ${esc(amt(r.act))}${r.t===null? '' : ' / '+esc(coNum(r.t))}"><div class="plot"><i class="cb-fill ${ok?'ok':''}" style="height:${hA}%"></i>${hT===null? '' : `<i class="tm" style="bottom:${hT}%"></i>`}</div><span class="v num">${r.act===null? '' : esc(coKilo(r.act))}</span><span class="m">${esc(coMonS(r.ym))}</span></div>`; }).join('')}</div></section>`;
+  h+=`<div class="tscroll"><table class="ttable co-st"><thead><tr><th>${esc(cot('sMonth'))}</th><th>${esc(cot('sTarget'))}</th><th>${esc(cot('sHs'))}</th><th>${esc(cot('sAdj'))}</th><th>${esc(cot('sUsed'))}</th><th>${esc(cot('sPct'))}</th>${ed? '<th></th>' : ''}</tr></thead><tbody>${C.rows.map(r=>{ const p= (r.act===null || !r.t)? null : Math.round(r.act/r.t*100); return `<tr class="task ${r.cur?'cur':''} ${r.past?'':'future'}"><td class="title"><div class="t">${esc(coMonS(r.ym))}</div>${r.note? `<small><bdi>${esc(r.note)}</bdi></small>` : ''}</td><td class="num" data-l="${esc(cot('sTarget'))}">${amt(r.t)}</td><td class="num" data-l="${esc(cot('sHs'))}">${amt(r.hs)}</td><td class="num" data-l="${esc(cot('sAdj'))}">${amt(r.adj)}</td><td class="num" data-l="${esc(cot('sUsed'))}"><b>${amt(r.act)}</b></td><td class="num" data-l="${esc(cot('sPct'))}">${p===null? '·' : `<span class="${p>=100?'co-ok':''}">${p}%</span>`}</td>${ed? `<td><button type="button" class="linkbtn" data-action="co-sdlg" data-m="${r.k}">${esc(cot('edit'))}</button></td>` : ''}</tr>`; }).join('')}<tr class="group"><td>${esc(cot('sTotal'))}</td><td class="num">${amt(C.annual)}</td><td class="num">${amt(C.rows.some(r=>r.hs!==null)? C.rows.reduce((a,r)=>a+(r.hs||0),0) : null)}</td><td></td><td class="num"><b>${amt(C.rows.some(r=>r.act!==null)? C.rows.reduce((a,r)=>a+(r.act||0),0) : null)}</b></td><td colspan="${ed?2:1}"></td></tr></tbody></table></div>`;
+  const pk=Object.keys(C.by).filter(k=>C.by[k]).sort((a,b)=>C.by[b]-C.by[a]);
+  if(pk.length) h+=`<section class="co-split"><h3>${esc(cot('sSplit'))}</h3><div class="tscroll"><table class="ttable co-st sm"><thead><tr><th>${esc(cot('sPipe'))}</th><th>${esc(cot('sAmount'))}</th><th>${esc(cot('sCounted'))}</th></tr></thead><tbody>${pk.map(k=>`<tr class="${C.counted(k)?'':'future'}"><td class="title"><bdi>${esc(k)}</bdi></td><td class="num">${esc(coNum(C.by[k]))}</td><td>${C.counted(k)? `<span class="hcm-st">${esc(cot('sYes'))}</span>` : `<span class="hcm-st co-drop">${esc(cot('sNo'))}</span>`}</td></tr>`).join('')}</tbody></table></div>${ed? `<p class="co-hint">${esc(cot('sPipesWhere'))}</p>` : ''}</section>`;
+  h+=`<p class="onb-law">${esc(C.hsAt? cot('sSrc')(fmtDate(String(C.hsAt).slice(0,10))) : cot('sSrcNone'))}${C.pipes? ` ${esc(cot('sPipesNow'))} <bdi>${esc(C.pipes.join(', '))}</bdi>.` : ''}</p>`;
+  return h;
+}
+const coKilo=(v)=> v>=1e6? (Math.round(v/1e4)/100)+'M' : v>=1e3? Math.round(v/1e3)+'k' : String(Math.round(v));
+async function coSalesSave(y, fn){
+  if(!coCanAdd('sales')){ toast(cot('noEdit'), true); return false; }
+  const cur=S.coSales.get(String(y))||{}, d={year:String(y), target:cur.target??null, months:JSON.parse(JSON.stringify(cur.months||{})), hsAt:cur.hsAt||'', pipes:Array.isArray(cur.pipes)? cur.pipes.slice() : null}; fn(d);
+  for(const k of Object.keys(d.months)){ const x=d.months[k]; for(const f of ['t','hs','adj']) if(coVal(x[f])===null) delete x[f]; else x[f]=Math.max(0, Math.round(Number(x[f]))); if(!String(x.note||'').trim()) delete x.note; if(!Object.keys(x).length) delete d.months[k]; }
+  d.target= coVal(d.target)===null? null : Math.max(0, Math.round(Number(d.target))); d.updatedAt=new Date().toISOString(); d.updatedByEmail=myMail(); d.updatedBy=myName()||'';
+  try{ await S.db.collection('cosales').doc(String(y)).set(d); }catch(e){ console.warn('cosales', e); toast(t('saveFail'), true); return false; }
+  S.coSales.set(String(y), d); coTouch(); return true;
+}
+
+/* ----- one dialog for the three registers: read first, then edit when allowed ----- */
+const CF=(k, type, en, ar, x)=>({k, type, label:O(en, ar), ...(x||{})});
+const CO_FORM={
+  ach:[CF('dept','dept','Department','الإدارة',{req:1}), CF('date','date','Date achieved','تاريخ الإنجاز',{req:1}), CF('tAr','text','Achievement (Arabic)','الإنجاز (بالعربية)',{max:160}), CF('tEn','text','Achievement (English)','الإنجاز (بالإنجليزية)',{max:160, ltr:1}), CF('mAr','text','Headline figure (Arabic), for example: 3,071 عميلًا','الرقم البارز (بالعربية)، مثال: 3,071 عميلًا',{max:40}), CF('mEn','text','Headline figure (English), for example: 3,071 customers','الرقم البارز (بالإنجليزية)، مثال: 3,071 customers',{max:40, ltr:1}), CF('iAr','area','Impact (Arabic): what changed, with numbers','الأثر (بالعربية): ما الذي تغيّر، بالأرقام',{max:600}), CF('iEn','area','Impact (English)','الأثر (بالإنجليزية)',{max:600, ltr:1}), CF('st','sel','Status','الحالة',{opts:CO_ACH_ST, def:'ok'}), CF('src','text','Source or evidence','المصدر أو الدليل',{max:200}), CF('hi','check','Show among the top achievements of the year','يظهر ضمن أبرز إنجازات العام'), CF('share','check','Share with the Group on the year page','يُشارك مع المجموعة في صفحة إنجازات العام',{def:true})],
+  jz:[CF('title','text','Item','البند',{req:1, max:200, full:1}), CF('detail','area','What is needed from Jahez','المطلوب من جاهز',{max:800, full:1}), CF('dept','dept','Marn department','إدارة مرن',{req:1}), CF('owner','text','Owner at Marn','المسؤول في مرن',{max:100}), CF('jdept','sel','Jahez function','الجهة في جاهز',{opts:CO_JD, def:'other'}), CF('jwho','text','Position at Jahez','المنصب المعني في جاهز',{max:120}), CF('asked','date','First asked on','تاريخ أول طلب',{req:1}), CF('need','date','Needed by','مطلوب قبل'), CF('pr','sel','Priority','الأولوية',{opts:CO_PR, def:'med'}), CF('lvl','sel','Escalation level','مستوى التصعيد',{opts:CO_LVL, def:'0'}), CF('st','sel','Status','الحالة',{opts:CO_JST, def:'open'}), CF('ref','text','Reference (email subject and date)','المرجع (عنوان الرسالة وتاريخها)',{max:200}), CF('impact','area','Impact if delayed','الأثر إن تأخر',{max:600, full:1}), CF('next','text','Next step','الخطوة التالية',{max:240, full:1}), CF('note','area','Follow-up note (added to the log)','ملاحظة متابعة (تُضاف إلى السجل)',{max:600, full:1, virtual:1}), CF('draft','check','To confirm','للتأكيد')],
+  road:[CF('tAr','text','Feature (Arabic)','الميزة (بالعربية)',{max:120}), CF('tEn','text','Feature (English)','الميزة (بالإنجليزية)',{max:120, ltr:1}), CF('prod','sel','Product','المنتج',{opts:CO_PROD, def:'other'}), CF('st','sel','Status','الحالة',{opts:CO_RST, def:'plan'}), CF('eta','month','Target month','الشهر المستهدف'), CF('rel','date','Released on','تاريخ الإطلاق'), CF('vAr','area','The value it adds (Arabic)','ما تضيفه من قيمة (بالعربية)',{max:500}), CF('vEn','area','The value it adds (English)','ما تضيفه من قيمة (بالإنجليزية)',{max:500, ltr:1}), CF('pAr','area','The problem it solves (Arabic)','المشكلة التي تحلها (بالعربية)',{max:500}), CF('pEn','area','The problem it solves (English)','المشكلة التي تحلها (بالإنجليزية)',{max:500, ltr:1}), CF('who','text','Who benefits','المستفيد',{max:200}), CF('owner','text','Owner','المسؤول',{max:100}), CF('details','area','Details','التفاصيل',{max:1200, full:1}), CF('draft','check','To confirm','للتأكيد')]
+};
+function coBlank(p){ const x={page:p}; for(const f of CO_FORM[p]) if(f.def!==undefined) x[f.k]=f.def; if(p==='ach'){ x.date=todayISO(); const md=coMyDepts(); if(md.length===1) x.dept=md[0]; else if(S.coUI.dept && md.includes(S.coUI.dept)) x.dept=S.coUI.dept; } if(p==='jz'){ x.asked=todayISO(); const md=coMyDepts(); if(md.length===1) x.dept=md[0]; x.owner=myName()||''; } return x; }
+function coOpenDlg(id, page){
+  const r= id? S.co.get(id) : null, p= r? r.page : page; if(!CO_FORM[p] || (id && !coSees(r)) || (!r && !coCanAdd(p))) return;
+  S.coUI.dlg={id: r? r.id : '', page:p, mode: r? 'view' : 'edit', draft: r? JSON.parse(JSON.stringify(r)) : coBlank(p), confirm:false, bad:[]}; if(r && p==='ach' && r.share===undefined) S.coUI.dlg.draft.share=true; coDlg();
+  setTimeout(()=>{ const el=document.querySelector('#cohost .onb-dlg input, #cohost .onb-dlg select, #cohost .onb-dlg button'); if(el) try{ el.focus({preventScroll:true}); }catch(e){} }, 30);
+}
+function coFieldHTML(f, x, bad){
+  const id='cf-'+f.k, v=x[f.k], lab=optL(f.label)+(f.req?' *':''), cls=bad.includes(f.k)? 'bad' : '', dir= f.ltr? 'dir="ltr"' : 'dir="auto"';
+  if(f.type==='check') return `<label class="co-ck full"><input type="checkbox" id="${id}" data-cf="${f.k}" ${v?'checked':''}><span>${esc(optL(f.label))}</span></label>`;
+  let inner;
+  if(f.type==='area') inner=`<textarea id="${id}" data-cf="${f.k}" rows="3" ${dir} maxlength="${f.max||600}" class="${cls}">${esc(v||'')}</textarea>`;
+  else if(f.type==='sel') inner=`<select id="${id}" data-cf="${f.k}">${f.opts.map(o=>`<option value="${o[0]}" ${String(v??f.def??'')===o[0]?'selected':''}>${esc(optL(o[1]))}</option>`).join('')}</select>`;
+  else if(f.type==='dept'){ const mine=coMyDepts(), opts=OX_DEPTS.filter(d=> mine.includes(d[0]) || d[0]===v); inner=`<select id="${id}" data-cf="${f.k}" class="${cls}"><option value=""></option>${opts.map(d=>`<option value="${d[0]}" ${v===d[0]?'selected':''}>${esc(optL(d[1]))}</option>`).join('')}</select>`; }
+  else inner=`<input id="${id}" data-cf="${f.k}" type="${f.type==='date'?'date':f.type==='month'?'month':'text'}" ${f.type==='text'? dir+` maxlength="${f.max||200}"` : ''} value="${esc(v||'')}" autocomplete="off" class="${cls}">`;
+  return `<div class="field ${f.full || f.type==='area' && !/(Ar|En)$/.test(f.k)?'full':''}" id="w-${id}"><label for="${id}">${esc(lab)}</label>${inner}</div>`;
+}
+function coViewHTML(D){
+  const r=D.draft, p=D.page, row=(l, v)=> String(v??'').trim()? `<div class="vr"><span>${esc(l)}</span><div><bdi>${esc(String(v))}</bdi></div></div>` : '', blk=(l, v)=> String(v??'').trim()? `<div class="vb"><span>${esc(l)}</span><p><bdi>${esc(String(v))}</bdi></p></div>` : '';
+  const upd= r.updatedAt? `<p class="co-upd muted">${esc(cot('vUpdL'))} <span class="num">${esc(fmtDate(String(r.updatedAt).slice(0,10)))}</span> · <bdi>${esc(r.updatedBy||r.updatedByEmail||'')}</bdi></p>` : '';
+  if(p==='ach') return `<div class="co-view"><div class="tags">${coTag('', deptName(r.dept)||'')}${r.date? coTag('', fmtDate(r.date)) : ''}${r.st==='ok'? coTag('ok', coOpt(CO_ACH_ST,'ok')) : coTag('draft', cot('draftTag'))}${r.hi? coTag('hi', cot('hiTag')) : ''}${r.share===false? coTag('', cot('noShare')) : ''}</div>${coTx(r,'m')? `<div class="co-m big num"><bdi>${esc(coTx(r,'m'))}</bdi></div>` : ''}<h3 id="co-h">${coBi(coTx(r,'t'))}</h3>${blk(cot('cImpact'), coTx(r,'i'))}${row(cot('vSrc'), r.src)}${upd}</div>`;
+  if(p==='jz'){ const a=coJzAge(r), log=Array.isArray(r.log)? r.log : [];
+    return `<div class="co-view"><div class="tags">${coJstHTML(r)}${coLvlHTML(r)}${r.draft? coTag('draft', cot('draftTag')) : ''}</div><h3 id="co-h">${coBi(r.title||'')}</h3>${blk(cot('vDetail'), r.detail)}<div class="vg">${row(cot('cMarn'), deptName(r.dept))}${row(cot('vOwner'), r.owner)}${row(cot('cJahez'), coOpt(CO_JD, r.jdept||'other')+(r.jwho? ' · '+r.jwho : ''))}${row(cot('cLvl'), coOpt(CO_LVL, coLvl(r)))}${row(cot('cAsked'), r.asked? fmtDate(r.asked) : '')}${row(coJzOpen(r)? cot('cAge') : cot('cAgeClosed'), a===null? '' : a)}${row(cot('cNeed'), r.need? fmtDate(r.need) : '')}${row(optL(CO_FORM.jz.find(f=>f.k==='pr').label), coOpt(CO_PR, r.pr||'med'))}${row(cot('vRef'), r.ref)}</div>${blk(cot('vImpact'), r.impact)}${blk(cot('cNext'), r.next)}<div class="vb"><span>${esc(cot('jLog'))}</span>${log.length? `<ul class="co-log">${log.slice().reverse().map(e=>`<li><span class="num">${esc(fmtDate(String(e.at||'').slice(0,10)))}</span><div><bdi>${esc(e.text||'')}</bdi><small>${esc(e.by||'')}</small></div></li>`).join('')}</ul>` : `<p class="muted">${esc(cot('jLogNone'))}</p>`}</div>${upd}</div>`; }
+  const m=coRoadM(r);
+  return `<div class="co-view"><div class="tags">${coTag('', coOpt(CO_PROD, r.prod||'other'))}<span class="co-ft s-${esc(r.st||'plan')} demo"><span>${esc(coOpt(CO_RST, r.st||'plan'))}</span></span>${m? coTag('', coMonS(m)+' '+m.slice(0,4)) : coTag('', cot('rNoDate'))}${r.draft? coTag('draft', cot('draftTag')) : ''}</div><h3 id="co-h">${coBi(coTx(r,'t'))}</h3>${blk(cot('vValue'), coTx(r,'v'))}${blk(cot('vProblem'), coTx(r,'p'))}${blk(cot('vWho'), r.who)}${blk(cot('vDetails'), r.details)}${row(cot('vOwner'), r.owner)}${upd}</div>`;
+}
+function coDlg(){
+  let host=$('#cohost'); const D=S.coUI.dlg;
+  if(!D){ if(host) host.innerHTML=''; return; }
+  if(!host){ host=document.createElement('div'); host.id='cohost'; document.getElementById('app').appendChild(host); }
+  const can= D.id? coCanEditRec(S.co.get(D.id)||D.draft) : coCanAdd(D.page);
+  if(D.mode==='view'){ host.innerHTML=`<div class="onb-ov" data-action="co-ov"><div class="onb-dlg co-dlg" role="dialog" aria-modal="true" aria-labelledby="co-h">${coViewHTML(D)}<div class="onb-acts">${can? `<button type="button" class="btn primary" data-action="co-edit">${esc(cot('edit'))}</button>` : ''}<button type="button" class="btn" data-action="co-cancel">${esc(cot('close'))}</button></div></div></div>`; return; }
+  const title= D.id? cot('edit') : cot(D.page==='ach'? 'newAch' : D.page==='jz'? 'newJz' : 'newRoad').replace(/^\+\s*/, '');
+  host.innerHTML=`<div class="onb-ov" data-action="co-ov"><div class="onb-dlg co-dlg" role="dialog" aria-modal="true" aria-labelledby="co-h"><h3 id="co-h">${esc(title)}</h3><div class="fgrid">${CO_FORM[D.page].map(f=>coFieldHTML(f, D.draft, D.bad)).join('')}</div>${D.bad.length? `<p class="co-err" role="alert">${esc(cot('need'))}</p>` : ''}<div class="onb-acts"><button type="button" class="btn primary" data-action="co-save">${esc(cot('save'))}</button><button type="button" class="btn" data-action="co-cancel">${esc(cot('cancel'))}</button><span class="sp"></span>${D.id && can? `<button type="button" class="btn${D.confirm?' primary':''}" data-action="co-del">${esc(cot(D.confirm?'delAsk':'del'))}</button>` : ''}</div></div></div>`;
+}
+async function coSaveDlg(){
+  const U=S.coUI, D=U.dlg; if(!D || D.mode!=='edit') return false; const x=D.draft, p=D.page, prev= D.id? S.co.get(D.id) : null, bad=[];
+  for(const f of CO_FORM[p]) if(f.req && !String(x[f.k]??'').trim()) bad.push(f.k);
+  if((p==='ach' || p==='road') && !String(x.tAr||'').trim() && !String(x.tEn||'').trim()) bad.push('tAr','tEn');
+  if(p!=='road' && x.dept && !coEdits(x.dept)) bad.push('dept');
+  if(bad.length){ D.bad=bad; coDlg(); const el=$('#cf-'+bad[0]); if(el) el.focus(); return false; }
+  const rec={...x, id:D.id||undefined, page:p};
+  if(p==='jz'){ const log=Array.isArray(prev && prev.log)? prev.log.slice() : [], now=new Date().toISOString(), by=myName()||myMail(), add=(tx)=> log.push({at:now, by, text:tx});
+    if(prev && String(prev.lvl||'0')!==String(x.lvl||'0')) add(`${optL(CO_FORM.jz.find(f=>f.k==='lvl').label)}: ${coOpt(CO_LVL, prev.lvl||'0')} ← ${coOpt(CO_LVL, x.lvl||'0')}`.replace('←', L()==='ar'? '←' : '→'));
+    if(prev && (prev.st||'open')!==(x.st||'open')) add(`${optL(CO_FORM.jz.find(f=>f.k==='st').label)}: ${coOpt(CO_JST, x.st||'open')}`);
+    if(String(x.note||'').trim()) add(String(x.note).trim());
+    rec.log=log.slice(-30); delete rec.note; rec.closed= coJzOpen(rec)? '' : ((prev && !coJzOpen(prev) && prev.closed) || todayISO()); }
+  if(p==='road' && rec.st==='live' && !rec.rel) rec.rel=todayISO();
+  const id=await coSave(rec); if(!id) return false; U.dlg=null; coDlg(); return true;
+}
+
+/* ----- sales dialog: one month, or the annual target ----- */
+function coSDlg(){
+  let host=$('#cohost2'); const D=S.coUI.sdlg;
+  if(!D){ if(host) host.innerHTML=''; return; }
+  if(!host){ host=document.createElement('div'); host.id='cohost2'; document.getElementById('app').appendChild(host); }
+  const num=(id, k, label, hint)=> field(id, label, `<input id="${id}" data-sf="${k}" type="text" inputmode="numeric" autocomplete="off" maxlength="14" class="num" value="${D.draft[k]===null || D.draft[k]===undefined? '' : esc(String(D.draft[k]))}">${hint? `<small class="co-hint">${esc(hint)}</small>` : ''}`);
+  const body= D.m? `<div class="fgrid">${num('sf-t','t',cot('sTarget')+' ('+cot('sSar')+')', cot('sTHint'))}${field('sf-hs', cot('sHs')+' ('+cot('sSar')+')', `<input id="sf-hs" type="text" class="num" value="${D.hs===null? '' : esc(coNum(D.hs))}" disabled>`)}${num('sf-adj','adj',cot('sAdj')+' ('+cot('sSar')+')', cot('sAdjHint'))}<div class="field full" id="w-sf-note"><label for="sf-note">${esc(cot('sNote'))}</label><input id="sf-note" data-sf="note" type="text" dir="auto" maxlength="200" value="${esc(D.draft.note||'')}" autocomplete="off"></div></div>` : `<div class="fgrid">${num('sf-target','target',cot('sAnnual')+' '+D.y+' ('+cot('sSar')+')')}</div>${D.all.length? `<h4>${esc(cot('sPipesT'))}</h4><div class="co-cks">${D.all.map(p=>`<label class="co-ck"><input type="checkbox" data-sp="${esc(p)}" ${D.pipes.includes(p)?'checked':''}><span><bdi>${esc(p)}</bdi></span></label>`).join('')}</div><small class="co-hint">${esc(cot('sPipesH'))}</small>` : ''}`;
+  host.innerHTML=`<div class="onb-ov" data-action="co-sov"><div class="onb-dlg mex-dlg" role="dialog" aria-modal="true" aria-labelledby="co-sh"><h3 id="co-sh">${esc(D.m? cot('sEditM')(coMonS(D.y+'-'+D.m)+' '+D.y) : cot('sSetAnnual'))}</h3>${body}${D.bad? `<p class="co-err" role="alert">${esc(cot('need'))}</p>` : ''}<div class="onb-acts"><button type="button" class="btn primary" data-action="co-ssave">${esc(cot('save'))}</button><button type="button" class="btn" data-action="co-scancel">${esc(cot('cancel'))}</button></div></div></div>`;
+}
+function coSOpen(m){
+  if(!coCanAdd('sales')) return; const y=coY(), d=S.coSales.get(y)||{}, x=(d.months||{})[m]||{};
+  S.coUI.sdlg= m? {y, m, hs:coVal(x.hs), draft:{t:x.t??null, adj:x.adj??null, note:x.note||''}, bad:false} : (()=>{ const C=coSalesCalc(y); return {y, m:'', draft:{target:d.target??null}, all:C.allPipes.slice(), pipes:(C.pipes||C.allPipes).slice(), bad:false}; })(); coSDlg();
+  setTimeout(()=>{ const el=document.querySelector('#cohost2 input:not([disabled])'); if(el) try{ el.focus(); el.select(); }catch(e){} }, 30);
+}
+async function coSSave(){
+  const U=S.coUI, D=U.sdlg; if(!D) return false; const val={}; let bad=false;
+  for(const k of (D.m? ['t','adj'] : ['target'])){ const pr=hcmParse(D.draft[k]); if(!pr.ok) bad=true; else val[k]=pr.v; }
+  if(!D.m && D.all.length && !D.pipes.length) bad=true;
+  if(bad){ D.bad=true; coSDlg(); return false; }
+  const ok=await coSalesSave(D.y, (d)=>{ if(!D.m && D.all.length) d.pipes= D.pipes.length===D.all.length? null : D.all.filter(p=>D.pipes.includes(p)); if(D.m){ const x=d.months[D.m]||(d.months[D.m]={}); x.t=val.t; x.adj=val.adj; x.note=String(D.draft.note||'').trim(); } else d.target=val.target; });
+  if(!ok) return false; U.sdlg=null; coSDlg(); return true;
+}
+
+/* ----- PDF: the year's achievements, and the escalation list ----- */
+function coPrintHTML(what){
+  const e=(v)=> (v==null || v==='')? '' : coBi(v), logo=`<div class="pf-logo">${L()==='ar'? LOGO_AR : LOGO_EN}</div>`; let n=0; const h2=(x)=>`<h2>${++n}. ${esc(x)}</h2>`;
+  if(what==='ytd'){ const y=coY(), D=coYtdData(y), cur= y===todayISO().slice(0,4);
+    let h=`<header class="pf-h">${logo}<div><h1>${esc(cot('ytdTitle')(y))}</h1><p>${esc(cur? cot('ytdAsOf')(fmtDate(todayISO())) : y)}</p></div></header>`;
+    h+=h2(cot('ytdByDept'))+`<table class="mex-kv"><tr><th>${esc(cot('cDept'))}</th><th class="w18">${esc(cot('cCount'))}</th></tr>${D.depts.map(d=>`<tr><td>${esc(deptName(d))}</td><td><b>${D.ok.filter(r=>r.dept===d).length}</b></td></tr>`).join('')}<tr><th>${esc(cot('ytdTotal'))}</th><th>${D.ok.length}</th></tr></table>`;
+    const tbl=(items)=>`<table><thead><tr><th>${esc(cot('cAch'))}</th><th class="w40">${esc(cot('cImpact'))}</th><th class="w14">${esc(cot('cWhen'))}</th></tr></thead><tbody>${items.map(r=>`<tr><td>${coTx(r,'m')? `<b>${e(coTx(r,'m'))}</b> ` : ''}${e(coTx(r,'t'))}</td><td>${e(coTx(r,'i'))}</td><td>${r.date? esc(coMonS(String(r.date).slice(0,7))+' '+String(r.date).slice(0,4)) : ''}</td></tr>`).join('')}</tbody></table>`;
+    if(D.hi.length) h+=h2(cot('ytdHi'))+`<table><thead><tr><th>${esc(cot('cAch'))}</th><th class="w40">${esc(cot('cImpact'))}</th><th class="w18">${esc(cot('cDept'))}</th></tr></thead><tbody>${D.hi.map(r=>`<tr><td>${coTx(r,'m')? `<b>${e(coTx(r,'m'))}</b> ` : ''}${e(coTx(r,'t'))}</td><td>${e(coTx(r,'i'))}</td><td>${esc(deptName(r.dept))}</td></tr>`).join('')}</tbody></table>`;
+    for(const d of D.depts) h+=h2(deptName(d))+tbl(D.ok.filter(r=>r.dept===d));
+    if(!D.ok.length) h+=`<p>${esc(cot('ytdNone'))}</p>`;
+    return `<section class="pf">${h}</section>`; }
+  const open=coOpenJz().sort((a,b)=> (coJzAge(b)??-1)-(coJzAge(a)??-1)), ages=open.map(coJzAge).filter(a=>a!==null), avg= ages.length? Math.round(ages.reduce((a,b)=>a+b,0)/ages.length) : null;
+  let h=`<header class="pf-h">${logo}<div><h1>${esc(cot('jPdfT'))}</h1><p>${esc(cot('jPdfS')(open.length, fmtDate(todayISO())))}</p></div></header>`;
+  h+=h2(cot('jOpen'))+`<table class="mex-kv"><tr><th>${esc(cot('cJahez'))}</th><th class="w18">${esc(cot('jOpen'))}</th><th class="w18">${esc(cot('jOld'))}</th></tr>${coJzGroups(open,'who').map(g=>`<tr><td>${esc(g[0])}</td><td><b>${g[1].length}</b></td><td>${g[1].filter(r=>(coJzAge(r)||0)>30).length}</td></tr>`).join('')}<tr><th>${esc(cot('jAvg'))}</th><th colspan="2">${avg===null? '' : avg}</th></tr></table>`;
+  for(const g of coJzGroups(open,'who')) h+=h2(`${g[0]} (${g[1].length})`)+`<table><thead><tr><th>${esc(cot('cItem'))}</th><th style="width:13%">${esc(cot('cMarn'))}</th><th style="width:12%">${esc(cot('cAsked'))}</th><th style="width:9%">${esc(cot('cAge'))}</th><th style="width:15%">${esc(cot('cLvl'))}</th><th style="width:20%">${esc(cot('cNext'))}</th></tr></thead><tbody>${g[1].map(r=>`<tr><td><b>${e(r.title)}</b>${r.draft? ` (${esc(cot('draftTag'))})` : ''}${r.detail? `<br><small>${e(r.detail)}</small>` : ''}${r.impact? `<br><small>${esc(cot('vImpact'))}: ${e(r.impact)}</small>` : ''}</td><td>${esc(deptName(r.dept)||'')}</td><td>${r.asked? esc(fmtDate(r.asked)) : ''}</td><td><b>${coJzAge(r)??''}</b></td><td>${esc(coOpt(CO_LVL, coLvl(r)))}</td><td>${e(r.next)}</td></tr>`).join('')}</tbody></table>`;
+  if(!open.length) h+=`<p>${esc(cot('jNoneOpen'))}</p>`;
+  return `<section class="pf">${h}</section>`;
+}
+function coPrint(what){
+  let host=document.getElementById('onbprint'); if(!host){ host=document.createElement('div'); host.id='onbprint'; document.body.appendChild(host); }
+  host.dir= L()==='ar'? 'rtl' : 'ltr'; host.lang=L(); host.className='mexp'; host.innerHTML=coPrintHTML(what);
+  const root=document.documentElement, old=document.title, off=()=>{ root.classList.remove('onb-printing'); host.innerHTML=''; host.className=''; document.title=old; window.removeEventListener('afterprint', off); };
+  document.title= what==='ytd'? `Marn_Achievements_${coY()}` : `Marn_Pending_with_Jahez_${todayISO()}`; root.classList.add('onb-printing'); window.addEventListener('afterprint', off); setTimeout(()=>{ try{ window.print(); }catch(e){ off(); } }, 60);
+}
+
+/* ----- access page: the departments a manager edits on the company pages ----- */
+const coAccNorm=(o)=> JSON.stringify(Object.keys(o).sort().map(k=>[k, o[k]]));
+const coAccBase=()=>{ const m=(S.access && S.access.coDepts) || {}, d={}; for(const k of Object.keys(m)) if(Array.isArray(m[k])){ const l=coAllDepts().filter(x=>m[k].includes(x)); if(l.length) d[lc(k)]=l; } return d; };
+function coAccDraft(){ const U=S.coUI; if(!U.acc || U.acc.base!==S.accDraft) U.acc={base:S.accDraft, map:coAccBase()}; return U.acc.map; }
+function coAccToggle(e, d){ const m=coAccDraft(), cur=[...(m[e]||[])], k=cur.indexOf(d); if(k>=0) cur.splice(k,1); else cur.push(d); if(cur.length) m[e]=coAllDepts().filter(x=>cur.includes(x)); else delete m[e]; renderMain(true); }
+const coAccOut=(D)=>{ const m=coAccDraft(), o={}; for(const e of ((D && D['ox-public'])||[])) if(m[e] && m[e].length) o[e]=m[e]; return o; };
+const coAccDirty=()=> !!S.accDraft && coAccNorm(coAccOut(S.accDraft))!==coAccNorm(coAccBase());
+const coAccChanges=(D)=>{ const a=coAccOut(D), b=coAccBase(); return [...new Set([...Object.keys(a), ...Object.keys(b)])].filter(e=> JSON.stringify(a[e]||[])!==JSON.stringify(b[e]||[])).map(e=>`${e}: ${cot('grp')} ${(a[e]||[]).map(deptName).join(L()==='ar'? '، ' : ', ')||'0'}`); };
+const coAccRowHTML=(e)=>{ const g=coAccDraft()[e]||[]; return `<div class="oxp-chips co-acc"><span class="co-accl">${esc(cot('accRow'))}</span>${OX_DEPTS.map(d=>`<button class="leadtg ${g.includes(d[0])?'on':''}" data-action="co-acc" data-e="${esc(e)}" data-d="${d[0]}" type="button" aria-pressed="${g.includes(d[0])}">${esc(optL(d[1]))}</button>`).join('')}<span class="co-accl">${esc(cot('accHint'))}</span></div>`; };
+
+/* ----- console: first load and checks (administrators) ----- */
+window.__marnCo={
+  list:(p)=> coCanRead()? coList(p).map(r=>({...r})) : [],
+  sales:(y)=>{ if(!coCanRead()) return null; const C=coSalesCalc(y||coY()); const r=(v)=> v===null? null : Math.round(v); return {annual:C.annual, ytd:C.ytd, ytdT:r(C.ytdT), ytdPct:C.ytdPct, left:C.left, need:r(C.need), monthsLeft:C.monthsLeft, daysLeft:C.daysLeft, cur: C.cur? {m:C.cur.k, act:C.cur.act, t:r(C.cur.t)} : null, hsAt:C.hsAt}; },
+  html:(what)=> coCanRead()? coPrintHTML(what==='jz'? 'jz' : 'ytd') : '',
+  // records with a key ("k") get a fixed id, so a second run updates instead of adding
+  import: async(list)=>{ if(!isAdmin()) return 'administrators only'; let ok=0, bad=0; for(const x of (list||[])){ if(!x || !CO_KEYS[x.page]){ bad++; continue; } const id= x.k? 'seed_'+String(x.k).replace(/[^\w\-]+/g,'_') : undefined; const r=await coSave({...x, id}); if(r) ok++; else bad++; } return 'saved '+ok+', failed '+bad; },
+  remove: async(ids)=>{ if(!isAdmin()) return 'administrators only'; let n=0; for(const id of (ids||[])) if(S.co.has(id) && await coRemove(id)) n++; return 'removed '+n; },
+  // HubSpot monthly figures: {'01':{hs:number, by:{pipeline:number}}, ...}; targets and hand adjustments are left as they are
+  salesSet: async(y, months, hsAt)=>{ if(!isAdmin()) return 'administrators only'; const ok=await coSalesSave(String(y), (d)=>{ for(const k of Object.keys(months||{})){ const x=d.months[k]||(d.months[k]={}), s=months[k]||{}; if(s.hs!==undefined) x.hs=s.hs; if(s.by) x.by=s.by; if(s.t!==undefined) x.t=s.t; } if(hsAt) d.hsAt=hsAt; }); return ok? 'saved' : 'failed'; }
+};
+
+/* ----- events ----- */
+document.addEventListener('click', async (ev)=>{
+  const el=ev.target.closest('[data-action]'); if(!el) return; const a=el.dataset.action, U=S.coUI;
+  if(a==='co-open'){ coOpenDlg(el.dataset.id); }
+  else if(a==='co-new'){ coOpenDlg('', el.dataset.p); }
+  else if(a==='co-edit'){ if(U.dlg){ U.dlg.mode='edit'; U.dlg.bad=[]; coDlg(); const f=document.querySelector('#cohost .fgrid input, #cohost .fgrid select'); if(f) f.focus(); } }
+  else if(a==='co-ov'){ if(ev.target===el && U.dlg && U.dlg.mode==='view'){ U.dlg=null; coDlg(); } }
+  else if(a==='co-cancel'){ U.dlg=null; coDlg(); }
+  else if(a==='co-save'){ el.disabled=true; if(!(await coSaveDlg())){ const b=document.querySelector('#cohost [data-action="co-save"]'); if(b) b.disabled=false; } }
+  else if(a==='co-del'){ const D=U.dlg; if(!D || !D.id) return; if(!D.confirm){ D.confirm=true; coDlg(); const b=document.querySelector('#cohost [data-action="co-del"]'); if(b) b.focus(); return; } if(await coRemove(D.id)){ U.dlg=null; coDlg(); } }
+  else if(a==='co-year'){ U.year=String(Number(coY())+(+el.dataset.n||0)); coBump(); const b=document.querySelector(`#main [data-action="co-year"][data-n="${el.dataset.n}"]`); if(b) try{ b.focus({preventScroll:true}); }catch(e){} }
+  else if(a==='co-dept'){ U.dept=el.dataset.v||''; coBump(); }
+  else if(a==='co-st'){ U.st=el.dataset.v||''; coBump(); }
+  else if(a==='co-jv'){ U.jv=el.dataset.v||'who'; coBump(); }
+  else if(a==='co-wait'){ U.st='draft'; U.dept=''; nav('co:ach'); }
+  else if(a==='co-rmv'){ const n=+el.dataset.n||0; U.rfrom= n? coYmShift(U.rfrom||coYmShift(todayISO().slice(0,7), -2), n) : ''; coBump(); const b=document.querySelector(`#main [data-action="co-rmv"][data-n="${el.dataset.n}"]`); if(b) try{ b.focus({preventScroll:true}); }catch(e){} }
+  else if(a==='co-rv'){ U.rv= el.dataset.v==='prod'? 'prod' : 'time'; coBump(); }
+  else if(a==='co-rpast'){ U.rpast=true; coBump(); }
+  else if(a==='co-pdf'){ coPrint(el.dataset.p==='jz'? 'jz' : 'ytd'); }
+  else if(a==='co-sdlg'){ coSOpen(el.dataset.m||''); }
+  else if(a==='co-sov'){ /* the figures dialog closes with its buttons only */ }
+  else if(a==='co-scancel'){ U.sdlg=null; coSDlg(); }
+  else if(a==='co-ssave'){ el.disabled=true; if(!(await coSSave())){ const b=document.querySelector('#cohost2 [data-action="co-ssave"]'); if(b) b.disabled=false; } }
+  else if(a==='co-acc'){ coAccToggle(el.dataset.e, el.dataset.d); }
+});
+document.addEventListener('input', (ev)=>{
+  const el=ev.target; if(!el || !el.dataset) return; const U=S.coUI;
+  if(el.dataset.cf && U.dlg && U.dlg.mode==='edit'){ U.dlg.draft[el.dataset.cf]= el.type==='checkbox'? el.checked : el.value; el.classList.remove('bad'); }
+  else if(el.dataset.sf && U.sdlg){ U.sdlg.draft[el.dataset.sf]=el.value; }
+});
+document.addEventListener('change', (ev)=>{
+  const el=ev.target; if(!el || !el.dataset) return; const U=S.coUI;
+  if(el.dataset.action==='co-jall'){ U.jall=el.checked; coBump(); }
+  else if(el.dataset.sp && U.sdlg && U.sdlg.pipes){ const l=U.sdlg.pipes, k=l.indexOf(el.dataset.sp); if(el.checked && k<0) l.push(el.dataset.sp); else if(!el.checked && k>=0) l.splice(k,1); }
+  else if(el.dataset.cf && U.dlg && U.dlg.mode==='edit'){ U.dlg.draft[el.dataset.cf]= el.type==='checkbox'? el.checked : el.value; }
+});
+document.addEventListener('keydown', (ev)=>{
+  const U=S.coUI;
+  if(ev.key==='Escape'){ if(U.sdlg){ U.sdlg=null; coSDlg(); } else if(U.dlg){ U.dlg=null; coDlg(); } }
+  else if((ev.key==='Enter' || ev.key===' ') && ev.target && ev.target.dataset && ev.target.dataset.action==='co-open' && ev.target.tagName!=='BUTTON'){ ev.preventDefault(); coOpenDlg(ev.target.dataset.id); }
+  else if(ev.key==='Enter' && ev.target && ev.target.dataset && ev.target.dataset.sf){ ev.preventDefault(); const b=document.querySelector('#cohost2 [data-action="co-ssave"]'); if(b) b.click(); }
+});
+
 /* ---------- boot ---------- */
 async function boot(){
   try{ const l=localStorage.getItem('marn.lang'); if(l==='en'||l==='ar') S.lang=l; }catch(e){}
   try{ const v=localStorage.getItem('marn.bview'); if(['table','kanban','timeline','matrix'].includes(v)) S.boardView=v; }catch(e){}
   const hash=(location.hash||'').replace('#','');
   const [h1,h2]=hash.split('/');
-  if(['home','ceo','access','mine','overdue','activity'].includes(h1)) S.view=h1; else if(BOARDS.some(b=>b.id===h1)){ S.view='board'; S.board=h1; if(SECTIONS.includes(h2) || ((h2==='cal' || h2==='onb' || h2==='hcm') && hasCal(h1))) S.section=h2; } else if(h1==='ox' && oxPage(h2)){ S.view='ox'; S.oxPage=h2; }
+  if(['home','ceo','access','mine','overdue','activity'].includes(h1)) S.view=h1; else if(BOARDS.some(b=>b.id===h1)){ S.view='board'; S.board=h1; if(SECTIONS.includes(h2) || ((h2==='cal' || h2==='onb' || h2==='hcm') && hasCal(h1))) S.section=h2; } else if(h1==='ox' && oxPage(h2)){ S.view='ox'; S.oxPage=h2; } else if(h1==='co' && coPage(h2)){ S.view='co'; S.coPage=h2; }
   setLang(S.lang);
   await restoreKey();
   const caps = window.__marnCapsPromise ? await window.__marnCapsPromise : (window.__marnCaps || null);
