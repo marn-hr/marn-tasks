@@ -1325,6 +1325,80 @@ svg.fish .more{fill:var(--g5);font-size:12px;font-weight:700}
   #onbprint .pf-sig i{display:block;height:28px;border-bottom:1px solid #1B191A}
   #onbprint .pf-sig small{font-size:8pt;color:#6E6861}
 }
+
+/* ---------- month export and Human Capital metrics ---------- */
+.hcm-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.hcm-bar b{min-width:132px;text-align:center;font-size:16px;font-weight:700}
+.hcm-bar .btn.sm{width:32px;padding:0;justify-content:center;font-size:16px;line-height:1}
+.hcm-bar .sp{flex:1}
+.hcm-t{table-layout:fixed;min-width:780px}
+.hcm-t th{cursor:default}
+.hcm-t th:nth-child(2),.hcm-t th:nth-child(3){width:140px}
+.hcm-t th:nth-child(4){width:140px}
+.hcm-t th:nth-child(5){width:152px}
+.hcm-t td{white-space:normal}
+.hcm-t td.title{min-width:0;max-width:none;cursor:default}
+.hcm-t td.title small{display:block;margin-top:2px;font-size:12px;line-height:1.5;color:var(--g5)}
+.hcm-t tr.task:hover td{background:transparent}
+.hcm-t input{width:104px;height:34px;border:1px solid var(--g2);border-radius:var(--radius-s);padding:0 10px;background:var(--surface);box-shadow:var(--shadow-in)}
+.hcm-t input::placeholder{color:var(--g4)}
+.hcm-t input.bad{border-color:var(--fg);box-shadow:0 0 0 2px var(--g3)}
+.hcm-t .h{display:block;margin-top:3px;font-size:11.5px;line-height:1.4;color:var(--g4)}
+.hcm-t b.calc{font-size:15px}
+.hcm-st{display:inline-block;border:1px solid var(--g3);border-radius:999px;padding:1px 10px;font-size:12px;font-weight:500;line-height:20px;white-space:nowrap;color:var(--g6)}
+.hcm-st.on{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.hcm-st.off{background:var(--fg);border-color:var(--fg);color:var(--bg)}
+.hcm-t.ro{min-width:560px}
+.hcm-t.ro th:nth-child(2),.hcm-t.ro th:nth-child(3){width:120px}
+.hcm-t.ro td{padding-top:7px;padding-bottom:7px}
+.mex-dlg{width:min(480px,100%)}
+.mex-dlg .fgrid{grid-template-columns:minmax(0,1fr)}
+.mex-dlg h4{margin:16px 0 8px;font-size:12px;font-weight:500;color:var(--g5)}
+.mex-opts{display:grid;gap:8px}
+.mex-opts label{display:flex;align-items:center;gap:9px;font-size:14px;cursor:pointer}
+.mex-opts input{flex:none;width:17px;height:17px;margin:0;accent-color:var(--accent)}
+.mex-opts input:disabled+span{color:var(--g5)}
+@media (max-width:640px){
+  .hcm-bar b{min-width:0;flex:1}
+  .hcm-bar .sp{display:none}
+  .hcm-bar [data-mxsum]{flex-basis:100%}
+  .hcm-t,.hcm-t.ro{display:block;min-width:0}
+  .hcm-t thead{display:none}
+  .hcm-t tbody,.hcm-t tr.group,.hcm-t tr.group td{display:block}
+  .hcm-t tr.task{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;padding:12px;border-bottom:1px solid var(--g2)}
+  .hcm-t.ro tr.task{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .hcm-t tr.task td{display:block;padding:0;border:0}
+  .hcm-t tr.task td.title{grid-column:1/-1}
+  .hcm-t tr.task td[data-l]::before{content:attr(data-l);display:block;margin-bottom:3px;font-size:11.5px;font-weight:400;color:var(--g5)}
+  .hcm-t input{width:100%}
+}
+@page mxf{size:A4;margin:14mm 14mm 16mm;@bottom-center{content:counter(page);font-size:8pt;color:#6E6861}}
+@media print{
+  html.onb-printing,html.onb-printing body{background:#fff!important;color-scheme:light!important}
+  html.onb-printing #onbprint.mexp{page:mxf}
+  #onbprint.mexp h2{margin:15px 0 6px;padding-bottom:3px;border-bottom:1px solid #CFC8BD;font-size:11.5pt}
+  #onbprint.mexp h3{margin:9px 0 4px;font-size:10pt;break-after:avoid}
+  #onbprint.mexp p{margin:0 0 5px;font-size:9.5pt}
+  #onbprint.mexp ol{margin:0 0 6px;padding-inline-start:22px;font-size:9.5pt}
+  #onbprint.mexp li{margin:0 0 2px;break-inside:avoid}
+  #onbprint.mexp .lb{margin-bottom:3px;break-after:avoid}
+  #onbprint.mexp h2{break-after:avoid}
+  #onbprint.mexp table{break-inside:auto}
+  #onbprint.mexp thead{display:table-header-group}
+  #onbprint.mexp tr{break-inside:avoid}
+  #onbprint.mexp td small{font-size:8.5pt;color:#6E6861}
+  #onbprint.mexp .w12{width:12%}
+  #onbprint.mexp .w14{width:14%}
+  #onbprint.mexp .w18{width:18%}
+  #onbprint.mexp .w40{width:40%}
+  #onbprint.mexp .mex-kv{break-inside:avoid}
+  #onbprint.mexp .mex-n{margin-top:4px;font-size:8.5pt;color:#6E6861}
+  #onbprint.mexp .mex-mt{margin:0 0 12px}
+  #onbprint.mexp .mex-mt+.mex-mt{padding-top:6px;border-top:1px dashed #CFC8BD}
+  #onbprint.mexp .pf-box{min-height:0;margin:0 0 6px}
+  #onbprint.mexp .on{color:#056D69;font-weight:700}
+  #onbprint.mexp .off{padding:0 6px;border-radius:3px;background:#1B191A;color:#fff;font-weight:700}
+}
 @media print{
   .topbar,.rail,#idbar,.vhead .actions,.vhead .back,.sectabs,.pviewbar .tabs,.toasts,#drawerhost{display:none!important}
   #app,.shell,.main{display:block!important;height:auto!important;overflow:visible!important;padding:0!important}
@@ -1760,7 +1834,7 @@ en:{
   addDecision:'Add a decision', addAction:'Add an action', sendActions:'Send to day-to-day tasks', sentActions:(n)=> n===1?'1 action added to day-to-day tasks':`${n} actions added to day-to-day tasks`, inTasks:'In tasks', notSent:'Not sent yet',
   fMonth:'Month', fSummary:'Executive summary', fKpis:'Key performance indicators', fKpi:'Indicator', fTarget:'Target', fActual:'Actual', fRag:'Status', rag:{on:'On track', risk:'At risk', off:'Off track'}, addKpi:'Add an indicator',
   fAchievements:'Achievements', fIssues:'Issues and risks', fSupport:'Support needed from the CEO', fPriorities:"Next month's priorities",
-  snapTitle:'Day-to-day tasks in the month', snapCreated:'Created', snapDone:'Completed', snapOpen:'Open', snapOverdue:'Overdue', snapNote:'Counted from the department tasks, and fixed when the report is marked final.',
+  snapTitle:'Day-to-day tasks in the month', snapCreated:'Created', snapDone:'Completed', snapOpen:'Open', snapOverdue:'Overdue', snapNote:'Counted from the department tasks as they stood at the close of the month, and fixed when the report is marked final.',
   saveDraft:'Save draft', finalise:'Mark as final', reopen:'Reopen', deleteReport:'Delete draft', deleteRepAsk:'Delete this draft report?',
   repSaved:'Report saved', repFinal:'Report marked as final', repDeleted:'Report deleted', finalNote:'This report is final. Reopen it to change anything.', unsaved:'Unsaved changes', leaveArmed:'You have unsaved changes. Select Back again to leave without saving.', needPeriod:'Enter the date first.',
   decisionsN:(n)=> n===1?'1 decision':`${n} decisions`, actionsN:(n)=> n===1?'1 action':`${n} actions`, openN:(n)=>`${n} open`, kpisN:(n)=> n===1?'1 indicator':`${n} indicators`,
@@ -1868,7 +1942,7 @@ ar:{
   addDecision:'إضافة قرار', addAction:'إضافة إجراء', sendActions:'إرسال إلى المهام اليومية', sentActions:(n)=>`أُضيف إلى المهام اليومية: ${arN(n,'إجراء واحد','إجراءان','إجراءات','إجراءً')}`, inTasks:'في المهام', notSent:'لم يُرسل بعد',
   fMonth:'الشهر', fSummary:'الملخص التنفيذي', fKpis:'مؤشرات الأداء الرئيسية', fKpi:'المؤشر', fTarget:'المستهدف', fActual:'الفعلي', fRag:'الحالة', rag:{on:'على المسار', risk:'معرّض للخطر', off:'خارج المسار'}, addKpi:'إضافة مؤشر',
   fAchievements:'الإنجازات', fIssues:'التحديات والمخاطر', fSupport:'الدعم المطلوب من الرئيس التنفيذي', fPriorities:'أولويات الشهر القادم',
-  snapTitle:'المهام اليومية خلال الشهر', snapCreated:'أُنشئت', snapDone:'أُنجزت', snapOpen:'مفتوحة', snapOverdue:'متأخرة', snapNote:'محسوبة من مهام الإدارة، وتُثبَّت عند اعتماد التقرير.',
+  snapTitle:'المهام اليومية خلال الشهر', snapCreated:'أُنشئت', snapDone:'أُنجزت', snapOpen:'مفتوحة', snapOverdue:'متأخرة', snapNote:'محسوبة من مهام الإدارة كما كانت في نهاية الشهر، وتُثبَّت عند اعتماد التقرير.',
   saveDraft:'حفظ المسودة', finalise:'اعتماد التقرير', reopen:'إعادة الفتح', deleteReport:'حذف المسودة', deleteRepAsk:'هل تريد حذف مسودة هذا التقرير؟',
   repSaved:'حُفظ التقرير', repFinal:'اعتُمد التقرير', repDeleted:'حُذف التقرير', finalNote:'هذا التقرير معتمد. أعد فتحه لإجراء أي تعديل.', unsaved:'تغييرات غير محفوظة', leaveArmed:'لديك تغييرات غير محفوظة. اضغط «رجوع» مرة أخرى للخروج دون حفظ.', needPeriod:'أدخل التاريخ أولًا.',
   decisionsN:(n)=> arN(n,'قرار واحد','قراران','قرارات','قرارًا'), actionsN:(n)=> arN(n,'إجراء واحد','إجراءان','إجراءات','إجراءً'), openN:(n)=>`المفتوح ${n}`, kpisN:(n)=> arN(n,'مؤشر واحد','مؤشران','مؤشرات','مؤشرًا'),
@@ -2876,6 +2950,7 @@ function weeklyThisWeek(b){ const ws=weekStart(todayISO()); return reportsOf(b,'
 function monthlyFor(b, ym){ return reportsOf(b,'monthly').find(r=> r.period===ym) || null; }
 function doneInMonth(x, ym){ return x.status==='done' && (x.history||[]).some(h=>h.what==='status' && h.to==='done' && String(h.at||'').slice(0,7)===ym); }
 function monthSnapshot(b, ym){
+  if(mxOk(ym)){ const T=mxTasks(b, ym); return {created:T.created.length, done:T.done.length, open:T.open.length, overdue:T.over.length}; }
   const l=boardTasks(b).filter(x=>!x.locked);
   return { created:l.filter(x=>String(x.createdAt||'').slice(0,7)===ym).length, done:l.filter(x=>doneInMonth(x,ym)).length, open:l.filter(x=>x.status!=='done').length, overdue:l.filter(isOverdue).length };
 }
@@ -2892,7 +2967,7 @@ function resubscribe(){
   for(const [b,sub] of [...SUBS]){
     if(want.get(b)===sub.tag) continue;
     sub.uns.forEach(u=>{ try{ u&&u(); }catch(e){} }); SUBS.delete(b); changed=true;
-    if(!want.has(b)){ rawByBoard.delete(b); rawRepByBoard.delete(b); rawItemsByBoard.delete(b); rawCalByBoard.delete(b); rawOnbByBoard.delete(b); S.logs.delete(b); delete S.keys[b]; forgetKey(b); }
+    if(!want.has(b)){ rawByBoard.delete(b); rawRepByBoard.delete(b); rawItemsByBoard.delete(b); rawCalByBoard.delete(b); rawOnbByBoard.delete(b); rawHcmByBoard.delete(b); S.logs.delete(b); delete S.keys[b]; forgetKey(b); }
   }
   for(const [b,tag] of want){
     if(SUBS.has(b)) continue;
@@ -2902,6 +2977,7 @@ function resubscribe(){
     if(DEPT_FEATURES[b]) uns.push(db.collection('items').where('board','==',b).onSnapshot(snap=> ingestItems(b, snap), err=>{ console.warn('items', b, err); retrySub(b); }));
     if(hasCal(b)) uns.push(db.collection('cal').where('board','==',b).onSnapshot(snap=> ingestCal(b, snap), err=>{ console.warn('cal', b, err); }));
     if(hasOnb(b)) uns.push(db.collection('onb').where('board','==',b).onSnapshot(snap=> ingestOnb(b, snap), err=>{ console.warn('onb', b, err); }));
+    if(hasHcm(b)) uns.push(db.collection('hcm').where('board','==',b).onSnapshot(snap=> ingestHcm(b, snap), err=>{ console.warn('hcm', b, err); }));
     if(tag==='m') uns.push(db.doc('settings/'+b).onSnapshot(snap=>{ S.lockSettings[b] = snap.exists? snap.data(): null; S.lockLoaded[b]=true; render(); }, err=>{ console.warn('settings', b, err); S.lockLoaded[b]=true; render(); }));
     else S.lockLoaded[b]=true;
     uns.push(db.collection('deptlogs/'+b+'/items').recent('at', 300).onSnapshot(snap=>{ S.logs.set(b, snap.docs.filter(d=>d.exists).map(d=>({id:d.id, ...d.data()}))); render(); }, err=> console.warn('log', b, err)));
@@ -2928,7 +3004,7 @@ function rebuildRaw(){ const out=new Map(); for(const [b,m] of rawByBoard){ if(!
 async function ingestReports(b, snap){ const m=new Map(); snap.docs.forEach(d=>{ if(d.exists) m.set(d.id, d.data()); }); rawRepByBoard.set(b, m); await rebuildReports(); render(); }
 async function repFromStored(id, data){ const r={id, ...data, c:{}}; if(data.enc){ const key=keyOf(data.board); if(key){ try{ r.c=await decryptObj(data.enc, key); }catch(e){ r.locked=true; } } else r.locked=true; } delete r.enc; return r; }
 async function rebuildReports(){ const out=new Map(); for(const [b,m] of rawRepByBoard){ if(!SUBS.has(b)) continue; for(const [id,d] of m) out.set(id, await repFromStored(id, d)); } S.reports=out; }
-async function rebuildAll(){ await rebuildTasks(); await rebuildReports(); await rebuildItems(); await rebuildCal(); await rebuildOnb(); }
+async function rebuildAll(){ await rebuildTasks(); await rebuildReports(); await rebuildItems(); await rebuildCal(); await rebuildOnb(); await rebuildHcm(); }
 
 /* ---------- keys ---------- */
 async function syncCeoKey(b){
@@ -2980,8 +3056,8 @@ function logListHTML(items, showDept){
 
 /* ---------- department page: sections ---------- */
 function secTabsHTML(){
-  const b=S.board, lab={weekly:t('secWeekly'), monthly:t('secMonthly'), tasks:t('secTasks'), faq:t('secFaq'), process:t('secProcess'), issue:t('secIssue'), log:t('secLog'), cal:calt('sec'), onb:onbt('sec')};
-  return `<nav class="sectabs" role="tablist" aria-label="${esc(t('sections'))}">${sectionsFor(b).map(s=>`<button type="button" role="tab" aria-selected="${S.section===s}" class="${S.section===s?'on':''}" data-action="sec" data-sec="${s}">${SICON[s]}<span>${esc(lab[s])}</span>${(s==='log'||s==='cal')?'':`<span class="n num" data-cnt="${s}"></span>`}</button>`).join('')}</nav>`;
+  const b=S.board, lab={weekly:t('secWeekly'), monthly:t('secMonthly'), tasks:t('secTasks'), faq:t('secFaq'), process:t('secProcess'), issue:t('secIssue'), log:t('secLog'), cal:calt('sec'), onb:onbt('sec'), hcm:mxt('sec')};
+  return `<nav class="sectabs" role="tablist" aria-label="${esc(t('sections'))}">${sectionsFor(b).map(s=>`<button type="button" role="tab" aria-selected="${S.section===s}" class="${S.section===s?'on':''}" data-action="sec" data-sec="${s}">${SICON[s]}<span>${esc(lab[s])}</span>${(s==='log'||s==='cal'||s==='hcm')?'':`<span class="n num" data-cnt="${s}"></span>`}</button>`).join('')}</nav>`;
 }
 function refreshSecCounts(){
   const b=S.board; if(S.view!=='board' || !b) return;
@@ -2991,6 +3067,7 @@ function refreshSecCounts(){
 function deptHeadHTML(){
   if(S.section==='cal') return calHeadHTML();
   if(S.section==='onb') return onbHeadHTML();
+  if(S.section==='hcm') return hcmHeadHTML();
   if(S.section==='faq') return faqHeadHTML();
   if(S.section==='process') return procHeadHTML();
   if(S.section==='issue') return issHeadHTML();
@@ -2999,12 +3076,13 @@ function deptHeadHTML(){
   else if(S.section==='monthly'){ sub=t('repCount')(reportsOf(b,'monthly').length); if(!ro) btn=`<button class="btn primary" data-action="rep-new" data-kind="monthly" type="button">+ ${esc(t('newMonthly'))}</button>`; }
   else sub=t('logSub');
   const lockBtn = keyOf(b) && memberOf(b) ? `<button class="btn" data-action="lock" type="button">${esc(t('lock'))}</button>` : '';
-  return `<div class="vhead"><h1>${esc(boardName(b))}</h1>${sub?`<span class="sub num">${esc(sub)}</span>`:''}<div class="actions">${lockBtn}${btn}</div></div>${secTabsHTML()}`;
+  return `<div class="vhead"><h1>${esc(boardName(b))}</h1>${sub?`<span class="sub num">${esc(sub)}</span>`:''}<div class="actions">${lockBtn}${(S.section==='weekly'||S.section==='monthly')? mxBtnHTML() : ''}${btn}</div></div>${secTabsHTML()}`;
 }
 function renderDeptBody(){
   const body=$('#body'); if(!body) return; const b=S.board;
   if(S.section==='cal') calRenderBody(body);
   else if(S.section==='onb') onbRenderBody(body);
+  else if(S.section==='hcm') hcmRenderBody(body);
   else if(S.section==='log') body.innerHTML = logListHTML(S.logs.get(b)||[], false);
   else if(S.section==='faq') body.innerHTML = faqBodyHTML();
   else if(S.section==='process') body.innerHTML = procBodyHTML();
@@ -3086,6 +3164,7 @@ function reportEditorHTML(){
   } else {
     h+=`<div class="rgrid">${field('r-period',t('fMonth'),`<input type="month" id="r-period" data-rp="period" value="${esc(R.period)}" ${dis}>`)}</div>`;
     h+=`<div class="rgrid one">${ta('summary',t('fSummary'),4)}</div>`;
+    if(hasHcm(R.board)) h+=hcmReportHTML(R, fin);
     h+=`<section class="rsec"><h3>${esc(t('fKpis'))}</h3><div class="rtable"><table><thead><tr><th>${esc(t('fKpi'))}</th><th>${esc(t('fTarget'))}</th><th>${esc(t('fActual'))}</th><th>${esc(t('fRag'))}</th><th></th></tr></thead><tbody>`;
     (c.kpis||[]).forEach((k,i)=>{
       h+=`<tr><td><input data-rr="kpis" data-i="${i}" data-k="name" value="${esc(k.name||'')}" maxlength="200" aria-label="${esc(t('fKpi'))}" ${dis}></td><td><input data-rr="kpis" data-i="${i}" data-k="target" value="${esc(k.target||'')}" maxlength="60" aria-label="${esc(t('fTarget'))}" ${dis}></td><td><input data-rr="kpis" data-i="${i}" data-k="actual" value="${esc(k.actual||'')}" maxlength="60" aria-label="${esc(t('fActual'))}" ${dis}></td><td><select data-rr="kpis" data-i="${i}" data-k="rag" class="rag r-${esc(k.rag||'on')}" aria-label="${esc(t('fRag'))}" ${dis}>${['on','risk','off'].map(v=>`<option value="${v}" ${v===(k.rag||'on')?'selected':''}>${esc(t('rag')[v])}</option>`).join('')}</select></td><td>${ro?'':`<button class="iconbtn sm" data-action="rep-rm" data-list="kpis" data-i="${i}" type="button" aria-label="${esc(t('remove'))}">×</button>`}</td></tr>`;
@@ -3115,13 +3194,14 @@ async function commitReport(status, reopen){
   const wasNew=!R.id, prev=R.status;
   if(status==='final'){
     if(R.kind==='monthly') R.c.snapshot = monthSnapshot(R.board, R.period);
+    if(R.kind==='monthly' && hasHcm(R.board)) R.c.metrics = hcmSnapshot(R.board, R.period);
     if(R.kind==='monthly' && feat(R.board,'issue')) R.c.issueStats = issueMonthStats(R.board, R.period);
     if(R.kind==='weekly' && feat(R.board,'issue')) R.c.issues = meetingIssues(R.board).map(x=>({code:x.code||'', title:x.c.title||'', severity:x.severity||'', status:x.status||'', due:x.dueAt||''}));
     if(R.c.decisions) R.c.decisions=R.c.decisions.filter(x=>String(x||'').trim());
     if(R.c.actions) R.c.actions=R.c.actions.filter(a=>a && (String(a.text||'').trim() || a.taskId));
     if(R.c.kpis) R.c.kpis=R.c.kpis.filter(k=>k && String(k.name||'').trim());
   }
-  if(reopen){ delete R.c.snapshot; delete R.c.issueStats; delete R.c.issues; }
+  if(reopen){ delete R.c.snapshot; delete R.c.issueStats; delete R.c.issues; delete R.c.metrics; }
   R.status=status;
   const id=await saveReport(R); if(!id){ R.status=prev; return; }
   R.id=id; R.dirty=false; R.confirm=false; R.leave=false; R.key=id+'|'+Date.now();
@@ -3502,7 +3582,7 @@ const DEPT_FEATURES = { 'customer-experience': ['faq','process','issue'] };
 const DEPT_CODE = { 'human-capital':'HC', 'customer-experience':'CX', 'grc-legal':'GRC', 'operational-excellence':'OPX' };
 const KB_SECTIONS = ['faq','process','issue'];
 const feat = (b,f)=> (DEPT_FEATURES[b]||[]).includes(f);
-function sectionsFor(b){ const l=SECTIONS.filter(s=> !KB_SECTIONS.includes(s) || feat(b,s)); if(hasCal(b)) l.splice(l.indexOf('tasks')+1, 0, 'cal', 'onb'); return l; }
+function sectionsFor(b){ const l=SECTIONS.filter(s=> !KB_SECTIONS.includes(s) || feat(b,s)); if(hasCal(b)) l.splice(l.indexOf('tasks')+1, 0, 'cal', 'onb', 'hcm'); return l; }
 function isLead(b){ return Array.isArray(S.myLeads) && S.myLeads.includes(b); }
 const REVIEW_DAYS = 90;
 const SEV_KEYS = ['critical','high','medium','low'];
@@ -5567,13 +5647,277 @@ document.addEventListener('change', (ev)=>{ const el=ev.target; if(!onb2Set(el))
 document.addEventListener('keydown', (ev)=>{ if(ev.key==='Escape' && S.onbUI.d2){ onb2Close(); } });
 document.addEventListener('toggle', (ev)=>{ const el=ev.target; if(el && el.matches && el.matches('details.onb-chk')) S.onbUI.chk=el.open; }, true);
 
+/* ---------- Month export and Human Capital metrics (9 December 2026) ----------
+   1. "Export the month" (every department, from the weekly and monthly report tabs): one print-ready report for a
+      chosen month: a summary table, the monthly report, the weekly meetings held in the month, the tasks done in the
+      month and what was open or overdue at its end. It goes through the browser's print (save as PDF).
+   2. Metrics (Human Capital): twelve core metrics per month. Some are counted by the portal from the tasks and the
+      onboarding tab, the others are typed. They show in the monthly report (fixed when it is marked final) and in the
+      export. One encrypted document per month in the "hcm" collection, holding the typed figures and that month's targets.
+   Status rule: higher is better: at or above target is on track, at least 90% of it is at risk, else off track.
+   Lower is better: at or below target is on track, up to target x 1.25 + 0.5 is at risk, else off track.
+   Dates are read in the reader's own time zone; a month that has not ended is reported up to today. */
+const hasHcm=(b)=> hasCal(b);
+const HCM_G=[['wf',O('Workforce','القوى العاملة')],['cp',O('Compliance','الالتزام النظامي')],['sv',O('Human Capital service','خدمات رأس المال البشري')],['er',O('Employee relations','علاقات الموظفين')]];
+const HCM=[   // u: n = a count, % = a rate; dir: up = higher is better, down = lower is better, '' = no status; src: man = typed, auto = counted, mix = counted unless typed; t: default target
+  {id:'hc', g:'wf', u:'n', dir:'', src:'man', name:O('Headcount at month end','عدد الموظفين في نهاية الشهر (Headcount)'), note:O('Everyone on the payroll on the last day of the month.','كل من على كشف الرواتب في آخر يوم من الشهر.')},
+  {id:'join', g:'wf', u:'n', dir:'', src:'mix', name:O('Joiners in the month','المنضمون خلال الشهر'), note:O('Counted from the onboarding tab by start date. Type a number to replace the count.','يُحسب من تبويب الانضمام بتاريخ المباشرة. اكتب رقمًا إن أردت استبدال المحسوب.')},
+  {id:'leave', g:'wf', u:'n', dir:'down', src:'man', name:O('Leavers in the month','المغادرون خلال الشهر'), note:O('Resignations, terminations and contracts not renewed, by last working day.','الاستقالات والإنهاءات وعدم تجديد العقود، حسب آخر يوم عمل.')},
+  {id:'turn', g:'wf', u:'%', dir:'down', src:'auto', name:O('Monthly turnover','معدل الدوران الشهري (Turnover)'), note:O('Leavers divided by the average headcount of this month end and the previous one.','المغادرون ÷ متوسط عدد الموظفين في نهاية هذا الشهر والشهر السابق.')},
+  {id:'saud', g:'wf', u:'%', dir:'up', src:'man', name:O('Saudization rate','نسبة التوطين (Saudization)'), note:O('As shown on Qiwa for the establishment.','كما تظهر في منصة قوى للمنشأة.')},
+  {id:'vac', g:'wf', u:'n', dir:'down', src:'man', name:O('Open vacancies','الشواغر المفتوحة'), note:O('Approved positions not filled at month end.','الوظائف المعتمدة غير المشغولة في نهاية الشهر.')},
+  {id:'qiwa', g:'cp', u:'%', dir:'up', src:'man', t:100, name:O('Contracts documented on Qiwa','العقود الموثقة في منصة قوى'), note:O('Employees with a valid documented contract, out of all employees.','الموظفون أصحاب العقود الموثقة السارية من إجمالي الموظفين.')},
+  {id:'mudad', g:'cp', u:'%', dir:'up', src:'man', t:100, name:O('Wage protection compliance on Mudad','الالتزام بحماية الأجور في منصة مدد'), note:O("The month's compliance rate as shown on Mudad.",'نسبة التزام الشهر كما تظهر في منصة مدد.')},
+  {id:'done', g:'sv', u:'n', dir:'up', src:'auto', name:O('Tasks done in the month','المهام المنجزة خلال الشهر'), note:O('Day-to-day tasks whose status became Done in the month.','المهام اليومية التي تحولت حالتها إلى «منجزة» خلال الشهر.')},
+  {id:'ontime', g:'sv', u:'%', dir:'up', src:'auto', name:O('Done on time','الإنجاز في الموعد'), note:O('Of the tasks done in the month that had a due date: those done on or before it.','من المهام المنجزة خلال الشهر ولها تاريخ استحقاق: ما أُنجز في موعده أو قبله.')},
+  {id:'over', g:'sv', u:'n', dir:'down', src:'auto', t:0, name:O('Overdue tasks at month end','المهام المتأخرة في نهاية الشهر'), note:O('Tasks whose due date passed without completion by the last day of the month.','مهام مضى تاريخ استحقاقها ولم تُنجز حتى آخر يوم من الشهر.')},
+  {id:'comp', g:'er', u:'n', dir:'down', src:'man', name:O('Open complaints and investigations','الشكاوى والتحقيقات المفتوحة'), note:O('Open at month end.','المفتوحة في نهاية الشهر.')}
+];
+const MX_T={
+  ar:{ sec:'المؤشرات', exp:'تصدير الشهر', expT:'تصدير تقرير الشهر', month:'الشهر', inc:'محتوى الملف', oSum:'الملخص التنفيذي', oMet:'مؤشرات رأس المال البشري', oRep:'التقرير الشهري', oWk:'الاجتماعات الأسبوعية خلال الشهر', oDone:'المهام المنجزة خلال الشهر', oOpen:'المهام المفتوحة والمتأخرة في نهاية الشهر', oOpenS:(s,a,b)=>`المهام المفتوحة ${s}: ${a}، منها متأخرة: ${b}`, atEnd:'في نهاية الشهر', toDate:(d)=>`حتى ${d}`, later:'أُنجزت بعد نهاية الشهر',
+    pdf:'تصدير PDF', pdfHint:'تُفتح نافذة الطباعة. اختر «حفظ بتنسيق PDF» في خانة الوجهة.', cancel:'إلغاء', title:(m)=>`تقرير شهر ${m}`, issued:(d)=>`صدر في ${d}`, locked:'افتح الإدارة بكلمة المرور أولًا.',
+    cMetric:'المؤشر', cTarget:'المستهدف', cActual:'الفعلي', cStatus:'الحالة', cPrev:'الشهر السابق', counted:'محسوب من البوابة', countedN:(n)=>`المحسوب: ${n}`,
+    prev:'الشهر السابق', next:'الشهر التالي', cur:'الشهر الجاري: الأرقام حتى اليوم',
+    note:'الأرقام المحسوبة تأتي من المهام اليومية ومن تبويب الانضمام. الأرقام اليدوية تُكتب هنا مرة واحدة، فتظهر في التقرير الشهري وفي ملف الشهر. الحالة تُحسب من المستهدف: إذا كان الأعلى أفضل فالمؤشر على المسار عند بلوغ المستهدف، ومعرّض للخطر عند 90% منه. وإذا كان الأدنى أفضل فهو على المسار عند المستهدف أو أقل. المؤشر بلا مستهدف لا تظهر له حالة.',
+    repT:'مؤشرات رأس المال البشري', repNote:'تُؤخذ من تبويب المؤشرات، وتُثبَّت أرقامها عند اعتماد التقرير.', repGo:'فتح تبويب المؤشرات',
+    kDone:'المهام المنجزة خلال الشهر', kNew:'المهام الجديدة خلال الشهر', kOpen:(s)=>`المهام المفتوحة ${s}`, kOver:'منها متأخرة', kOn:'الإنجاز في الموعد', kOnOf:(p,n)=>`${p}% · المهام التي لها تاريخ استحقاق: ${n}`, kOnNone:'لا مهام منجزة لها تاريخ استحقاق', kMeet:'الاجتماعات الأسبوعية المنعقدة', kDec:'القرارات', kAct:'الإجراءات', kActOf:(n,d)=>`${n}، المنجز منها ${d}`, kMet:'حالة المؤشرات', kRep:'حالة التقرير الشهري', kIssO:'مشكلات فُتحت خلال الشهر', kIssC:'مشكلات أُغلقت خلال الشهر',
+    repNone:'لم يُكتب تقرير شهري لهذا الشهر.', wkNone:'لا اجتماعات مسجلة في هذا الشهر.', doneNone:'لا مهام مسجلة كمنجزة في هذا الشهر.', openNone:'لا مهام مفتوحة.', item:'البند', value:'القيمة',
+    meet:(d)=>`اجتماع ${d}`, att:'الحضور', cTask:'المهمة', cOwner:'المسؤول', cDue:'الاستحقاق', cDoneAt:'تاريخ الإنجاز', cLate:'أيام التأخر', cCode:'المرجع', cIssue:'المشكلة', cSev:'الخطورة',
+    asOf:(d)=>`الشهر لم ينتهِ بعد: الأرقام حتى ${d}.`, live:'الأرقام كما هي في البوابة وقت التصدير.', notSent:'لم يُرسل إلى المهام', kpis:'مؤشرات التقرير' },
+  en:{ sec:'Metrics', exp:'Export the month', expT:'Export the month report', month:'Month', inc:'What the file includes', oSum:'Executive summary', oMet:'Human Capital metrics', oRep:'Monthly report', oWk:'Weekly meetings in the month', oDone:'Tasks done in the month', oOpen:'Tasks open and overdue at month end', oOpenS:(s,a,b)=>`Tasks open ${s}: ${a}, of which overdue: ${b}`, atEnd:'at month end', toDate:(d)=>`up to ${d}`, later:'done after month end',
+    pdf:'Export PDF', pdfHint:'The print window opens. Choose "Save as PDF" as the destination.', cancel:'Cancel', title:(m)=>`Month report: ${m}`, issued:(d)=>`Issued on ${d}`, locked:'Open the department with its password first.',
+    cMetric:'Metric', cTarget:'Target', cActual:'Actual', cStatus:'Status', cPrev:'Previous month', counted:'Counted by the portal', countedN:(n)=>`Counted: ${n}`,
+    prev:'Previous month', next:'Next month', cur:'Current month: figures up to today',
+    note:'Counted figures come from the day-to-day tasks and from the onboarding tab. Typed figures are entered here once and then show in the monthly report and in the month file. Status is worked out from the target: where higher is better, a metric is on track when it meets the target and at risk at 90% of it. Where lower is better, it is on track at or below the target. A metric without a target shows no status.',
+    repT:'Human Capital metrics', repNote:'Taken from the metrics tab. The figures are fixed when the report is marked final.', repGo:'Open the metrics tab',
+    kDone:'Tasks done in the month', kNew:'New tasks in the month', kOpen:(s)=>`Tasks open ${s}`, kOver:'Of which overdue', kOn:'Done on time', kOnOf:(p,n)=>`${p}% · tasks with a due date: ${n}`, kOnNone:'No completed tasks with a due date', kMeet:'Weekly meetings held', kDec:'Decisions', kAct:'Actions', kActOf:(n,d)=>`${n}, of which ${d} done`, kMet:'Metric statuses', kRep:'Monthly report status', kIssO:'Issues opened in the month', kIssC:'Issues closed in the month',
+    repNone:'No monthly report was written for this month.', wkNone:'No meetings recorded in this month.', doneNone:'No tasks recorded as done in this month.', openNone:'No open tasks.', item:'Item', value:'Value',
+    meet:(d)=>`Meeting of ${d}`, att:'Attendees', cTask:'Task', cOwner:'Owner', cDue:'Due', cDoneAt:'Done on', cLate:'Days late', cCode:'Ref', cIssue:'Issue', cSev:'Severity',
+    asOf:(d)=>`The month has not ended yet: figures up to ${d}.`, live:'Figures as they stand in the portal at the time of export.', notSent:'Not sent to tasks', kpis:"The report's indicators" }
+};
+const mxt=(k)=> MX_T[L()][k] ?? MX_T.en[k] ?? k;
+Object.assign(T.en.lg, {'hcm.save':(k,p)=>`updated the Human Capital metrics for ${p}`, 'month.export':(k,p)=>`exported the month report for ${p}`});
+Object.assign(T.ar.lg, {'hcm.save':(k,p)=>`حدّث مؤشرات رأس المال البشري عن ${p}`, 'month.export':(k,p)=>`صدّر تقرير شهر ${p}`});
+const mxSum=(c)=> `${t('rag').on} ${c.on} · ${t('rag').risk} ${c.risk} · ${t('rag').off} ${c.off}`;
+SICON.hcm = IC('<path d="M4 20V10M10 20V4M16 20v-7M2 20h20"/>');
+S.hcm=new Map(); S.mxUI={ym:null, dlg:null};
+
+/* ----- months, and the tasks of a month ----- */
+const mxEnd=(ym)=>{ const [y,m]=ym.split('-').map(Number); return toISO(new Date(y, m, 0)); };
+const mxShift=(ym, n)=>{ const [y,m]=ym.split('-').map(Number); return toISO(new Date(y, m-1+n, 1)).slice(0,7); };
+const mxPrev=(ym)=> mxShift(ym, -1);
+const mxOk=(ym)=> /^\d{4}-(0[1-9]|1[0-2])$/.test(String(ym||''));
+const mxDay=(ts)=>{ if(!ts) return ''; const d=new Date(ts); return isNaN(d)? '' : toISO(d); };
+// the status a task had at the close of a day, read from its history (kept in time order, the last 40 changes).
+// No status change on record: the task is as it was created. Every change came later: it was still open.
+function mxStAt(x, cut){
+  const h=(x.history||[]).filter(h=>h.what==='status' && h.to).map(h=>({to:h.to, d:mxDay(h.at)})).filter(h=>h.d);
+  if(!h.length) return {st:x.status, at:''};
+  let last=null; for(const e of h) if(e.d<=cut) last=e;
+  return last? {st:last.to, at:last.d} : {st:'todo', at:''};
+}
+function mxTasks(b, ym){
+  const end=mxEnd(ym), today=todayISO(), ended=end<today, cut= ended? end : today, inM=(iso)=> String(iso||'').slice(0,7)===ym, l=boardTasks(b).filter(x=>!x.locked), at=new Map(l.map(x=>[x.id, mxStAt(x, cut)])), stOf=(x)=> at.get(x.id).st;
+  const done=l.map(x=>({x, at:at.get(x.id).st==='done'? at.get(x.id).at : ''})).filter(o=> o.at && inM(o.at)).sort((a,c)=> a.at<c.at? -1 : a.at>c.at? 1 : String(titleOf(a.x)).localeCompare(String(titleOf(c.x))));
+  const created=l.filter(x=> inM(mxDay(x.createdAt)));
+  const open=l.filter(x=>{ const c=mxDay(x.createdAt); return !(c && c>cut) && stOf(x)!=='done'; });
+  const late=(x)=> !!x.due && (ended? x.due<=end : x.due<today), over=open.filter(late);      // late: the due day has passed without completion
+  const days=(x)=> Math.max(1, daysBetween(x.due, cut)+(ended? 1 : 0));
+  const withDue=done.filter(o=>o.x.due), ok=withDue.filter(o=> o.at<=o.x.due).length;
+  open.sort((a,c)=> (late(c)-late(a)) || String(a.due||'9999').localeCompare(String(c.due||'9999')) || String(titleOf(a)).localeCompare(String(titleOf(c))));
+  return {done, created, open, over, late, days, stOf, cut, ended, withDue:withDue.length, ontime: withDue.length? Math.round(ok/withDue.length*100) : null};
+}
+
+/* ----- metrics: storage, one encrypted document per month ----- */
+const rawHcmByBoard=new Map(), hcmSeen=new Map(), hcmPend=new Map(); let hcmQ=Promise.resolve(), hcmSoonT=0;
+async function ingestHcm(b, snap){ const m=new Map(); snap.docs.forEach(d=>{ if(d.exists) m.set(d.id, d.data()); }); rawHcmByBoard.set(b, m); await rebuildHcm(); hcmRefreshSoon(); }
+async function rebuildHcm(){
+  const out=new Map();
+  for(const [b,m] of rawHcmByBoard){ if(!SUBS.has(b)) continue; const key=keyOf(b); if(!key) continue;
+    for(const [id,d] of m){ if(!d.enc) continue; let hit=hcmSeen.get(id);
+      if(!hit || hit.enc!==d.enc || hit.key!==key){ try{ hit={enc:d.enc, key, c:await decryptObj(d.enc, key)}; hcmSeen.set(id, hit); }catch(e){ continue; } }
+      out.set(id, {...hit.c, id, board:b, period:d.period||''}); } }
+  S.hcm=out;
+}
+function hcmRefreshSoon(){ if(hcmSoonT) return; hcmSoonT=setTimeout(()=>{ hcmSoonT=0; hcmRefresh(); }, 0); }
+const hcmNum=(x)=> (x===''||x===null||x===undefined||isNaN(Number(x)))? null : Number(x);
+// what was typed: Arabic or Latin digits, a decimal mark, an optional percent sign. Plain text fields are used so that
+// neither the mouse wheel nor the arrow keys can change a figure by accident.
+function hcmParse(x){
+  let s=String(x??'').trim().replace(/[٠-٩]/g, d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g, d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[%٪\s٬]/g,'').replace(/,(?=\d{3}(\D|$))/g,'').replace(/[٫,]/g,'.');
+  if(s==='') return {ok:true, v:null};
+  return /^(\d+\.?\d*|\.\d+)$/.test(s)? {ok:true, v:Number(s)} : {ok:false, v:null};
+}
+const hcmClean=(m, x)=>{ let v=hcmNum(x); if(v===null || !m) return null; v=Math.max(0, v); return m.u==='%'? Math.min(100, Math.round(v*10)/10) : Math.round(v); };
+// a month's document; while a change is on its way to the database the local copy answers
+const hcmDoc=(b, ym)=>{ const id=b+'_'+ym, p=hcmPend.get(id); return p? {...p.c, id, board:b, period:ym} : (S.hcm.get(id)||null); };
+const hcmDocs=(b)=>{ const o=new Map(); for(const d of S.hcm.values()) if(d.board===b) o.set(d.id, d); for(const [id,p] of hcmPend) if(p.b===b) o.set(id, {...p.c, id, board:b, period:p.ym}); return [...o.values()]; };
+// the targets of a month: its own, else those of the latest earlier month, else the defaults
+function hcmTargets(b, ym){
+  const own=hcmDoc(b, ym); if(own && own.t) return own.t;
+  const l=hcmDocs(b).filter(d=> d.t && d.period && d.period<ym).sort((a,c)=> a.period<c.period? 1 : -1);
+  if(l.length) return l[0].t; const t0={}; for(const m of HCM) if(m.t!==undefined) t0[m.id]=m.t; return t0;
+}
+function saveHcm(b, ym, fn){
+  const key=keyOf(b); if(!key || !hasHcm(b) || !canWrite() || !mxOk(ym)){ toast(t('saveFail'), true); return Promise.resolve(false); }
+  const id=b+'_'+ym, old=hcmDoc(b, ym), c={v:{...((old&&old.v)||{})}, t:{...hcmTargets(b, ym)}}; fn(c);
+  for(const o of [c.v, c.t]) for(const k of Object.keys(o)){ const m=HCM.find(m=>m.id===k), v=hcmClean(m, o[k]); if(v===null) delete o[k]; else o[k]=v; }
+  const tok={c, b, ym}; hcmPend.set(id, tok);
+  const job=async()=>{
+    if(hcmPend.get(id)!==tok) return true;                                   // a newer change holds everything this one had: only the newest is written
+    const now=new Date().toISOString(), prev=(rawHcmByBoard.get(b)||new Map()).get(id)||{};
+    try{
+      const stored={board:b, period:ym, createdAt:prev.createdAt||now, createdBy:prev.createdBy||S.me.id||null, updatedAt:now, updatedBy:S.me.id||null, enc:await encryptObj(c, key)};
+      hcmSeen.set(id, {enc:stored.enc, key, c});
+      await S.db.collection('hcm').doc(id).set(stored);
+      const m=rawHcmByBoard.get(b) || rawHcmByBoard.set(b, new Map()).get(b); m.set(id, stored); S.hcm.set(id, {...c, id, board:b, period:ym});
+      if(hcmPend.get(id)===tok) hcmPend.delete(id);
+      logEvent(b, 'hcm.save', {kind:'monthly', period:ym}, 'hcm:'+ym);        // one line in the activity log per month and ten minutes
+      return true;
+    }catch(e){ console.warn('hcm', e); if(hcmPend.get(id)===tok) hcmPend.delete(id); toast(t('saveFail'), true); hcmRefreshSoon(); return false; }
+  };
+  const p=hcmQ.then(job, job); hcmQ=p.catch(()=>{}); return p;
+}
+
+/* ----- metrics: the figures of a month ----- */
+function hcmVals(b, ym){
+  const v=(hcmDoc(b, ym)||{}).v||{}, pv=(hcmDoc(b, mxPrev(ym))||{}).v||{}, T=mxTasks(b, ym), C={join:onbAll(b).filter(r=> String(r.start).slice(0,7)===ym).length, done:T.done.length, ontime:T.ontime, over:T.over.length}, val={};
+  for(const m of HCM){ const typed=hcmNum(v[m.id]); val[m.id]= m.src==='man'? typed : m.src==='mix'? (typed!==null? typed : C[m.id]) : (C[m.id]??null); }
+  const hc=val.hc, hp=hcmNum(pv.hc), avg= hc===null? null : (hc+(hp===null? hc : hp))/2;
+  val.turn= (val.leave!==null && avg)? Math.round(val.leave/avg*1000)/10 : null;
+  return {val, calc:C, typed:v};
+}
+function hcmStatus(m, v, tg){ if(v===null || v===undefined || tg===null || !m.dir) return ''; if(m.dir==='up') return v>=tg? 'on' : v>=tg*0.9? 'risk' : 'off'; return v<=tg? 'on' : v<=tg*1.25+0.5? 'risk' : 'off'; }
+function hcmRows(b, ym){
+  const V=hcmVals(b, ym), P=hcmVals(b, mxPrev(ym)).val, tg=hcmTargets(b, ym);
+  return HCM.map(m=>{ const v=V.val[m.id], tv= m.dir? hcmNum(tg[m.id]) : null; return {m, v, t:tv, st:hcmStatus(m, v, tv), prev:P[m.id], calc:V.calc[m.id], typed:hcmNum(V.typed[m.id])}; });
+}
+const hcmFmt=(m, v)=> (v===null || v===undefined)? '' : (Math.round(v*10)/10)+(m.u==='%'? '%' : '');
+const hcmSnapshot=(b, ym)=> hcmRows(b, ym).map(r=>({id:r.m.id, v:r.v??null, t:r.t, st:r.st}));
+const hcmFrozen=(l)=> (l||[]).map(x=>({m:HCM.find(m=>m.id===x.id), v:x.v??null, t:x.t??null, st:x.st||'', prev:null})).filter(r=>r.m);
+const hcmChip=(st)=> st? `<span class="hcm-st ${st}">${esc(t('rag')[st])}</span>` : '<span class="muted">·</span>';
+function hcmCount(rows){ const c={on:0, risk:0, off:0}; for(const r of rows) if(r.st) c[r.st]++; return c; }
+
+/* ----- metrics: the tab ----- */
+const mxBtnHTML=()=> `<button class="btn" data-action="mex-open" type="button">${esc(mxt('exp'))}</button>`;
+function hcmHeadHTML(){
+  const b=S.board, lockBtn = keyOf(b) && memberOf(b) ? `<button class="btn" data-action="lock" type="button">${esc(t('lock'))}</button>` : '';
+  return `<div class="vhead"><h1>${esc(boardName(b))}</h1><div class="actions">${lockBtn}${mxBtnHTML()}</div></div>${secTabsHTML()}`;
+}
+function hcmRenderBody(body){
+  const U=S.mxUI, b=S.board; if(!mxOk(U.ym)) U.ym=reportingMonth();
+  const ym=U.ym, ro=!canWrite(), sig=[b, ym, L(), ro?1:0].join('|'), box=body.querySelector('.hcm');
+  if(box && box.dataset.sig===sig && !ro){ hcmPatch(box, b, ym); return; }           // same month on screen: fill in the figures and leave the fields alone
+  const rows=hcmRows(b, ym), cur= ym===todayISO().slice(0,7), dot='<span class="muted">·</span>', show=(m, v)=> `<b class="num">${esc(hcmFmt(m, v))||'·'}</b>`, lb={t:esc(mxt('cTarget')), a:esc(mxt('cActual')), s:esc(mxt('cStatus')), p:esc(mxt('cPrev'))};
+  const inp=(f, r, val, ph)=> `<input type="text" inputmode="decimal" autocomplete="off" maxlength="9" class="num" data-mxf="${f}" data-id="${r.m.id}" value="${val===null? '' : val}" ${ph!==undefined && ph!==null? `placeholder="${esc(String(ph))}"` : ''} aria-label="${esc(optL(r.m.name)+': '+mxt(f==='t'?'cTarget':'cActual'))}">`;
+  const tr=(r)=>{ const m=r.m, actual= m.src==='auto'? `<b class="num calc" data-mxa="${m.id}">${esc(hcmFmt(m, r.v))||'·'}</b><small class="h">${esc(mxt('counted'))}</small>` : m.src==='mix'? `${ro? show(m, r.v) : inp('v', r, r.typed, r.calc)}<small class="h" data-mxh="${m.id}">${esc(mxt('countedN')(r.calc))}</small>` : (ro? show(m, r.v) : inp('v', r, r.typed));
+    return `<tr class="task"><td class="title"><div class="t">${esc(optL(m.name))}</div><small>${esc(optL(m.note))}</small></td><td data-l="${lb.t}">${m.dir? (ro? show(m, r.t) : inp('t', r, r.t)) : dot}</td><td data-l="${lb.a}">${actual}</td><td data-l="${lb.s}" data-mxs="${m.id}">${hcmChip(r.st)}</td><td class="num" data-l="${lb.p}" data-mxp="${m.id}">${esc(hcmFmt(m, r.prev))||dot}</td></tr>`; };
+  const tb=HCM_G.map(g=>`<tr class="group"><td colspan="5">${esc(optL(g[1]))}</td></tr>`+rows.filter(r=>r.m.g===g[0]).map(tr).join('')).join('');
+  body.innerHTML=`<div class="hcm" data-sig="${esc(sig)}"><div class="hcm-bar"><button type="button" class="btn sm" data-action="hcm-mv" data-n="-1" aria-label="${esc(mxt('prev'))}" title="${esc(mxt('prev'))}">${L()==='ar'?'›':'‹'}</button><b class="num">${esc(periodLabel('monthly', ym))}</b><button type="button" class="btn sm" data-action="hcm-mv" data-n="1" aria-label="${esc(mxt('next'))}" title="${esc(mxt('next'))}">${L()==='ar'?'‹':'›'}</button>${cur? `<span class="muted">${esc(mxt('cur'))}</span>` : ''}<span class="sp"></span><span class="muted num" data-mxsum>${esc(mxSum(hcmCount(rows)))}</span></div>
+    <div class="tscroll"><table class="ttable hcm-t"><thead><tr><th>${esc(mxt('cMetric'))}</th><th>${esc(mxt('cTarget'))}</th><th>${esc(mxt('cActual'))}</th><th>${esc(mxt('cStatus'))}</th><th>${esc(mxt('cPrev'))}</th></tr></thead><tbody>${tb}</tbody></table></div><p class="onb-law">${esc(mxt('note'))}</p></div>`;
+}
+function hcmPatch(box, b, ym){
+  const rows=hcmRows(b, ym), a=document.activeElement, q=(s)=> box.querySelector(s), dot='<span class="muted">·</span>';
+  const put=(el, val, ph)=>{ if(!el) return; if(ph!==undefined && ph!==null) el.placeholder=String(ph); if(el===a && el.value!==el.defaultValue) return; const s= val===null? '' : String(val); if(el.value!==s) el.value=s; el.defaultValue=s; };      // a half-typed field is never overwritten
+  for(const r of rows){ const id=r.m.id;
+    put(q(`input[data-mxf="t"][data-id="${id}"]`), r.t); put(q(`input[data-mxf="v"][data-id="${id}"]`), r.typed, r.m.src==='mix'? r.calc : null);
+    const av=q(`[data-mxa="${id}"]`); if(av) av.textContent=hcmFmt(r.m, r.v)||'·';
+    const hn=q(`[data-mxh="${id}"]`); if(hn) hn.textContent=mxt('countedN')(r.calc);
+    const st=q(`[data-mxs="${id}"]`); if(st){ const h=hcmChip(r.st); if(st.innerHTML!==h) st.innerHTML=h; }
+    const pv=q(`[data-mxp="${id}"]`); if(pv){ const h=esc(hcmFmt(r.m, r.prev))||dot; if(pv.innerHTML!==h) pv.innerHTML=h; } }
+  const sm=q('[data-mxsum]'); if(sm) sm.textContent=mxSum(hcmCount(rows));
+}
+function hcmRefresh(){ const body=$('#body'); if(!body || S.view!=='board' || !hasHcm(S.board) || S.report || S.edit) return; if(S.section==='hcm') hcmRenderBody(body); }
+// in the monthly report: the metrics of its month, fixed once the report is final
+function hcmReportHTML(R, fin){
+  const live=!(fin && R.c.metrics), rows= live? (mxOk(R.period)? hcmRows(R.board, R.period) : []) : hcmFrozen(R.c.metrics);
+  return `<section class="rsec hcm-rep"><h3>${esc(mxt('repT'))}</h3><div class="tscroll"><table class="ttable hcm-t ro"><thead><tr><th>${esc(mxt('cMetric'))}</th><th>${esc(mxt('cTarget'))}</th><th>${esc(mxt('cActual'))}</th><th>${esc(mxt('cStatus'))}</th></tr></thead><tbody>${rows.map(r=>`<tr class="task"><td class="title">${esc(optL(r.m.name))}</td><td class="num" data-l="${esc(mxt('cTarget'))}">${esc(hcmFmt(r.m, r.t))||'·'}</td><td class="num" data-l="${esc(mxt('cActual'))}"><b>${esc(hcmFmt(r.m, r.v))||'·'}</b></td><td data-l="${esc(mxt('cStatus'))}">${hcmChip(r.st)}</td></tr>`).join('')}</tbody></table></div><p class="note">${esc(mxt('repNote'))}${live && mxOk(R.period) && canWrite()? ` <button type="button" class="linkbtn" data-action="hcm-go" data-ym="${esc(R.period)}">${esc(mxt('repGo'))}</button>` : ''}</p></section>`;
+}
+
+/* ----- the month export ----- */
+function mxOpen(ym){
+  const U=S.mxUI, b=S.board; if(!b || (isLocked(b) && !keyOf(b))){ toast(mxt('locked'), true); return; }
+  U.dlg={ym: mxOk(ym)? ym : (S.section==='hcm' && mxOk(U.ym)? U.ym : reportingMonth()), o:{met:true, rep:true, wk:true, done:true, open:true}}; mxDlg(); setTimeout(()=>{ const el=$('#mex-ym'); if(el) el.focus(); }, 30);
+}
+function mxDlg(){
+  let host=$('#mexhost'); const D=S.mxUI.dlg;
+  if(!D){ if(host) host.innerHTML=''; return; }
+  if(!host){ host=document.createElement('div'); host.id='mexhost'; document.getElementById('app').appendChild(host); }
+  const opt=(k,l)=>`<label><input type="checkbox" data-mxo="${k}" ${D.o[k]?'checked':''}><span>${esc(l)}</span></label>`;
+  host.innerHTML=`<div class="onb-ov" data-action="mex-ov"><div class="onb-dlg mex-dlg" role="dialog" aria-modal="true" aria-labelledby="mex-h"><h3 id="mex-h">${esc(mxt('expT'))}</h3>
+    <div class="fgrid">${field('mex-ym', mxt('month'), `<input type="month" id="mex-ym" value="${esc(D.ym)}">`)}</div>
+    <h4>${esc(mxt('inc'))}</h4><div class="mex-opts"><label><input type="checkbox" checked disabled><span>${esc(mxt('oSum'))}</span></label>${hasHcm(S.board)? opt('met', mxt('oMet')) : ''}${opt('rep', mxt('oRep'))}${opt('wk', mxt('oWk'))}${opt('done', mxt('oDone'))}${opt('open', mxt('oOpen'))}</div>
+    <p class="onb-law">${esc(mxt('pdfHint'))}</p>
+    <div class="onb-acts"><button type="button" class="btn primary" data-action="mex-print">${esc(mxt('pdf'))}</button><button type="button" class="btn" data-action="mex-cancel">${esc(mxt('cancel'))}</button></div></div></div>`;
+}
+function mxData(b, ym){
+  const T=mxTasks(b, ym), rep0=monthlyFor(b, ym), rep= rep0 && !rep0.locked? rep0 : null, fin=!!(rep && rep.status==='final' && rep.c), wk=reportsOf(b,'weekly').filter(r=> !r.locked && String(r.period||'').slice(0,7)===ym).sort((a,c)=> String(a.period).localeCompare(String(c.period)));
+  let dec=0, act=0, actDone=0; for(const r of wk){ const c=r.c||{}; dec+=(c.decisions||[]).filter(x=>String(x||'').trim()).length; for(const a of (c.actions||[])){ if(!a || !String(a.text||'').trim()) continue; act++; const tk=a.taskId && S.tasks.get(a.taskId); if(tk && tk.status==='done') actDone++; } }
+  let met=null; if(hasHcm(b)){ if(fin && rep.c.metrics){ met=hcmFrozen(rep.c.metrics); const P=hcmVals(b, mxPrev(ym)).val; for(const r of met) r.prev=P[r.m.id]; } else met=hcmRows(b, ym); }
+  return {T, rep, wk, dec, act, actDone, met, iss: feat(b,'issue')? ((fin && rep.c.issueStats) || issueMonthStats(b, ym)) : null};
+}
+function mxPrintHTML(b, ym, o){
+  o=o||{met:true, rep:true, wk:true, done:true, open:true}; const D=mxData(b, ym), T=D.T, e=(v)=> (v==null || v==='')? '' : `<bdi>${esc(String(v))}</bdi>`, dt=(v)=> v? esc(fmtDate(v)) : '', mon=periodLabel('monthly', ym), when= T.ended? mxt('atEnd') : mxt('toDate')(fmtDate(T.cut)); let n=0;
+  const h2=(x)=>`<h2>${++n}. ${esc(x)}</h2>`, box=(l, v)=> String(v||'').trim()? `<h3>${esc(l)}</h3><div class="pf-box">${e(v)}</div>` : '', stt=(st)=> st? `<span class="${st}">${esc(t('rag')[st])}</span>` : '', own=(x)=> e(x? (x.owner||'') : '');
+  const kv=[[mxt('kDone'), T.done.length],[mxt('kNew'), T.created.length],[mxt('kOpen')(when), T.open.length],[mxt('kOver'), T.over.length],[mxt('kOn'), T.ontime===null? mxt('kOnNone') : mxt('kOnOf')(T.ontime, T.withDue)],[mxt('kMeet'), D.wk.length],[mxt('kDec'), D.dec],[mxt('kAct'), D.act? mxt('kActOf')(D.act, D.actDone) : 0]];
+  if(D.iss){ kv.push([mxt('kIssO'), D.iss.opened]); kv.push([mxt('kIssC'), D.iss.closed]); }
+  if(D.met && o.met) kv.push([mxt('kMet'), mxSum(hcmCount(D.met))]);
+  kv.push([mxt('kRep'), t('rs')[D.rep? (D.rep.status==='final'?'final':'draft') : 'missing']]);
+  let h=`<header class="pf-h"><div class="pf-logo">${L()==='ar'? LOGO_AR : LOGO_EN}</div><div><h1>${esc(mxt('title')(mon))}</h1><p>${esc(boardName(b))} · ${esc(mxt('issued')(fmtDate(todayISO())))}</p></div></header>`;
+  h+=h2(mxt('oSum'))+`<table class="mex-kv"><tr><th>${esc(mxt('item'))}</th><th class="w40">${esc(mxt('value'))}</th></tr>${kv.map(r=>`<tr><td>${esc(r[0])}</td><td><b>${esc(String(r[1]))}</b></td></tr>`).join('')}</table>`+(D.rep && String((D.rep.c||{}).summary||'').trim()? `<div class="pf-box">${e(D.rep.c.summary)}</div>` : '')+`<p class="mex-n">${esc(T.ended? mxt('live') : mxt('asOf')(fmtDate(T.cut)))}</p>`;
+  if(D.met && o.met) h+=h2(mxt('oMet'))+`<table><tr><th>${esc(mxt('cMetric'))}</th><th class="w14">${esc(mxt('cTarget'))}</th><th class="w14">${esc(mxt('cActual'))}</th><th class="w18">${esc(mxt('cStatus'))}</th><th class="w14">${esc(mxt('cPrev'))}</th></tr>${HCM_G.map(g=>`<tr><th class="g" colspan="5">${esc(optL(g[1]))}</th></tr>`+D.met.filter(r=>r.m.g===g[0]).map(r=>`<tr><td>${esc(optL(r.m.name))}</td><td>${esc(hcmFmt(r.m, r.t))}</td><td><b>${esc(hcmFmt(r.m, r.v))}</b></td><td>${stt(r.st)}</td><td>${esc(hcmFmt(r.m, r.prev))}</td></tr>`).join('')).join('')}</table>`;
+  if(o.rep){ h+=h2(mxt('oRep')); if(!D.rep) h+=`<p>${esc(mxt('repNone'))}</p>`; else { const c=D.rep.c||{}, k=(c.kpis||[]).filter(x=>x && String(x.name||'').trim());
+      if(k.length) h+=`<h3>${esc(mxt('kpis'))}</h3><table><tr><th>${esc(t('fKpi'))}</th><th class="w18">${esc(t('fTarget'))}</th><th class="w18">${esc(t('fActual'))}</th><th class="w18">${esc(t('fRag'))}</th></tr>${k.map(x=>`<tr><td>${e(x.name)}</td><td>${e(x.target)}</td><td>${e(x.actual)}</td><td>${stt(['on','risk','off'].includes(x.rag)? x.rag : 'on')}</td></tr>`).join('')}</table>`;
+      const tx=box(t('fAchievements'), c.achievements)+box(t('fIssues'), c.issues)+box(t('fSupport'), c.support)+box(t('fPriorities'), c.priorities); h+=tx; if(!k.length && !tx && !String(c.summary||'').trim()) h+=`<p>${esc(mxt('repNone'))}</p>`; } }
+  if(o.wk){ h+=h2(`${mxt('oWk')} (${D.wk.length})`); if(!D.wk.length) h+=`<p>${esc(mxt('wkNone'))}</p>`;
+    for(const r of D.wk){ const c=r.c||{}, ds=(c.decisions||[]).filter(x=>String(x||'').trim()), as=(c.actions||[]).filter(a=>a && String(a.text||'').trim()), is=(c.issues||[]).filter(x=>x && (x.title||x.code)), ln=(l, v)=> String(v||'').trim()? `<p><b>${esc(l)}:</b> ${e(v)}</p>` : '';
+      h+=`<div class="mex-mt"><h3>${esc(mxt('meet')(fmtDate(r.period)))}${r.status==='final'? '' : ` (${esc(t('rs').draft)})`}</h3>${ln(t('fChair'), c.chair)}${ln(mxt('att'), String(c.attendees||'').split(/\n+/).map(s=>s.trim()).filter(Boolean).join(L()==='ar'? '، ' : ', '))}${String(c.agenda||'').trim()? `<p class="lb"><b>${esc(t('fAgenda'))}:</b></p><div class="pf-box">${e(c.agenda)}</div>` : ''}${ds.length? `<p class="lb"><b>${esc(t('fDecisions'))}:</b></p><ol>${ds.map(x=>`<li>${e(x)}</li>`).join('')}</ol>` : ''}${as.length? `<table><thead><tr><th>${esc(t('fAction'))}</th><th class="w22">${esc(mxt('cOwner'))}</th><th class="w16">${esc(mxt('cDue'))}</th><th class="w18">${esc(mxt('cStatus'))}</th></tr></thead><tbody>${as.map(a=>{ const tk=a.taskId && S.tasks.get(a.taskId); return `<tr><td>${e(a.text)}</td><td>${e(tk? tk.owner : a.owner)}</td><td>${dt(tk? tk.due : a.due)}</td><td>${esc(tk? (t('st')[tk.status]||'') : a.taskId? t('inTasks') : mxt('notSent'))}</td></tr>`; }).join('')}</tbody></table>` : ''}${is.length? `<p class="lb"><b>${esc(t('secIssue'))}:</b></p><table><thead><tr><th class="w14">${esc(mxt('cCode'))}</th><th>${esc(mxt('cIssue'))}</th><th class="w16">${esc(mxt('cSev'))}</th><th class="w18">${esc(mxt('cStatus'))}</th><th class="w16">${esc(mxt('cDue'))}</th></tr></thead><tbody>${is.map(x=>`<tr><td>${e(x.code)}</td><td>${e(x.title)}</td><td>${esc((t('sev')||{})[x.severity]||x.severity||'')}</td><td>${esc((t('ist')||{})[x.status]||x.status||'')}</td><td>${dt(String(x.due||'').slice(0,10))}</td></tr>`).join('')}</tbody></table>` : ''}${ln(t('fRisks'), c.risks)}${c.next? ln(t('fNext'), fmtDate(c.next)) : ''}</div>`; } }
+  if(o.done){ h+=h2(`${mxt('oDone')} (${T.done.length})`); h+= T.done.length? `<table><thead><tr><th>${esc(mxt('cTask'))}</th><th class="w22">${esc(mxt('cOwner'))}</th><th class="w16">${esc(mxt('cDue'))}</th><th class="w16">${esc(mxt('cDoneAt'))}</th></tr></thead><tbody>${T.done.map(d=>`<tr><td>${e(titleOf(d.x))}${d.x.group? `<small> · ${e(d.x.group)}</small>` : ''}</td><td>${own(d.x)}</td><td>${dt(d.x.due)}</td><td>${dt(d.at)}</td></tr>`).join('')}</tbody></table>` : `<p>${esc(mxt('doneNone'))}</p>`; }
+  if(o.open){ h+=h2(mxt('oOpenS')(when, T.open.length, T.over.length)); h+= T.open.length? `<table><thead><tr><th>${esc(mxt('cTask'))}</th><th class="w22">${esc(mxt('cOwner'))}</th><th class="w16">${esc(mxt('cDue'))}</th><th class="w16">${esc(mxt('cStatus'))}</th><th class="w12">${esc(mxt('cLate'))}</th></tr></thead><tbody>${T.open.map(x=>{ const lt=T.late(x); return `<tr><td>${e(titleOf(x))}${x.group? `<small> · ${e(x.group)}</small>` : ''}</td><td>${own(x)}</td><td>${dt(x.due)}</td><td>${esc(t('st')[T.stOf(x)]||'')}${x.status==='done' && T.ended? `<small> · ${esc(mxt('later'))}</small>` : ''}</td><td>${lt? `<b>${T.days(x)}</b>` : ''}</td></tr>`; }).join('')}</tbody></table>` : `<p>${esc(mxt('openNone'))}</p>`; }
+  return `<section class="pf">${h}</section>`;
+}
+function mxPrint(b, ym, o){
+  let host=document.getElementById('onbprint'); if(!host){ host=document.createElement('div'); host.id='onbprint'; document.body.appendChild(host); }
+  host.dir= L()==='ar'? 'rtl' : 'ltr'; host.lang=L(); host.className='mexp'; host.innerHTML=mxPrintHTML(b, ym, o);
+  const root=document.documentElement, old=document.title, off=()=>{ root.classList.remove('onb-printing'); host.innerHTML=''; host.className=''; document.title=old; window.removeEventListener('afterprint', off); };
+  document.title=`Marn_${(boardOf(b)||{}).en||b}_${ym}`.replace(/[^\w\-]+/g,'_'); root.classList.add('onb-printing'); window.addEventListener('afterprint', off); setTimeout(()=>{ try{ window.print(); }catch(e){ off(); } }, 60);
+  logEvent(b, 'month.export', {kind:'monthly', period:ym}, 'mex:'+ym);
+}
+const mxCan=()=> !!S.board && S.view==='board' && !!keyOf(S.board);
+window.__marnMx={ html:(ym, o)=> mxCan() && mxOk(ym)? mxPrintHTML(S.board, ym, o) : '', rows:(ym)=> mxCan() && hasHcm(S.board) && mxOk(ym)? hcmRows(S.board, ym).map(r=>({id:r.m.id, v:r.v??null, t:r.t, st:r.st, prev:r.prev??null})) : [] };
+
+/* ----- events ----- */
+document.addEventListener('click', async (ev)=>{
+  const el=ev.target.closest('[data-action]'); if(!el) return; const a=el.dataset.action, U=S.mxUI;
+  if(a==='hcm-mv'){ U.ym=mxShift(mxOk(U.ym)? U.ym : reportingMonth(), +el.dataset.n||0); const body=$('#body'); if(body && S.section==='hcm'){ const n=el.dataset.n; hcmRenderBody(body); const nb=body.querySelector(`[data-action="hcm-mv"][data-n="${n}"]`); if(nb) try{ nb.focus({preventScroll:true}); }catch(e){} } }
+  else if(a==='hcm-go'){ const R=S.report; if(R && R.dirty && !R.leave && R.status!=='final'){ R.leave=true; toast(t('leaveArmed')); return; } U.ym=el.dataset.ym; S.report=null; S.edit=null; S.section='hcm'; setHash(); S.mainKey=''; render(); const m=$('#main'); if(m) m.scrollTop=0; }
+  else if(a==='mex-open') mxOpen(el.dataset.ym);
+  else if(a==='mex-ov'){ if(ev.target===el){ U.dlg=null; mxDlg(); } }
+  else if(a==='mex-cancel'){ U.dlg=null; mxDlg(); }
+  else if(a==='mex-print'){ const D=U.dlg; if(!D) return; const i=$('#mex-ym'), v=i? i.value : ''; if(!mxOk(v)){ if(i){ i.classList.add('bad'); i.focus(); } return; } const o={...D.o}, b=S.board; U.dlg=null; mxDlg(); mxPrint(b, v, o); }
+});
+document.addEventListener('change', async (ev)=>{
+  const el=ev.target; if(!el || !el.dataset) return; const U=S.mxUI;
+  if(el.dataset.mxo && U.dlg){ U.dlg.o[el.dataset.mxo]=el.checked; return; }
+  if(el.id==='mex-ym' && U.dlg){ el.classList.remove('bad'); if(mxOk(el.value)) U.dlg.ym=el.value; return; }
+  if(el.dataset.rp==='period'){ const R=S.report, sec=document.querySelector('.repform .hcm-rep'); if(R && R.kind==='monthly' && sec && hasHcm(R.board)){ R.period=el.value; sec.outerHTML=hcmReportHTML(R, R.status==='final'); } return; }
+  const f=el.dataset.mxf; if(f!=='v' && f!=='t') return; if(!canWrite() || !mxOk(U.ym) || S.section!=='hcm') return;
+  const id=el.dataset.id, m=HCM.find(m=>m.id===id); if(!m) return; const pr=hcmParse(el.value);
+  if(!pr.ok){ el.value=el.defaultValue; el.classList.add('bad'); setTimeout(()=> el.classList.remove('bad'), 1400); return; }      // not a number: the field goes back to what it held
+  const val=hcmClean(m, pr.v), b=S.board, ym=U.ym; el.defaultValue=el.value;
+  const p=saveHcm(b, ym, (c)=>{ const o= f==='v'? c.v : c.t; if(val===null) delete o[id]; else o[id]=val; });
+  const body=$('#body'); if(body) hcmRenderBody(body);                // the status and the turnover follow at once; the save runs behind
+  await p;
+});
+document.addEventListener('keydown', (ev)=>{ if(ev.key==='Escape' && S.mxUI.dlg){ S.mxUI.dlg=null; mxDlg(); } else if(ev.key==='Enter' && ev.target && ev.target.dataset && ev.target.dataset.mxf){ ev.target.blur(); } });
+
 /* ---------- boot ---------- */
 async function boot(){
   try{ const l=localStorage.getItem('marn.lang'); if(l==='en'||l==='ar') S.lang=l; }catch(e){}
   try{ const v=localStorage.getItem('marn.bview'); if(['table','kanban','timeline','matrix'].includes(v)) S.boardView=v; }catch(e){}
   const hash=(location.hash||'').replace('#','');
   const [h1,h2]=hash.split('/');
-  if(['home','ceo','access','mine','overdue','activity'].includes(h1)) S.view=h1; else if(BOARDS.some(b=>b.id===h1)){ S.view='board'; S.board=h1; if(SECTIONS.includes(h2) || ((h2==='cal' || h2==='onb') && hasCal(h1))) S.section=h2; } else if(h1==='ox' && oxPage(h2)){ S.view='ox'; S.oxPage=h2; }
+  if(['home','ceo','access','mine','overdue','activity'].includes(h1)) S.view=h1; else if(BOARDS.some(b=>b.id===h1)){ S.view='board'; S.board=h1; if(SECTIONS.includes(h2) || ((h2==='cal' || h2==='onb' || h2==='hcm') && hasCal(h1))) S.section=h2; } else if(h1==='ox' && oxPage(h2)){ S.view='ox'; S.oxPage=h2; }
   setLang(S.lang);
   await restoreKey();
   const caps = window.__marnCapsPromise ? await window.__marnCapsPromise : (window.__marnCaps || null);
