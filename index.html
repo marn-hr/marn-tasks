@@ -5037,7 +5037,7 @@ async function oxSave(){
   const closing = p.closed.includes(x.status);
   if(p.id==='meeting' && x.due && x.due<todayISO() && !closing && !String(x.delayReason||'').trim()){ D.err=ot('needReason'); oxRenderDrawer(); $('#ox-delayReason')?.focus(); return; }
   if(!oxCanManage(p.id) && p.ownerStatus && !p.ownerStatus.includes(x.status) && !(prev && prev.status===x.status)) x.status=prev? prev.status : 'open';
-  if(!oxCanManage(p.id)) x.adjust = prev? !!prev.adjust : false;
+  if(!oxCanManage(p.id) && p.id==='wissue') x.adjust = prev? !!prev.adjust : false;
   const doAdjust = p.id==='wissue' && oxCanManage(p.id) && closing && x.adjust && !x.adjusted && OX_DEDUCT.includes(x.itype);
   if(doAdjust && (!x.itemId || !(Number(x.qtyAff)>0) || !S.ox.get(x.itemId))){ D.err=ot('adjustNeed'); oxRenderDrawer(); return; }
   const now=new Date().toISOString(), me={at:now, email:myMail(), name:myName()||''};
@@ -5049,6 +5049,8 @@ async function oxSave(){
   if(closing && !(prev && p.closed.includes(prev.status))) rec.doneAt=now; else if(!closing) delete rec.doneAt;
   if(p.id==='project' && prev) rec.openIssues=prev.openIssues||0;
   if(p.id==='inventory' && prev) rec.openIssues=prev.openIssues||0;
+  // someone who does not manage the tracker changes only what the access rule lets them change: every other field goes back as stored
+  if(prev && !oxCanManage(p.id)){ const keep=new Set([...p.ownerKeys, 'attach', ...(p.id==='dreq'? ['status'] : ['pendDept','pendWhy','doneAt'])]); for(const k of Object.keys({...rec, ...prev})){ if(k==='id' || keep.has(k)) continue; if(prev[k]===undefined) delete rec[k]; else rec[k]=JSON.parse(JSON.stringify(prev[k])); } }
   const fields = prev ? Object.keys({...rec, ...prev}).filter(k=>!['history','updatedAt','updatedBy','updatedByEmail','doneAt','openIssues','adjusted','adjustedAt'].includes(k) && JSON.stringify(rec[k]??null)!==JSON.stringify(prev[k]??null)) : [];
   if(prev && !fields.length && rec.doneAt===prev.doneAt){ S.oxDrawer=null; oxRenderDrawer(); return; }
   rec.updatedAt=now; rec.updatedBy=S.me.id||null; rec.updatedByEmail=myMail();
