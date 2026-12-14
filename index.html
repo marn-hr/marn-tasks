@@ -1635,6 +1635,42 @@ svg.fish .more{fill:var(--g5);font-size:12px;font-weight:700}
   .co-st.sm thead{display:table-header-group}
   .co-st.sm tbody{display:table-row-group}
 }
+
+/* ---------- ask for an update (14 Dec 2026): one accent, used for the action asked of a person ---------- */
+.ask-tag{display:inline-flex;align-items:center;gap:5px;margin-inline-start:6px;border:1px solid var(--accent);border-radius:999px;padding:0 9px;font-size:11.5px;font-weight:600;line-height:20px;white-space:nowrap;color:var(--accent);background:var(--accent-soft);vertical-align:middle}
+.ask-tag::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:currentColor}
+.ask-tag.me{background:var(--accent);color:var(--accent-ink)}
+.ask-box{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap;margin:0 0 14px;padding:12px 14px;border:1px solid var(--g2);border-inline-start:3px solid var(--accent);border-radius:var(--radius);background:var(--surface)}
+.ask-box.me{border-color:var(--accent);background:var(--accent-soft)}
+.ask-box .ic{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--accent-ink)}
+.ask-box .ic svg{width:16px;height:16px}
+#app[dir="rtl"] .ask-box .ic svg,#app[dir="rtl"] .ask-btn svg{transform:scaleX(-1)}
+.ask-box .tx{flex:1;min-width:190px;display:flex;flex-direction:column;gap:2px}
+.ask-box .tx b{font-size:14.5px;line-height:1.5}
+.ask-box .tx span{font-size:12.5px;line-height:1.55;color:var(--g6)}
+.ask-box .acts{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.co-dlg .ask-box{margin-bottom:16px}
+.btn.ask-btn{border-color:var(--accent);color:var(--accent)}
+.btn.ask-btn:hover{border-color:var(--accent);background:var(--accent-soft)}
+.btn.ask-btn svg{flex:none;width:15px;height:15px}
+.btn.ask-btn[disabled]{border-color:var(--g3);color:var(--g5);opacity:.7}
+.ask-wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px;margin-bottom:18px;align-items:start}
+.ask-card.me{border-color:var(--accent)}
+.ask-card > header{align-items:center;flex-wrap:wrap}
+.ask-card > header h2{display:flex;align-items:center;gap:10px}
+.ask-card > header h2 .num{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 7px;border-radius:999px;background:var(--g2);font-size:13px;font-weight:700}
+.ask-card.me > header h2 .num{background:var(--accent);color:var(--accent-ink)}
+.ask-card > header .sub{font-size:12.5px;color:var(--g5)}
+.ov-it.ask .tx b,.ov-it.ask .tx span{white-space:normal;overflow:visible;text-overflow:clip}
+.ov-it.ask .tx b{line-height:1.45}
+.ov-it.ask .mk{background:var(--g3)}
+.ov-it.ask.me .mk{background:var(--accent)}
+.ask-go{flex:none;border:1px solid var(--accent);border-radius:var(--radius);padding:4px 11px;font-size:12.5px;font-weight:600;white-space:nowrap;background:var(--accent);color:var(--accent-ink)}
+.ask-go.quiet{border-color:var(--g3);background:transparent;color:var(--g6);font-weight:500}
+.ask-home{padding-bottom:0}
+.ask-home + .ov-list{border-top:1px solid var(--g2)}
+.rail .item .cnt.ask-cnt b{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-size:11px}
+@media (max-width:640px){ .ask-box .acts{width:100%} .ask-go{padding:3px 8px} }
 @media print{
   .topbar,.rail,#idbar,.vhead .actions,.vhead .back,.sectabs,.pviewbar .tabs,.toasts,#drawerhost{display:none!important}
   #app,.shell,.main{display:block!important;height:auto!important;overflow:visible!important;padding:0!important}
@@ -2402,6 +2438,8 @@ function hist(what, extra){ return {at:new Date().toISOString(), by:S.me.id||nul
 async function saveTask(task, histEntry, toastKey){
   const now=new Date().toISOString();
   const tk={...task, updatedAt:now, updatedBy:S.me.id||null};
+  // an update asked of the owner ends with the owner's own change (the requester's changes leave it open)
+  if(tk.ask && histEntry && lc(tk.ask.byEmail)!==myMail() && isMine(tk)) delete tk.ask;
   if(histEntry){ tk.history=[...(tk.history||[]), histEntry].slice(-40); tk.lastChange=histEntry; }
   if(!tk.createdAt){ tk.createdAt=now; tk.createdBy=S.me.id||null; }
   const id = tk.id || S.db.collection('tasks').doc().id;
@@ -2557,7 +2595,7 @@ function renderRail(){
     h += `<h4>${esc(t('views'))}</h4>`;
     h += item('home', t('home'), S.view==='home');
     if(isCEO()) h += item('ceo', t('ceoView'), S.view==='ceo');
-    if(hasAnyAccess()){ h += item('mine', t('mine'), S.view==='mine'); h += item('overdue', t('overdueV'), S.view==='overdue'); }
+    if(hasAnyAccess()){ h += item('mine', t('mine'), S.view==='mine', askRailCnt()); h += item('overdue', t('overdueV'), S.view==='overdue'); }
     if(isAdmin()) h += item('access', t('accessV'), S.view==='access');
     h += coRailHTML(true);
     const mb=BOARDS.filter(b=> canSee(b.id) || (b.id===OPX && oxPages().length));
@@ -2648,7 +2686,7 @@ function headHTML(){
 function renderBody(){
   const body=$('#body'); if(!body) return;
   if(S.view==='overview') body.innerHTML=overviewHTML();
-  else if(S.view==='mine') body.innerHTML= S.mineView==='list'? listViewHTML('mine') : matrixHTML(mxMineItems());
+  else if(S.view==='mine') body.innerHTML= askMineHTML()+(S.mineView==='list'? listViewHTML('mine') : matrixHTML(mxMineItems()));
   else if(S.view==='overdue') body.innerHTML=listViewHTML('overdue');
   else if(S.view==='activity') body.innerHTML=activityHTML();
   else if(S.view==='search') body.innerHTML=listViewHTML('search');
@@ -2694,7 +2732,7 @@ function tableHTML(list, opts){
     for(const x of items){
       const di=dueInfo(x); const late = x.due && di.days<0 && x.status!=='done' ? -di.days : 0;
       h+=`<tr class="task ${x.status==='done'?'done':''}" data-id="${x.id}">
-        <td class="title" data-action="open" data-id="${x.id}"><div class="t">${esc(titleOf(x))}</div><div class="meta">${x.updates?.length?`<span>${esc(t('updatesCount')(x.updates.length))}</span>`:''}${x.notes?`<span class="muted">${esc(x.notes.slice(0,80))}${x.notes.length>80?'…':''}</span>`:''}</div></td>
+        <td class="title" data-action="open" data-id="${x.id}"><div class="t">${esc(titleOf(x))}${askTag('task', x)}</div><div class="meta">${x.updates?.length?`<span>${esc(t('updatesCount')(x.updates.length))}</span>`:''}${x.notes?`<span class="muted">${esc(x.notes.slice(0,80))}${x.notes.length>80?'…':''}</span>`:''}</div></td>
         <td class="owner">${esc(x.owner||'')||`<span class="muted">${esc(t('noOwner'))}</span>`}</td>
         <td>${statusSelect(x)}</td>
         <td>${priHTML(x.priority)}</td>
@@ -2736,7 +2774,7 @@ function kanbanHTML(list){
     const items=sortTasks(list.filter(x=>x.status===s));
     h+=`<div class="col c-${s}" data-status="${s}"><h3><span>${esc(t('st')[s])}</span><b>${items.length}</b></h3>`;
     for(const x of items){
-      h+=`<div class="card" draggable="${canWrite()&&!x.locked?'true':'false'}" data-id="${x.id}"><div class="t" data-action="open" data-id="${x.id}">${esc(titleOf(x))}</div><div class="row"><span class="owner">${esc(x.owner||t('noOwner'))}</span>${priHTML(x.priority)}</div><div class="bottom">${dueHTML(x)}${statusSelect(x)}</div></div>`;
+      h+=`<div class="card" draggable="${canWrite()&&!x.locked?'true':'false'}" data-id="${x.id}"><div class="t" data-action="open" data-id="${x.id}">${esc(titleOf(x))}${askTag('task', x)}</div><div class="row"><span class="owner">${esc(x.owner||t('noOwner'))}</span>${priHTML(x.priority)}</div><div class="bottom">${dueHTML(x)}${statusSelect(x)}</div></div>`;
     }
     h+=`</div>`;
   }
@@ -2777,7 +2815,7 @@ function listViewHTML(kind){
   if(!items.length) return `<div class="empty"><b>${esc(kind==='mine'?t('emptyMine'):kind==='search'?t('emptyFiltered'):t('emptyOverdue'))}</b>${esc(kind==='mine'?t('emptyMineHint'):kind==='search'?'':t('emptyOverdueHint'))}</div>`;
   const saveSort=S.sort; S.sort={by:'due',dir:'asc'}; const sorted=sortTasks(items); S.sort=saveSort;
   let h=`<div class="tscroll"><table class="ttable"><thead><tr><th>${esc(t('cTask'))}</th><th>${esc(t('cBoard'))}</th><th>${esc(t('cOwner'))}</th><th>${esc(t('cStatus'))}</th><th>${esc(t('cPriority'))}</th><th>${esc(t('cDue'))}</th><th>${esc(t('cRef'))}</th></tr></thead><tbody>`;
-  for(const x of sorted){ h+=`<tr class="task" data-id="${x.id}"><td class="title" data-action="open" data-id="${x.id}"><div class="t">${esc(titleOf(x))}</div></td><td>${esc(boardName(x.board))}</td><td class="owner">${esc(x.owner||'')}</td><td>${statusSelect(x)}</td><td>${priHTML(x.priority)}</td><td>${dueHTML(x)}</td><td class="ref">${esc(x.ref||'')}</td></tr>`; }
+  for(const x of sorted){ h+=`<tr class="task" data-id="${x.id}"><td class="title" data-action="open" data-id="${x.id}"><div class="t">${esc(titleOf(x))}${askTag('task', x)}</div></td><td>${esc(boardName(x.board))}</td><td class="owner">${esc(x.owner||'')}</td><td>${statusSelect(x)}</td><td>${priHTML(x.priority)}</td><td>${dueHTML(x)}</td><td class="ref">${esc(x.ref||'')}</td></tr>`; }
   return h+`</tbody></table></div>`;
 }
 function changeText(x){
@@ -2838,6 +2876,7 @@ function renderDrawer(){
   let h=`<div class="scrim" data-action="close"></div><aside class="drawer" role="dialog" aria-modal="true" aria-label="${esc(t('cTask'))}">
     <div class="dh"><span class="bname">${esc(boardName(x.board))}</span><button class="iconbtn" data-action="close" type="button" aria-label="${esc(t('close'))}">✕</button></div>
     <div class="db">
+      ${d.mode==='edit'? askBoxHTML('task', d.id) : ''}
       <input class="titlein" id="f-title" data-f="title" value="${esc(x.title)}" placeholder="${esc(isA?t('achTitleAr'):t('cTask'))}" maxlength="200" ${dis}>
       <div class="fgrid">
         ${isA? achFields(x,dis) : `${field('f-board',t('cBoard'),`<select id="f-board" data-f="board" ${dis}>${boardOpts}</select>`)}
@@ -2867,7 +2906,7 @@ function renderDrawer(){
   }
   h+=`</div><div class="dfoot">`;
   if(d.mode==='new') h+=`<button class="btn primary" data-action="create" type="button" ${ro?'disabled':''}>${esc(t('create'))}</button><button class="btn" data-action="close" type="button">${esc(t('cancel'))}</button>`;
-  else if(!ro){ h+= d.confirm? `<div class="confirm"><span>${esc(t('deleteAsk'))}</span><button class="btn danger" data-action="delete-yes" type="button">${esc(t('yesDelete'))}</button><button class="btn" data-action="delete-no" type="button">${esc(t('cancel'))}</button></div>` : `<button class="btn" data-action="delete-ask" type="button">${esc(t('deleteTask'))}</button><span class="grow"></span><span class="muted small">${esc(t('saved'))}: ${esc(fmtRel(x.updatedAt))}</span>`; }
+  else if(!ro){ h+= d.confirm? `<div class="confirm"><span>${esc(t('deleteAsk'))}</span><button class="btn danger" data-action="delete-yes" type="button">${esc(t('yesDelete'))}</button><button class="btn" data-action="delete-no" type="button">${esc(t('cancel'))}</button></div>` : `<button class="btn" data-action="delete-ask" type="button">${esc(t('deleteTask'))}</button>${askBtnHTML('task', d.id)}<span class="grow"></span><span class="muted small">${esc(t('saved'))}: ${esc(fmtRel(x.updatedAt))}</span>`; }
   h+=`</div></aside>`;
   host.innerHTML=h;
 }
@@ -3678,9 +3717,10 @@ function homeHTML(){
     <button class="tile ${soon?'':'calm'}" data-action="nav" data-nav="mine" type="button"><div class="k">${esc(ht('kSoon'))}</div><div><div class="v num">${soon}</div><div class="s">${esc(ht('sSoon'))}</div></div></button>
   </div></div>`;
   // needs attention and department reports
-  const items=[...M.od.sort((a,b)=>String(a.due).localeCompare(String(b.due))), ...M.soon.sort((a,b)=>String(a.due).localeCompare(String(b.due)))].slice(0,7);
+  const items=[...M.od.sort((a,b)=>String(a.due).localeCompare(String(b.due))), ...M.soon.sort((a,b)=>String(a.due).localeCompare(String(b.due)))].filter(x=>!askMineHas(x.kind, x.id)).slice(0,7);
   let att=`<section class="ov-card"><header><h2>${esc(ht('att'))}</h2>${hasAnyAccess()&&myBoards().length?`<button class="linkbtn" data-action="nav" data-nav="mine" type="button">${esc(ht('attAll'))}</button>`:''}</header>`;
-  if(!items.length) att+=`<div class="ov-empty"><b>${esc(ht('attEmpty'))}</b><span>${esc(ht('attEmptyHint'))}</span></div>`;
+  const askH=askHomeHTML(); att+=askH;
+  if(!items.length){ if(!askH) att+=`<div class="ov-empty"><b>${esc(ht('attEmpty'))}</b><span>${esc(ht('attEmptyHint'))}</span></div>`; }
   else att+=`<ul class="ov-list">${items.map(x=>`<li><button class="ov-it ${x.od?'od':''}" data-action="${x.kind==='ox'?'ox-open':'open'}" data-id="${esc(x.id)}" type="button"><i class="mk"></i><span class="tx"><b>${esc(x.title)}</b><span>${esc(x.where)}</span></span><span class="due">${esc(ovDueLabel(x))}</span></button></li>`).join('')}</ul>`;
   att+=`</section>`;
   const mb=myBoards();
@@ -4809,6 +4849,7 @@ function oxApply(p, list){
   return list.filter(r=>{
     if(f.od && !(oxOverdue(r) || oxLow(r))) return false;
     if(f.hide && oxClosed(r)) return false;
+    if(f.ask && !askOpen('ox', r)) return false;
     for(const [k,v] of Object.entries(f.sel)){ if(!v) continue; if(k==='owners'){ if(!(r.ownerEmails||[]).includes(v)) return false; } else if(String(r[k]||'')!==v) return false; }
     if(q && !oxText(p, r).includes(q)) return false;
     return true;
@@ -4864,6 +4905,7 @@ function oxMainHTML(){
   if(ownersAll.length) h+=`<select data-action="ox-sel" data-k="owners" id="oxf-owners"><option value="">${esc(ot('owner'))}: ${esc(ot('all'))}</option>${ownersAll.map(e=>`<option value="${esc(e)}" ${f.sel.owners===e?'selected':''}>${esc(personName(e))}</option>`).join('')}</select>`;
   if(p.due || p.id==='inventory') h+=`<label class="toggle"><input type="checkbox" id="oxf-od" data-action="ox-flag" data-k="od" ${f.od?'checked':''}>${esc(p.id==='inventory'?ot('lowStock'):ot('onlyOverdue'))}</label>`;
   if(p.closed.length) h+=`<label class="toggle"><input type="checkbox" id="oxf-hide" data-action="ox-flag" data-k="hide" ${f.hide?'checked':''}>${esc(ot('hideClosed'))}</label>`;
+  h+=askToggleHTML(all, f);
   h+=`<span class="spacer"></span><span class="count" id="oxcount"></span></div><div id="oxbody"></div>`;
   return h;
 }
@@ -4897,7 +4939,7 @@ function oxNest(p, list){
 function oxLinks(v){ return String(v||'').split(/\s+/).map(x=>x.trim()).filter(x=>/^https?:\/\//i.test(x)); }
 function oxTable(p, list){
   let h=`<div class="tscroll"><table class="ttable oxt"><thead><tr>${p.cols.map(k=>`<th>${esc(oxColLabel(p,k))}</th>`).join('')}</tr></thead><tbody>`;
-  for(const [r,dp] of oxNest(p, list)){ h+=`<tr class="task ${oxClosed(r)?'done':''} ${oxOverdue(r)?'late':''} ${dp?'child':''} ${dp>1?'d2':''}" data-action="ox-open" data-id="${esc(r.id)}">${p.cols.map(k=>`<td class="${k==='title'?'title':''}">${k==='title'?`<div class="t">${esc(r.title||'…')}${attCount(r)}</div>${r.page==='meeting'&&r.meetingTitle?`<div class="meta"><span>${esc(r.meetingTitle)}${r.meetingDate?' · '+esc(fmtDate(r.meetingDate)):''}</span></div>`:''}${oxOverdue(r)&&r.delayReason?`<div class="meta"><span class="muted">${esc(ot('overdue'))}: ${esc(String(r.delayReason).slice(0,90))}</span></div>`:''}`:oxCell(p,r,k)}</td>`).join('')}</tr>`; }
+  for(const [r,dp] of oxNest(p, list)){ h+=`<tr class="task ${oxClosed(r)?'done':''} ${oxOverdue(r)?'late':''} ${dp?'child':''} ${dp>1?'d2':''}" data-action="ox-open" data-id="${esc(r.id)}">${p.cols.map(k=>`<td class="${k==='title'?'title':''}">${k==='title'?`<div class="t">${esc(r.title||'…')}${attCount(r)}${askTag('ox', r)}</div>${r.page==='meeting'&&r.meetingTitle?`<div class="meta"><span>${esc(r.meetingTitle)}${r.meetingDate?' · '+esc(fmtDate(r.meetingDate)):''}</span></div>`:''}${oxOverdue(r)&&r.delayReason?`<div class="meta"><span class="muted">${esc(ot('overdue'))}: ${esc(String(r.delayReason).slice(0,90))}</span></div>`:''}`:oxCell(p,r,k)}</td>`).join('')}</tr>`; }
   return h+`</tbody></table></div>`;
 }
 function oxDashHTML(p, list){
@@ -4952,7 +4994,7 @@ function emSummaryHTML(p, list){
   const srt=[...list].sort((a,b)=>{ const x=ord(a), y=ord(b); return (x[0]-y[0]) || (x[1]-y[1]) || String(a.code||'').localeCompare(String(b.code||'')); });
   if(srt.length){ let t=`<div class="tscroll"><table class="ttable oxt"><thead><tr>${['code','title','status','impact','freq','dept','owners','due'].map(k=>`<th>${esc(oxColLabel(p,k))}</th>`).join('')}</tr></thead><tbody>`; let cur=null;
     for(const r of srt){ if(r.cls!==cur){ cur=r.cls; t+=`<tr class="clsrow"><td class="clsh" colspan="8">${esc(optL(EM_CLS[cur])||emt('none'))}</td></tr>`; }
-      t+=`<tr class="task ${oxClosed(r)?'done':''} ${oxOverdue(r)?'late':''}" data-action="ox-open" data-id="${esc(r.id)}">${['code','title','status','impact','freq','dept','owners','due'].map(k=>`<td class="${k==='title'?'title':''}">${k==='title'?`<div class="t">${esc(r.title||'…')}${attCount(r)}</div>`:oxCell(p,r,k)}</td>`).join('')}</tr>`; }
+      t+=`<tr class="task ${oxClosed(r)?'done':''} ${oxOverdue(r)?'late':''}" data-action="ox-open" data-id="${esc(r.id)}">${['code','title','status','impact','freq','dept','owners','due'].map(k=>`<td class="${k==='title'?'title':''}">${k==='title'?`<div class="t">${esc(r.title||'…')}${attCount(r)}${askTag('ox', r)}</div>`:oxCell(p,r,k)}</td>`).join('')}</tr>`; }
     h+=`<section><h2>${esc(emt('sorted'))}</h2>${t}</tbody></table></div></section>`; }
   return h+`</div>`;
 }
@@ -5011,6 +5053,7 @@ function oxRenderDrawer(){
   const x=D.draft, p=oxPage(x.page), canAll=oxCanManage(p.id), ownKeys = (!canAll && D.mode==='new' && p.publicCreate) ? (p.createKeys||[]) : (!canAll && D.mode==='edit' && isOxOwner(S.ox.get(D.id)||x) && (!p.ownerEditSt || p.ownerEditSt.includes((S.ox.get(D.id)||x).status))) ? p.ownerKeys : [];
   const ro=!canAll && !ownKeys.length;
   let h=`<div class="scrim" data-action="ox-close"></div><aside class="drawer oxdrawer" role="dialog" aria-modal="true"><div class="dh"><span class="bname">${esc(optL(p.name))}${x.code?' · '+esc(x.code):''}</span><button class="iconbtn" data-action="ox-close" type="button" aria-label="${esc(ot('close'))}">✕</button></div><div class="db">`;
+  if(D.mode==='edit') h+=askBoxHTML('ox', D.id);
   if(ownKeys.length) h+=`<div class="callout small"><span class="dot"></span><span>${esc(p.id==='dreq'? drt('note') : p.publicCreate? ot('creatorNote') : ot('ownerOnly'))}</span></div>`;
   if(ro) h+=`<div class="callout small"><span class="dot"></span><span>${esc(ot('readOnly'))}</span></div>`;
   if(D.err) h+=`<div class="err">${esc(D.err)}</div>`;
@@ -5020,10 +5063,11 @@ function oxRenderDrawer(){
   if(p.nest && D.mode==='edit'){ const kids=oxRows(p.id).filter(r=>r.parent===D.id); if(kids.length) h+=`<div class="dsec"><h3>${esc(ot('children'))}</h3><ul class="oxkids">${kids.map(r=>`<li><button type="button" data-action="ox-open" data-id="${esc(r.id)}"><span class="c num">${esc(r.code||'')}</span><span class="t">${esc(r.title||'…')}</span>${oxCell(p,r,'status')}</button></li>`).join('')}</ul></div>`; }
   if(p.id==='inventory' && D.mode==='edit'){ const iss=oxRows('wissue').filter(r=>r.itemId===D.id); if(iss.length) h+=`<div class="dsec"><h3>${esc(ot('itemIssues'))}</h3>${oxTable(oxPage('wissue'), iss)}</div>`; }
   if(x.adjusted) h+=`<p class="muted small">${esc(ot('adjusted')(x.qtyAff, x.adjustedAt? fmtDate(x.adjustedAt.slice(0,10)) : ''))}</p>`;
-  if(D.mode==='edit'){ const hs=(x.history||[]).slice().reverse().slice(0,25); if(hs.length) h+=`<div class="dsec"><h3>${esc(ot('history'))}</h3><ul class="hist">${hs.map(e=>`<li><span class="w">${esc(fmtDateTime(e.at))}</span><span>${esc(e.name||personName(e.email||''))} · ${esc(e.what==='created'?ot('created'):ot('changed')(e.fields.map(k=>{ const f=oxF(p,k); return f? optL(f.label):k; }).join('، ')))}</span></li>`).join('')}</ul></div>`; }
+  if(D.mode==='edit'){ const hs=(x.history||[]).slice().reverse().slice(0,25); if(hs.length) h+=`<div class="dsec"><h3>${esc(ot('history'))}</h3><ul class="hist">${hs.map(e=>`<li><span class="w">${esc(fmtDateTime(e.at))}</span><span>${esc(e.name||personName(e.email||''))} · ${esc(e.what==='created'?ot('created'):ot('changed')(e.fields.filter(k=>k!=='id').map(k=>{ const f=oxF(p,k); return f? optL(f.label):k; }).join('، ')))}</span></li>`).join('')}</ul></div>`; }
   h+=`</div><div class="dfoot">`;
   if(!ro) h+=`<button class="btn primary" data-action="ox-save" type="button">${esc(D.mode==='new'?ot('create'):ot('save'))}</button>`;
   h+=`<button class="btn" data-action="ox-close" type="button">${esc(ro?ot('close'):ot('cancel'))}</button><span class="grow"></span>`;
+  if(D.mode==='edit') h+=askBtnHTML('ox', D.id);
   if(D.mode==='edit' && canAll) h+= D.confirm ? `<span class="confirm"><span>${esc(ot('delAsk'))}</span><button class="btn danger" data-action="ox-delyes" type="button">${esc(ot('yesDel'))}</button></span>` : `<button class="btn" data-action="ox-delask" type="button">${esc(ot('del'))}</button>`;
   h+=`</div></aside>`;
   host.innerHTML=h;
@@ -5051,7 +5095,9 @@ async function oxSave(){
   if(p.id==='inventory' && prev) rec.openIssues=prev.openIssues||0;
   // someone who does not manage the tracker changes only what the access rule lets them change: every other field goes back as stored
   if(prev && !oxCanManage(p.id)){ const keep=new Set([...p.ownerKeys, 'attach', ...(p.id==='dreq'? ['status'] : ['pendDept','pendWhy','doneAt'])]); for(const k of Object.keys({...rec, ...prev})){ if(k==='id' || keep.has(k)) continue; if(prev[k]===undefined) delete rec[k]; else rec[k]=JSON.parse(JSON.stringify(prev[k])); } }
-  const fields = prev ? Object.keys({...rec, ...prev}).filter(k=>!['history','updatedAt','updatedBy','updatedByEmail','doneAt','openIssues','adjusted','adjustedAt'].includes(k) && JSON.stringify(rec[k]??null)!==JSON.stringify(prev[k]??null)) : [];
+  // a request for an update is set and withdrawn by its own button, never by this save
+  if(prev){ if(prev.ask===undefined) delete rec.ask; else rec.ask=prev.ask; }
+  const fields = prev ? Object.keys({...rec, ...prev}).filter(k=>!['id','history','updatedAt','updatedBy','updatedByEmail','doneAt','openIssues','adjusted','adjustedAt'].includes(k) && JSON.stringify(rec[k]??null)!==JSON.stringify(prev[k]??null)) : [];
   if(prev && !fields.length && rec.doneAt===prev.doneAt){ S.oxDrawer=null; oxRenderDrawer(); return; }
   rec.updatedAt=now; rec.updatedBy=S.me.id||null; rec.updatedByEmail=myMail();
   if(!prev && !oxCanManage(p.id)){ rec.status=(oxF(p,'status')||{}).def||'open'; if(p.id==='wissue') rec.adjust=false; }
@@ -6258,6 +6304,7 @@ async function coSave(rec){
   const db=S.db, p=rec.page; if(!db || !CO_KEYS[p]) return null;
   const now=new Date().toISOString(), id=rec.id || db.collection('co').doc().id, prev=S.co.get(id)||null, out={page:p};
   for(const k of CO_KEYS[p]){ const v=rec[k]; if(v===undefined || v===null || v==='' || (Array.isArray(v) && !v.length)) continue; out[k]= typeof v==='string'? v.trim() : v; }
+  if(prev && prev.ask && lc(prev.ask.byEmail)===myMail()) out.ask=prev.ask;   // a request for an update ends when someone other than its requester saves the item
   out.createdAt=prev? (prev.createdAt||now) : now; out.createdByEmail=prev? (prev.createdByEmail||myMail()) : myMail(); out.createdBy=prev? (prev.createdBy||'') : (myName()||''); out.updatedAt=now; out.updatedByEmail=myMail(); out.updatedBy=myName()||'';
   try{ await db.collection('co').doc(id).set(out); }catch(e){ console.warn('co', e); toast(t('saveFail'), true); return null; }
   S.co.set(id, {...out, id}); coTouch(); return id;
@@ -6303,7 +6350,7 @@ const coBi=(v)=>{ const x=esc(String(v??'')); return '<bdi>'+(L()==='ar'? x.repl
 const coAchOf=(y)=> coList('ach').filter(r=> String(r.date||'').slice(0,4)===String(y)).sort((a,b)=> String(b.date||'').localeCompare(String(a.date||'')) || coTx(a,'t').localeCompare(coTx(b,'t'), L()));
 function coAchCard(r){
   const m=coTx(r,'m'), imp=coTx(r,'i');
-  return `<article class="ach-card co-card ${r.st==='ok'?'':'draft'}" data-action="co-open" data-id="${esc(r.id)}" tabindex="0" role="button">${m? `<div class="co-m num"><bdi>${esc(m)}</bdi></div>` : ''}<div class="t">${coBi(coTx(r,'t'))}</div>${imp? `<div class="imp">${esc(imp)}</div>` : ''}<div class="dep"><span>${r.date? esc(fmtDate(r.date)) : ''}</span>${r.hi? coTag('hi', cot('hiTag')) : ''}${r.st==='ok'? '' : coTag('draft', cot('draftTag'))}</div></article>`;
+  return `<article class="ach-card co-card ${r.st==='ok'?'':'draft'}" data-action="co-open" data-id="${esc(r.id)}" tabindex="0" role="button">${m? `<div class="co-m num"><bdi>${esc(m)}</bdi></div>` : ''}<div class="t">${coBi(coTx(r,'t'))}</div>${imp? `<div class="imp">${esc(imp)}</div>` : ''}<div class="dep"><span>${r.date? esc(fmtDate(r.date)) : ''}</span>${r.hi? coTag('hi', cot('hiTag')) : ''}${r.st==='ok'? '' : coTag('draft', cot('draftTag'))}${askTag('co', r)}</div></article>`;
 }
 function coAchHTML(){
   const U=S.coUI, y=coY(), all=coAchOf(y), ok=all.filter(r=>r.st==='ok').length, depts=coAllDepts().filter(d=> all.some(r=>r.dept===d));
@@ -6358,7 +6405,7 @@ function coJzHTML(){
   if(!list.length) return h+`<div class="empty"><b>${esc(cot('jNoneOpen'))}</b></div>`;
   const jd=(r)=> coOpt(CO_JD, r.jdept||'other'), lvl=(r)=> `<span class="co-lvl l${coLvl(r)}"><i></i><i></i><i></i></span><small>${esc(coOpt(CO_LVL, coLvl(r)))}</small>`;
   const who=(r)=> U.jv==='who'? `<td data-l="${esc(cot('cMarn'))}">${esc(deptName(r.dept)||'')}</td>` : U.jv==='dept'? `<td data-l="${esc(cot('cJahez'))}">${esc(jd(r))}</td>` : `<td data-l="${esc(cot('cBoth'))}">${esc(jd(r))}<small>${esc(deptName(r.dept)||'')}</small></td>`;
-  const row=(r)=>{ const a=coJzAge(r), op=coJzOpen(r); return `<tr class="task ${op?'':'closed'}" data-action="co-open" data-id="${esc(r.id)}" tabindex="0"><td class="title"><div class="t">${coBi(r.title||'')}${r.draft? ' '+coTag('draft', cot('draftTag')) : ''}</div>${r.next? `<small>${esc(cot('cNext'))}: ${esc(r.next)}</small>` : ''}</td>${who(r)}<td class="num" data-l="${esc(cot('cAge'))}">${a===null? '·' : `<b class="co-age ${op && a>60?'a3':op && a>30?'a2':''}">${a}</b>`}${r.asked? `<small>${esc(cot('cSince')(fmtDate(r.asked)))}</small>` : ''}</td><td class="num" data-l="${esc(cot('cNeed'))}">${r.need? `<span class="${coJzLate(r)?'co-late':''}">${esc(fmtDate(r.need))}</span>` : '·'}</td><td data-l="${esc(cot('cLvl'))}">${lvl(r)}</td><td data-l="${esc(cot('cSt'))}">${coJstHTML(r)}</td></tr>`; };
+  const row=(r)=>{ const a=coJzAge(r), op=coJzOpen(r); return `<tr class="task ${op?'':'closed'}" data-action="co-open" data-id="${esc(r.id)}" tabindex="0"><td class="title"><div class="t">${coBi(r.title||'')}${r.draft? ' '+coTag('draft', cot('draftTag')) : ''}${askTag('co', r)}</div>${r.next? `<small>${esc(cot('cNext'))}: ${esc(r.next)}</small>` : ''}</td>${who(r)}<td class="num" data-l="${esc(cot('cAge'))}">${a===null? '·' : `<b class="co-age ${op && a>60?'a3':op && a>30?'a2':''}">${a}</b>`}${r.asked? `<small>${esc(cot('cSince')(fmtDate(r.asked)))}</small>` : ''}</td><td class="num" data-l="${esc(cot('cNeed'))}">${r.need? `<span class="${coJzLate(r)?'co-late':''}">${esc(fmtDate(r.need))}</span>` : '·'}</td><td data-l="${esc(cot('cLvl'))}">${lvl(r)}</td><td data-l="${esc(cot('cSt'))}">${coJstHTML(r)}</td></tr>`; };
   const head=`<thead><tr><th>${esc(cot('cItem'))}</th><th>${esc(cot(U.jv==='who'? 'cMarn' : U.jv==='dept'? 'cJahez' : 'cBoth'))}</th><th>${esc(cot('cAge'))}</th><th>${esc(cot('cNeed'))}</th><th>${esc(cot('cLvl'))}</th><th>${esc(cot('cSt'))}</th></tr></thead>`;
   h+=`<div class="tscroll"><table class="ttable co-jt">${head}<tbody>${coJzGroups(list, U.jv).map(g=>{ const og=g[1].filter(coJzOpen), mx=Math.max(0, ...og.map(r=>coJzAge(r)||0)); return (g[0]? `<tr class="group"><td colspan="6">${esc(g[0])} <span class="num muted">${g[1].length}${og.length && mx? ' · '+esc(cot('oldest')(mx)) : ''}</span></td></tr>` : '')+g[1].map(row).join(''); }).join('')}</tbody></table></div>`;
   return h;
@@ -6368,7 +6415,7 @@ function coJzHTML(){
 const coRoadM=(r)=> (r.st==='live' && /^\d{4}-\d{2}/.test(String(r.rel||'')))? String(r.rel).slice(0,7) : (/^\d{4}-\d{2}$/.test(String(r.eta||''))? r.eta : '');
 const coUpcoming=()=> coList('road').map(r=>({r, m:coRoadM(r)})).filter(o=> o.m && o.r.st!=='live' && o.m>=todayISO().slice(0,7)).sort((a,b)=> a.m.localeCompare(b.m) || coTx(a.r,'t').localeCompare(coTx(b.r,'t'), L()));
 const coFt=(r)=> `<button type="button" class="co-ft s-${esc(r.st||'plan')}" data-action="co-open" data-id="${esc(r.id)}" title="${esc(coTx(r,'t')+' · '+coOpt(CO_RST, r.st||'plan'))}"><span>${coBi(coTx(r,'t'))}</span>${r.draft? `<i class="q">${L()==='ar'?'؟':'?'}</i>` : ''}</button>`;
-const coVf=(r)=>{ const v=coTx(r,'v'), p=coTx(r,'p'), st=r.st||'plan'; return `<article class="co-vf s-${esc(st)}" data-action="co-open" data-id="${esc(r.id)}" tabindex="0" role="button"><div class="hd"><div class="t">${coBi(coTx(r,'t'))}</div><span class="co-ft s-${esc(st)} demo"><span>${esc(coOpt(CO_RST, st))}</span></span>${r.draft? coTag('draft', cot('draftTag')) : ''}</div><div class="meta">${coBi(coOpt(CO_PROD, r.prod||'other'))}${r.who? ` · ${esc(cot('vWho'))}: <bdi>${esc(r.who)}</bdi>` : ''}</div>${(v||p)? `<div class="vp">${v? `<div><span>${esc(cot('vValue'))}</span><p>${esc(v)}</p></div>` : ''}${p? `<div><span>${esc(cot('vProblem'))}</span><p>${esc(p)}</p></div>` : ''}</div>` : ''}</article>`; };
+const coVf=(r)=>{ const v=coTx(r,'v'), p=coTx(r,'p'), st=r.st||'plan'; return `<article class="co-vf s-${esc(st)}" data-action="co-open" data-id="${esc(r.id)}" tabindex="0" role="button"><div class="hd"><div class="t">${coBi(coTx(r,'t'))}</div><span class="co-ft s-${esc(st)} demo"><span>${esc(coOpt(CO_RST, st))}</span></span>${r.draft? coTag('draft', cot('draftTag')) : ''}${askTag('co', r)}</div><div class="meta">${coBi(coOpt(CO_PROD, r.prod||'other'))}${r.who? ` · ${esc(cot('vWho'))}: <bdi>${esc(r.who)}</bdi>` : ''}</div>${(v||p)? `<div class="vp">${v? `<div><span>${esc(cot('vValue'))}</span><p>${esc(v)}</p></div>` : ''}${p? `<div><span>${esc(cot('vProblem'))}</span><p>${esc(p)}</p></div>` : ''}</div>` : ''}</article>`; };
 function coRoadLine(){
   const U=S.coUI, now=todayISO().slice(0,7), placed=coList('road').map(r=>({r, m:coRoadM(r)})), byName=(a,b)=> coTx(a.r,'t').localeCompare(coTx(b.r,'t'), L());
   const dated=placed.filter(o=>o.m).sort((a,b)=> a.m.localeCompare(b.m) || byName(a,b)), none=placed.filter(o=>!o.m).sort(byName), from=coYmShift(now, -3), old=dated.filter(o=>o.m<from), show= U.rpast? dated : dated.filter(o=>o.m>=from);
@@ -6474,7 +6521,7 @@ function coDlg(){
   if(!D){ if(host) host.innerHTML=''; return; }
   if(!host){ host=document.createElement('div'); host.id='cohost'; document.getElementById('app').appendChild(host); }
   const can= D.id? coCanEditRec(S.co.get(D.id)||D.draft) : coCanAdd(D.page);
-  if(D.mode==='view'){ host.innerHTML=`<div class="onb-ov" data-action="co-ov"><div class="onb-dlg co-dlg" role="dialog" aria-modal="true" aria-labelledby="co-h">${coViewHTML(D)}<div class="onb-acts">${can? `<button type="button" class="btn primary" data-action="co-edit">${esc(cot('edit'))}</button>` : ''}<button type="button" class="btn" data-action="co-cancel">${esc(cot('close'))}</button></div></div></div>`; return; }
+  if(D.mode==='view'){ host.innerHTML=`<div class="onb-ov" data-action="co-ov"><div class="onb-dlg co-dlg" role="dialog" aria-modal="true" aria-labelledby="co-h">${D.id? askBoxHTML('co', D.id) : ''}${coViewHTML(D)}<div class="onb-acts">${can? `<button type="button" class="btn primary" data-action="co-edit">${esc(cot('edit'))}</button>` : ''}<button type="button" class="btn" data-action="co-cancel">${esc(cot('close'))}</button><span class="sp"></span>${D.id? askBtnHTML('co', D.id) : ''}</div></div></div>`; return; }
   const title= D.id? cot('edit') : cot(D.page==='ach'? 'newAch' : D.page==='jz'? 'newJz' : 'newRoad').replace(/^\+\s*/, '');
   host.innerHTML=`<div class="onb-ov" data-action="co-ov"><div class="onb-dlg co-dlg" role="dialog" aria-modal="true" aria-labelledby="co-h"><h3 id="co-h">${esc(title)}</h3><div class="fgrid">${CO_FORM[D.page].map(f=>coFieldHTML(f, D.draft, D.bad)).join('')}</div>${D.bad.length? `<p class="co-err" role="alert">${esc(cot('need'))}</p>` : ''}<div class="onb-acts"><button type="button" class="btn primary" data-action="co-save">${esc(cot('save'))}</button><button type="button" class="btn" data-action="co-cancel">${esc(cot('cancel'))}</button><span class="sp"></span>${D.id && can? `<button type="button" class="btn${D.confirm?' primary':''}" data-action="co-del">${esc(cot(D.confirm?'delAsk':'del'))}</button>` : ''}</div></div></div>`;
 }
@@ -6605,6 +6652,149 @@ document.addEventListener('keydown', (ev)=>{
   if(ev.key==='Escape'){ if(U.sdlg){ U.sdlg=null; coSDlg(); } else if(U.dlg){ U.dlg=null; coDlg(); } }
   else if((ev.key==='Enter' || ev.key===' ') && ev.target && ev.target.dataset && ev.target.dataset.action==='co-open' && ev.target.tagName!=='BUTTON'){ ev.preventDefault(); coOpenDlg(ev.target.dataset.id); }
   else if(ev.key==='Enter' && ev.target && ev.target.dataset && ev.target.dataset.sf){ ev.preventDefault(); const b=document.querySelector('#cohost2 [data-action="co-ssave"]'); if(b) b.click(); }
+});
+
+/* ---------- Ask for an update (14 December 2026) ----------
+   A call to action on a task or a company item: whoever follows it asks the person responsible to update it.
+   The request is one small field on the record, "ask": {at, by, byEmail, n, first}. It shows as a badge on the item,
+   as a box inside it, on the home page and on "My tasks" of the person asked, and it ends with their update:
+     trackers (ox)      the owner saves a change, or anyone changes an owner field (read from the row's history);
+                        the field itself stays, because an owner may not change it (access rule)
+     department tasks   the owner changes the task or posts an update: that save removes the field (saveTask)
+     company items      someone other than the requester saves the item: that save drops the field (coSave)
+   Who may ask: the managers of a tracker; the members of a department for its tasks; whoever edits a company item.
+   No access rule changes: each of these people may already write the record. Nothing is emailed. */
+const AK_T={
+ ar:{ ask:'اطلب تحديثًا', askTip:'يظهر الطلب للمسؤول على البند وفي صفحة «مهامي»', again:'ذكّر مرة أخرى', off:'سحب الطلب', tag:'مطلوب تحديث', tagMe:'مطلوب منك تحديث',
+  asked:(w)=>`طُلب التحديث من ${w}. يظهر الطلب في صفحة «مهامي».`, askedAgain:(w)=>`ذُكّر ${w} مرة أخرى.`, withdrawn:'سُحب طلب التحديث.',
+  meT:'مطلوب منك تحديث', by:(n, when)=>`بطلب من ${n} · ${when}`, times:(n)=>`عدد مرات الطلب: ${n}`,
+  hOx:'حدّث الحالة أو نسبة الإنجاز أو اكتب آخر المستجدات، ثم احفظ.', hTask:'غيّر الحالة، أو اكتب تحديثًا في خانة التحديثات أسفل المهمة.', hCo:'اضغط «تعديل»، حدّث البند، ثم احفظ.',
+  write:'اكتب تحديثًا', waitT:(w)=>`بانتظار تحديث من ${w}`, noOwner:'أضف مسؤولًا أولًا ليُطلب منه التحديث', onlyMe:'أنت المسؤول الوحيد عن هذا البند',
+  mineT:'مطلوب منك تحديث', mineS:'يزول الطلب عند حفظ تحديثك.', sentT:'طلباتك بانتظار التحديث', sentS:'لم يحدّثها أصحابها بعد.',
+  go:'حدّث الآن', open:'فتح', from:(w)=>`من ${w}`, onlyAsk:'المطلوب تحديثها فقط',
+  noMgr:(d)=>`لم يُعيَّن مدير لإدارة «${d}» في صفحة الصلاحيات. لن يظهر الطلب إلا لمن يحرّر كل الإدارات.` },
+ en:{ ask:'Ask for an update', askTip:'The owner sees the request on the item and on My tasks', again:'Remind again', off:'Withdraw the request', tag:'Update requested', tagMe:'Update requested from you',
+  asked:(w)=>`Update requested from ${w}. It shows on the My tasks page.`, askedAgain:(w)=>`${w} was reminded again.`, withdrawn:'The request was withdrawn.',
+  meT:'An update is requested from you', by:(n, when)=>`Asked by ${n} · ${when}`, times:(n)=>`Times asked: ${n}`,
+  hOx:'Update the status or the progress, or write the latest update, then save.', hTask:'Change the status, or post an update in the updates box below.', hCo:'Press "Edit", update the item, then save.',
+  write:'Write an update', waitT:(w)=>`Waiting for an update from ${w}`, noOwner:'Add an owner first, so there is someone to ask', onlyMe:'You are the only owner of this item',
+  mineT:'Updates requested from you', mineS:'A request goes away when you save your update.', sentT:'Your requests still waiting', sentS:'Their owners have not updated them yet.',
+  go:'Update now', open:'Open', from:(w)=>`from ${w}`, onlyAsk:'Update requested only',
+  noMgr:(d)=>`No manager is set for ${d} on the access page. The request shows only to the people who edit every department.` }
+};
+const akt=(k)=> AK_T[L()][k] ?? AK_T.en[k] ?? k;
+const AK_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.5v3a1 1 0 0 0 1 1H7l7.5 4V5.5L7 9.5H4.5a1 1 0 0 0-1 1z"/><path d="M18 9.2a4.2 4.2 0 0 1 0 5.6"/><path d="M8 14.5V18a1.6 1.6 0 0 0 3.2 0v-1.8"/></svg>';
+
+/* ----- the record, who is asked, who may ask ----- */
+function askRec(kind, id){ return (kind==='ox'? S.ox : kind==='task'? S.tasks : S.co).get(id) || null; }
+function askCoDept(r){ return r.page==='road'? 'technology' : (r.dept||''); }
+function askClosed(kind, r){ return kind==='ox'? (!oxPage(r.page) || oxClosed(r)) : kind==='task'? r.status==='done' : (r.page==='jz' && !coJzOpen(r)); }
+// trackers: answered once an owner saved a change after the request, or anyone changed one of the owner fields
+function askAnswered(kind, r){
+  if(kind!=='ox') return false;
+  const a=r.ask, own=(r.ownerEmails||[]).map(lc), p=oxPage(r.page), keys=p? p.ownerKeys : [];
+  return (r.history||[]).some(h=>{ if(!(String(h.at||'')>String(a.at)) || h.what==='created' || !Array.isArray(h.fields)) return false; const f=h.fields.filter(k=>k!=='id'); return f.length>0 && (own.includes(lc(h.email)) || !keys.length || f.some(k=>keys.includes(k))); });
+}
+function askOpen(kind, r){ return !!(r && r.ask && r.ask.at) && !askClosed(kind, r) && !askAnswered(kind, r); }
+function askWho(kind, r){ const j= L()==='ar'? '، ' : ', '; return kind==='ox'? (r.owners||[]).map(o=> o.name || personName(o.email)).join(j) : kind==='task'? ownerNames(r).join(j) : deptName(askCoDept(r)); }
+function askHasTarget(kind, r){
+  if(kind==='ox') return (r.ownerEmails||[]).some(e=> lc(e)!==myMail());
+  if(kind==='task'){ const nm=lc(myName()); return ownerList(r).some(o=> !(o.id && o.id===S.me.id) && !(nm && lc(o.name)===nm)); }
+  return !!askCoDept(r);
+}
+function askCan(kind, r){
+  if(!r || askClosed(kind, r)) return false;
+  if(kind==='ox') return oxCanManage(r.page) && oxPage(r.page).fields.some(f=>f.type==='people');
+  if(kind==='task') return canWrite() && !r.locked && !isAch(r.board) && canSee(r.board);
+  return coCanEditRec(r);
+}
+function askForMe(kind, r){
+  if(!askOpen(kind, r) || lc(r.ask.byEmail)===myMail()) return false;
+  if(kind==='ox') return (r.ownerEmails||[]).map(lc).includes(myMail());
+  if(kind==='task') return isMine(r);
+  const d=askCoDept(r); return (S.coDepts||[]).includes(d) || (S.myLeads||[]).includes(d);
+}
+function askCoHasMgr(d){ const a=S.access||{}; return Object.values(a.coDepts||{}).some(l=> Array.isArray(l) && l.includes(d)) || (((a.leads||{})[d])||[]).length>0; }
+function askItems(pred){
+  const out=[];
+  for(const r of S.ox.values()){ const p=oxPage(r.page); if(p && pred('ox', r)) out.push({kind:'ox', id:r.id, title:(r.code? r.code+' · ' : '')+(r.title||'…'), where:optL(p.name), ask:r.ask, who:askWho('ox', r)}); }
+  for(const x of S.tasks.values()){ if(!x.locked && !isAch(x.board) && pred('task', x)) out.push({kind:'task', id:x.id, title:titleOf(x), where:boardName(x.board), ask:x.ask, who:askWho('task', x)}); }
+  if(coCanRead()) for(const r of S.co.values()){ if(coSees(r) && pred('co', r)) out.push({kind:'co', id:r.id, title: r.page==='jz'? (r.title||'…') : (coTx(r,'t')||'…'), where:cot('p_'+r.page), ask:r.ask, who:askWho('co', r)}); }
+  return out.sort((a,b)=> String(a.ask.at).localeCompare(String(b.ask.at)));
+}
+function askMine(){ return askItems(askForMe); }
+function askSent(){ return askItems((k, r)=> askOpen(k, r) && lc(r.ask.byEmail)===myMail()); }
+function askMineHas(kind, id){ const r=askRec(kind==='ox'? 'ox' : 'task', id); return !!r && askForMe(kind==='ox'? 'ox' : 'task', r); }
+
+/* ----- asking, reminding, withdrawing ----- */
+async function askSet(kind, id, on){
+  const r=askRec(kind, id); if(!r) return false;
+  const was=askOpen(kind, r), prev=r.ask||{};
+  if(on && (!askCan(kind, r) || !askHasTarget(kind, r))) return false;
+  if(!on && !(askCan(kind, r) || lc(prev.byEmail)===myMail())) return false;
+  const now=new Date().toISOString();
+  const ask= on? {at:now, by:myName()||myMail(), byEmail:myMail(), n: was? (Number(prev.n)||1)+1 : 1, first: was? (prev.first||prev.at||now) : now} : null;
+  const write=()=> S.db.collection(kind==='ox'? 'ox' : kind==='task'? 'tasks' : 'co').doc(id).update({ask});
+  try{ if(kind==='task') await queued(id, write); else await write(); }
+  catch(e){ console.warn('ask', e); toast(t('saveFail'), true); askRefresh(); return false; }
+  r.ask=ask;
+  if(kind==='task'){ const raw=rawDocs.get(id); if(raw) raw.ask=ask; if(S.drawer && S.drawer.id===id){ S.drawer.draft.ask=ask; if(S.drawer.base) S.drawer.base.ask=ask; } }
+  if(kind==='ox' && S.oxDrawer && S.oxDrawer.id===id) S.oxDrawer.draft.ask=ask;
+  if(kind==='co' && S.coUI.dlg && S.coUI.dlg.id===id) S.coUI.dlg.draft.ask=ask;
+  toast(on? akt(was? 'askedAgain' : 'asked')(askWho(kind, r)) : akt('withdrawn'));
+  askRefresh(); return true;
+}
+function askRefresh(){
+  const u=$('#f-update'), keep=u? u.value : '';
+  S.mainKey=''; S.coUI.rev=(S.coUI.rev||0)+1; render();
+  if(S.drawer){ renderDrawer(); const u2=$('#f-update'); if(u2 && keep) u2.value=keep; }
+  if(S.oxDrawer) oxRenderDrawer();
+  if(S.coUI.dlg) coDlg();
+}
+function askGo(kind, id){
+  if(kind==='ox'){ oxOpen(id); return; }
+  if(kind==='task'){ openTask(id); return; }
+  const r=S.co.get(id); if(!r) return; nav('co:'+r.page); coOpenDlg(id);
+}
+
+/* ----- what shows ----- */
+function askTag(kind, r){
+  if(!askOpen(kind, r) || (kind==='co' && !coCanEditRec(r))) return '';
+  const me=askForMe(kind, r);
+  return ` <span class="ask-tag ${me?'me':''}" title="${esc(akt('by')(r.ask.by||'', fmtRel(r.ask.at)))}">${esc(akt(me?'tagMe':'tag'))}</span>`;
+}
+function askBoxHTML(kind, id){
+  const r=askRec(kind, id); if(!r || !askOpen(kind, r) || (kind==='co' && !coCanEditRec(r))) return '';
+  const a=r.ask, n=Number(a.n)||1, meta=akt('by')(a.by||'', fmtRel(a.at))+(n>1? ' · '+akt('times')(n) : '');
+  if(askForMe(kind, r)) return `<div class="ask-box me" role="status"><span class="ic">${AK_SVG}</span><div class="tx"><b>${esc(akt('meT'))}</b><span>${esc(meta)}</span><span>${esc(akt(kind==='ox'? 'hOx' : kind==='task'? 'hTask' : 'hCo'))}</span></div>${kind==='task' && canWrite()? `<div class="acts"><button type="button" class="btn primary" data-action="ask-write">${esc(akt('write'))}</button></div>` : ''}</div>`;
+  const can= askCan(kind, r) || lc(a.byEmail)===myMail(), d= kind==='co'? askCoDept(r) : '';
+  const hint= kind==='co' && isAdmin() && S.access && !askCoHasMgr(d)? `<span>${esc(akt('noMgr')(deptName(d)))}</span>` : '';
+  return `<div class="ask-box" role="status"><span class="ic">${AK_SVG}</span><div class="tx"><b>${esc(akt('waitT')(askWho(kind, r)))}</b><span>${esc(meta)}</span>${hint}</div>${can? `<div class="acts"><button type="button" class="btn" data-action="ask-req" data-k="${kind}" data-id="${esc(id)}">${esc(akt('again'))}</button><button type="button" class="linkbtn" data-action="ask-off" data-k="${kind}" data-id="${esc(id)}">${esc(akt('off'))}</button></div>` : ''}</div>`;
+}
+function askBtnHTML(kind, id){
+  const r=askRec(kind, id); if(!r || !askCan(kind, r) || askOpen(kind, r)) return '';
+  const ok=askHasTarget(kind, r), any= kind==='ox'? (r.ownerEmails||[]).length>0 : kind==='task'? ownerNames(r).length>0 : true;
+  return `<button type="button" class="btn ask-btn" data-action="ask-req" data-k="${kind}" data-id="${esc(id)}" ${ok?'':'disabled'} title="${esc(ok? akt('askTip') : akt(any? 'onlyMe' : 'noOwner'))}">${AK_SVG}<span>${esc(akt('ask'))}</span></button>`;
+}
+function askRowHTML(i, me){
+  const n=Number(i.ask.n)||1, sub= i.where+' · '+(me? akt('by')(i.ask.by||'', fmtRel(i.ask.at)) : akt('from')(i.who)+' · '+fmtRel(i.ask.at))+(n>1? ' · '+akt('times')(n) : '');
+  return `<li><button class="ov-it ask ${me?'me':''}" data-action="ask-open" data-k="${i.kind}" data-id="${esc(i.id)}" type="button"><i class="mk"></i><span class="tx"><b>${esc(i.title)}</b><span>${esc(sub)}</span></span><span class="ask-go ${me?'':'quiet'}">${esc(akt(me?'go':'open'))}</span></button></li>`;
+}
+function askMineHTML(){
+  const mine=askMine(), sent=askSent(); if(!mine.length && !sent.length) return '';
+  const card=(list, me)=> `<section class="ov-card ask-card ${me?'me':''}"><header><h2>${esc(akt(me?'mineT':'sentT'))}<b class="num">${list.length}</b></h2><span class="sub">${esc(akt(me?'mineS':'sentS'))}</span></header><ul class="ov-list">${list.map(i=>askRowHTML(i, me)).join('')}</ul></section>`;
+  return `<div class="ask-wrap">${mine.length? card(mine, true) : ''}${sent.length? card(sent, false) : ''}</div>`;
+}
+function askHomeHTML(){ const mine=askMine(); return mine.length? `<ul class="ov-list ask-home">${mine.slice(0,5).map(i=>askRowHTML(i, true)).join('')}</ul>` : ''; }
+function askRailCnt(){ const n=askMine().length; return n? `<span class="cnt ask-cnt" title="${esc(akt('mineT'))}"><b>${n}</b></span>` : ''; }
+function askToggleHTML(all, f){ return (f.ask || all.some(r=>askOpen('ox', r)))? `<label class="toggle"><input type="checkbox" id="oxf-ask" data-action="ox-flag" data-k="ask" ${f.ask?'checked':''}>${esc(akt('onlyAsk'))}</label>` : ''; }
+
+/* ----- events ----- */
+document.addEventListener('click', async (ev)=>{
+  const el=ev.target.closest('[data-action]'); if(!el) return; const a=el.dataset.action;
+  if(a==='ask-req' || a==='ask-off'){ if(el.disabled) return; el.disabled=true; await askSet(el.dataset.k, el.dataset.id, a==='ask-req'); }
+  else if(a==='ask-open'){ askGo(el.dataset.k, el.dataset.id); }
+  else if(a==='ask-write'){ const u=$('#f-update'); if(u){ try{ u.scrollIntoView({block:'center'}); }catch(e){} u.focus(); } }
 });
 
 /* ---------- boot ---------- */
