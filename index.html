@@ -1601,6 +1601,8 @@ svg.fish .more{fill:var(--g5);font-size:12px;font-weight:700}
 .co-log li>span{flex:none;min-width:96px;font-size:12px;color:var(--g5)}
 .co-log small{display:block;font-size:11.5px;color:var(--g5)}
 .co-upd{margin:10px 0 0;font-size:12px}
+.co-pby+.co-upd{margin-top:2px}
+.co-pnote{margin:0 0 14px;padding:9px 12px;border:1px solid var(--g2);border-inline-start:3px solid var(--accent);border-radius:var(--radius);background:var(--surface);font-size:13px;line-height:1.6;color:var(--g6)}
 .co-doors{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
 .co-door{display:flex;align-items:center;gap:12px;min-width:0;padding:12px 14px;border:1px solid var(--g2);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow-1);color:inherit;text-decoration:none}
 .co-door:hover{border-color:var(--g4)}
@@ -6205,17 +6207,17 @@ document.addEventListener('change', async (ev)=>{
 });
 document.addEventListener('keydown', (ev)=>{ if(ev.key==='Escape' && S.mxUI.dlg){ S.mxUI.dlg=null; mxDlg(); } else if(ev.key==='Enter' && ev.target && ev.target.dataset && ev.target.dataset.mxf){ ev.target.blur(); } });
 
-/* ---------- Company pages (13 December 2026) ----------
-   Five pages for the whole company, read by every Marn employee (an account on marn.com). An account on another
-   domain reads them only when it also edits one of them:
+/* ---------- Company pages (13 December 2026; readers and proposals changed on 14 December 2026) ----------
+   Five pages for the whole company, read by the people who were given access to the portal: anyone on a department
+   list or on the managers and leads list, whatever the domain of the account (decision of 14 December 2026):
      ach    achievements by department
      ytd    the year's confirmed achievements, ready to share with the Group (PDF)
      jz     everything pending with the Jahez Group, with its age and escalation level (PDF)
      road   the product roadmap as a timeline
      sales  sales against target: year to date, month to date, what is left (HubSpot figures, corrected by Sales)
    Records of ach, jz and road are documents of the "co" collection (field "page"); sales is one document a year in
-   "cosales". Nothing here is encrypted: the pages are open to all staff by the decision of 13 December 2026.
-   An item marked "to confirm" (a draft) shows only to the people who can edit it; the others see it once it is confirmed.
+   "cosales". Nothing here is encrypted. Any reader may propose an achievement, a Jahez item or a roadmap feature.
+   A draft ("to confirm", which every proposal is) shows only to its proposer and to the people who can edit it.
    This keeps unchecked drafts out of the general view; it is a display rule, the database rules do not hide drafts.
    Who edits: the administrators and the CEO everything; a department's manager (coDepts on the membership record,
    or the lead of a portal department) that department's achievements and Jahez items; Technology the roadmap;
@@ -6240,9 +6242,10 @@ const coOpt=(l, v)=>{ const o=l.find(x=>x[0]===String(v??'')); return o? optL(o[
 const CO_T={
  ar:{ grp:'الشركة', p_ach:'إنجازات الإدارات', p_ytd:'إنجازات العام', p_jz:'المعلّق لدى جاهز', p_road:'خارطة المنتج', p_sales:'المبيعات والمستهدف',
   s_ach:'ما أنجزته كل إدارة. يُدخل الإنجاز مرة واحدة، فيظهر هنا وفي صفحة إنجازات العام.', s_ytd:'الإنجازات المؤكدة منذ بداية العام، جاهزة للمشاركة مع المجموعة.', s_jz:'كل بند ينتظر مجموعة جاهز، بعمره ومستوى تصعيده.', s_road:'الميزات القادمة ومواعيدها، وما تضيفه وما تحله.', s_sales:'منذ بداية العام، منذ بداية الشهر، والمتبقي من المستهدف.',
-  homeT:'صفحات الشركة', homeS:'مفتوحة لكل موظفي مرن', enter:'فتح', loading:'جارٍ التحميل…', loadErr:'تعذّر تحميل بيانات الصفحة. حدّث الصفحة، وإن تكرر فأبلغ رأس المال البشري.',
+  homeT:'صفحات الشركة', homeS:'يقرؤها كل من له صلاحية على البوابة، وله أن يقترح بندًا.', enter:'فتح', loading:'جارٍ التحميل…', loadErr:'تعذّر تحميل بيانات الصفحة. حدّث الصفحة، وإن تكرر فأبلغ رأس المال البشري.',
   newAch:'+ إنجاز جديد', newJz:'+ بند جديد', newRoad:'+ ميزة جديدة', pdf:'تصدير PDF', edit:'تعديل', close:'إغلاق', save:'حفظ', cancel:'إلغاء', del:'حذف', delAsk:'تأكيد الحذف', all:'الكل', prevY:'العام السابق', nextY:'العام التالي',
   need:'أكمل الحقول المطلوبة.', noEdit:'ليست لديك صلاحية التعديل هنا.',
+  propAch:'اقترح إنجازًا', propJz:'اقترح بندًا', propRoad:'اقترح ميزة', propTag:'مقترح', propMine:'مقترحك', propByL:'مقترح من', propSent:(d)=>`أُرسل الاقتراح إلى «${d}» للتأكيد.`, propSaved:'حُفظ اقتراحك.', propNote:'اقتراحك يبقى مسودة لا يراها غيرك وغير مدير الإدارة، حتى يؤكدها المدير.',
   achHero:(y)=>`الإنجازات المسجلة في ${y}`, achOk:(n)=>`مؤكدة: ${n}`, achDraft:(n)=>`للتأكيد: ${n}`, achNone:'لا إنجازات مسجلة لهذا العام بعد.', achNoneF:'لا إنجازات بهذا التصفية.', hiTag:'من أبرز الإنجازات', noShare:'لا يُشارك مع المجموعة',
   ytdTitle:(y)=>`إنجازات مرن ${y}`, ytdAsOf:(d)=>`حتى ${d}`, ytdOnly:'تعرض هذه الصفحة الإنجازات المؤكدة فقط.', ytdWait:(n)=>`بنود بانتظار التأكيد لا تظهر هنا: ${n}.`, ytdGo:'عرض البنود التي تنتظر التأكيد', ytdTotal:'إنجازات مؤكدة', ytdDepts:'إدارات مشاركة', ytdHi:'أبرز الإنجازات', ytdNone:'لا إنجازات مؤكدة لهذا العام بعد.', ytdByDept:'الإنجازات حسب الإدارة', cDept:'الإدارة', cCount:'العدد', cAch:'الإنجاز', cImpact:'الأثر', cWhen:'التاريخ',
   jOpen:'بنود مفتوحة', jAvg:'متوسط العمر (يوم)', jOld:'أقدم من 30 يومًا', jEsc:'مُصعّدة إلى الإدارة التنفيذية أو أعلى', jLate:'تجاوزت موعدها',
@@ -6256,9 +6259,10 @@ const CO_T={
   accRow:'يحرّر صفحات الشركة عن:', accHint:'«التقنية» تحرّر خارطة المنتج، و«المبيعات» تحرّر أرقام المبيعات.' },
  en:{ grp:'Company', p_ach:'Achievements by department', p_ytd:'Year achievements', p_jz:'Pending with Jahez', p_road:'Product roadmap', p_sales:'Sales against target',
   s_ach:'What each department achieved. An achievement is entered once and shows here and on the year page.', s_ytd:'Confirmed achievements since the start of the year, ready to share with the Group.', s_jz:'Every item waiting on the Jahez Group, with its age and escalation level.', s_road:'The features that are coming, when, what they add and what they solve.', s_sales:'Year to date, month to date, and what is left of the target.',
-  homeT:'Company pages', homeS:'Open to all Marn staff', enter:'Open', loading:'Loading…', loadErr:'The page data could not be loaded. Reload the page; if it happens again, tell Human Capital.',
+  homeT:'Company pages', homeS:'Read by everyone with access to the portal; each may propose an item.', enter:'Open', loading:'Loading…', loadErr:'The page data could not be loaded. Reload the page; if it happens again, tell Human Capital.',
   newAch:'+ New achievement', newJz:'+ New item', newRoad:'+ New feature', pdf:'Export PDF', edit:'Edit', close:'Close', save:'Save', cancel:'Cancel', del:'Delete', delAsk:'Confirm delete', all:'All', prevY:'Previous year', nextY:'Next year',
   need:'Fill in the required fields.', noEdit:'You cannot edit here.',
+  propAch:'Propose an achievement', propJz:'Propose an item', propRoad:'Propose a feature', propTag:'Proposed', propMine:'Your proposal', propByL:'Proposed by', propSent:(d)=>`The proposal was sent to ${d} for confirmation.`, propSaved:'Your proposal was saved.', propNote:'Your proposal stays a draft that only you and the department manager see, until the manager confirms it.',
   achHero:(y)=>`Achievements recorded in ${y}`, achOk:(n)=>`confirmed: ${n}`, achDraft:(n)=>`to confirm: ${n}`, achNone:'No achievements recorded for this year yet.', achNoneF:'No achievements match this filter.', hiTag:'A top achievement', noShare:'Not shared with the Group',
   ytdTitle:(y)=>`Marn achievements ${y}`, ytdAsOf:(d)=>`up to ${d}`, ytdOnly:'This page shows confirmed achievements only.', ytdWait:(n)=>`Waiting for confirmation, not shown here: ${n}.`, ytdGo:'Show the items waiting for confirmation', ytdTotal:'Confirmed achievements', ytdDepts:'Departments taking part', ytdHi:'Top achievements', ytdNone:'No confirmed achievements for this year yet.', ytdByDept:'Achievements by department', cDept:'Department', cCount:'Count', cAch:'Achievement', cImpact:'Impact', cWhen:'Date',
   jOpen:'Open items', jAvg:'Average age (days)', jOld:'Older than 30 days', jEsc:'Escalated to executive management or above', jLate:'Past the date needed',
@@ -6275,12 +6279,19 @@ const cot=(k)=> CO_T[L()][k] ?? CO_T.en[k] ?? k;
 S.co=new Map(); S.coSales=new Map(); S.coDepts=[]; S.coUI={year:null, dept:'', st:'', jv:'who', jall:false, rv:'time', rpast:false, rfrom:'', dlg:null, sdlg:null, acc:null, rev:0};
 
 /* ----- who reads, who edits ----- */
-const coCanRead=()=> !!S.me.email && (/@marn\.com$/.test(lc(S.me.email)) || isAdmin() || isCEO() || (S.coDepts||[]).length>0 || (S.myLeads||[]).length>0);
+// read by the people who were given access to the portal (a department list, or the managers and leads list), not by every account of the company; kept equal to coReads() in the database rules
+const coCanRead=()=> !!S.me.email && (isAdmin() || isCEO() || (S.mine||[]).length>0 || !!S.oxPublic || (S.coDepts||[]).length>0 || (S.myLeads||[]).length>0);
 const coAllDepts=()=> OX_DEPTS.map(d=>d[0]);
 const coMyDepts=()=> !canWrite()? [] : (isAdmin() || isCEO())? coAllDepts() : coAllDepts().filter(d=> (S.coDepts||[]).includes(d) || (S.myLeads||[]).includes(d));
 const coEdits=(d)=> coMyDepts().includes(d);
 const coCanAdd=(p)=> p==='road'? coEdits('technology') : p==='sales'? coEdits('sales') : coMyDepts().length>0;
 const coCanEditRec=(r)=> !!r && (r.page==='road'? coEdits('technology') : coEdits(r.dept));
+// proposals: anyone who reads the pages may propose an item. It stays a draft, seen by its proposer and by whoever edits that department, until one of them confirms it.
+const CO_PROP_HIDE={ach:['st','hi','share'], jz:['draft'], road:['draft','st','rel']};
+const coCanPropose=(p)=> canWrite() && coCanRead() && !!CO_PROP_HIDE[p];
+const coMine=(r)=> !!r && !!r.prop && lc(r.prop.byEmail)===myMail();
+const coCanChange=(r)=> coCanEditRec(r) || (canWrite() && coMine(r) && coIsDraft(r));
+const coPropTag=(r)=> (r.prop && coIsDraft(r))? ' '+coTag('draft', cot(coMine(r)? 'propMine' : 'propTag')) : '';
 
 /* ----- data ----- */
 let coSubs=null, coSoonT=0;
@@ -6294,7 +6305,7 @@ function coSubscribe(){
   ];
 }
 const coIsDraft=(r)=> r.page==='ach'? r.st!=='ok' : !!r.draft;
-const coSees=(r)=> !!r && (!coIsDraft(r) || coCanEditRec(r));
+const coSees=(r)=> !!r && (!coIsDraft(r) || coCanEditRec(r) || coMine(r));
 const coList=(p)=> [...S.co.values()].filter(r=>r.page===p && coSees(r));
 const coTx=(r, k)=>{ const a=String(r[k+'Ar']||'').trim(), e=String(r[k+'En']||'').trim(); return L()==='ar'? (a||e) : (e||a); };
 const coNum=(n)=> (n===null || n===undefined || isNaN(n))? '' : Math.round(n).toLocaleString('en-US');
@@ -6308,6 +6319,9 @@ async function coSave(rec){
   const db=S.db, p=rec.page; if(!db || !CO_KEYS[p]) return null;
   const now=new Date().toISOString(), id=rec.id || db.collection('co').doc().id, prev=S.co.get(id)||null, out={page:p};
   for(const k of CO_KEYS[p]){ const v=rec[k]; if(v===undefined || v===null || v==='' || (Array.isArray(v) && !v.length)) continue; out[k]= typeof v==='string'? v.trim() : v; }
+  // saved by someone who does not edit this department: a proposal. It is kept as a draft, carries its proposer, and asks the department's managers once.
+  if(!coCanEditRec(out)){ if(prev && !(coMine(prev) && coIsDraft(prev))){ toast(cot('noEdit'), true); return null; } if(p==='ach') out.st='draft'; else out.draft=true; out.prop= prev? prev.prop : {by:myName()||myMail(), byEmail:myMail(), at:now}; if(!prev) out.ask={at:now, by:myName()||myMail(), byEmail:myMail(), n:1, first:now, kind:'prop'}; }
+  else if(prev && prev.prop) out.prop=prev.prop;
   if(prev && prev.ask && lc(prev.ask.byEmail)===myMail()) out.ask=prev.ask;   // a request for an update ends when someone other than its requester saves the item
   out.createdAt=prev? (prev.createdAt||now) : now; out.createdByEmail=prev? (prev.createdByEmail||myMail()) : myMail(); out.createdBy=prev? (prev.createdBy||'') : (myName()||''); out.updatedAt=now; out.updatedByEmail=myMail(); out.updatedBy=myName()||'';
   try{ await db.collection('co').doc(id).set(out); }catch(e){ console.warn('co', e); toast(t('saveFail'), true); return null; }
@@ -6337,9 +6351,10 @@ function coMainHTML(){
   const p=S.coPage, U=S.coUI, acts=[];
   if(p==='ytd' || p==='jz') acts.push(`<button class="btn" data-action="co-pdf" data-p="${p}" type="button">${esc(cot('pdf'))}</button>`);
   if(p==='sales' && coCanAdd('sales')) acts.push(`<button class="btn" data-action="co-sdlg" data-m="" type="button">${esc(cot('sSetAnnual'))}</button>`);
-  if((p==='ach' || p==='ytd') && coCanAdd('ach')) acts.push(`<button class="btn primary" data-action="co-new" data-p="ach" type="button">${esc(cot('newAch'))}</button>`);
-  if(p==='jz' && coCanAdd('jz')) acts.push(`<button class="btn primary" data-action="co-new" data-p="jz" type="button">${esc(cot('newJz'))}</button>`);
-  if(p==='road' && coCanAdd('road')) acts.push(`<button class="btn primary" data-action="co-new" data-p="road" type="button">${esc(cot('newRoad'))}</button>`);
+  const add=(pg, kNew, kProp)=>{ const k= coCanAdd(pg)? kNew : coCanPropose(pg)? kProp : ''; if(k) acts.push(`<button class="btn primary" data-action="co-new" data-p="${pg}" type="button">${esc(cot(k))}</button>`); };
+  if(p==='ach' || p==='ytd') add('ach', 'newAch', 'propAch');
+  if(p==='jz') add('jz', 'newJz', 'propJz');
+  if(p==='road') add('road', 'newRoad', 'propRoad');
   let h=`<div class="vhead"><h1>${esc(cot('p_'+p))}</h1><div class="actions">${acts.join('')}</div></div><p class="co-sub">${esc(cot('s_'+p))}</p>`;
   if(S.coErr) return h+`<div class="empty"><b>${esc(cot('loadErr'))}</b></div>`;
   if(!S.coLoaded) return h+`<div class="empty"><b>${esc(cot('loading'))}</b></div>`;
@@ -6354,7 +6369,7 @@ const coBi=(v)=>{ const x=esc(String(v??'')); return '<bdi>'+(L()==='ar'? x.repl
 const coAchOf=(y)=> coList('ach').filter(r=> String(r.date||'').slice(0,4)===String(y)).sort((a,b)=> String(b.date||'').localeCompare(String(a.date||'')) || coTx(a,'t').localeCompare(coTx(b,'t'), L()));
 function coAchCard(r){
   const m=coTx(r,'m'), imp=coTx(r,'i');
-  return `<article class="ach-card co-card ${r.st==='ok'?'':'draft'}" data-action="co-open" data-id="${esc(r.id)}" tabindex="0" role="button">${m? `<div class="co-m num"><bdi>${esc(m)}</bdi></div>` : ''}<div class="t">${coBi(coTx(r,'t'))}</div>${imp? `<div class="imp">${esc(imp)}</div>` : ''}<div class="dep"><span>${r.date? esc(fmtDate(r.date)) : ''}</span>${r.hi? coTag('hi', cot('hiTag')) : ''}${r.st==='ok'? '' : coTag('draft', cot('draftTag'))}${askTag('co', r)}</div></article>`;
+  return `<article class="ach-card co-card ${r.st==='ok'?'':'draft'}" data-action="co-open" data-id="${esc(r.id)}" tabindex="0" role="button">${m? `<div class="co-m num"><bdi>${esc(m)}</bdi></div>` : ''}<div class="t">${coBi(coTx(r,'t'))}</div>${imp? `<div class="imp">${esc(imp)}</div>` : ''}<div class="dep"><span>${r.date? esc(fmtDate(r.date)) : ''}</span>${r.hi? coTag('hi', cot('hiTag')) : ''}${r.st==='ok'? '' : coTag('draft', cot('draftTag'))}${coPropTag(r)}${askTag('co', r)}</div></article>`;
 }
 function coAchHTML(){
   const U=S.coUI, y=coY(), all=coAchOf(y), ok=all.filter(r=>r.st==='ok').length, depts=coAllDepts().filter(d=> all.some(r=>r.dept===d));
@@ -6409,7 +6424,7 @@ function coJzHTML(){
   if(!list.length) return h+`<div class="empty"><b>${esc(cot('jNoneOpen'))}</b></div>`;
   const jd=(r)=> coOpt(CO_JD, r.jdept||'other'), lvl=(r)=> `<span class="co-lvl l${coLvl(r)}"><i></i><i></i><i></i></span><small>${esc(coOpt(CO_LVL, coLvl(r)))}</small>`;
   const who=(r)=> U.jv==='who'? `<td data-l="${esc(cot('cMarn'))}">${esc(deptName(r.dept)||'')}</td>` : U.jv==='dept'? `<td data-l="${esc(cot('cJahez'))}">${esc(jd(r))}</td>` : `<td data-l="${esc(cot('cBoth'))}">${esc(jd(r))}<small>${esc(deptName(r.dept)||'')}</small></td>`;
-  const row=(r)=>{ const a=coJzAge(r), op=coJzOpen(r); return `<tr class="task ${op?'':'closed'}" data-action="co-open" data-id="${esc(r.id)}" tabindex="0"><td class="title"><div class="t">${coBi(r.title||'')}${r.draft? ' '+coTag('draft', cot('draftTag')) : ''}${askTag('co', r)}</div>${r.next? `<small>${esc(cot('cNext'))}: ${esc(r.next)}</small>` : ''}</td>${who(r)}<td class="num" data-l="${esc(cot('cAge'))}">${a===null? '·' : `<b class="co-age ${op && a>60?'a3':op && a>30?'a2':''}">${a}</b>`}${r.asked? `<small>${esc(cot('cSince')(fmtDate(r.asked)))}</small>` : ''}</td><td class="num" data-l="${esc(cot('cNeed'))}">${r.need? `<span class="${coJzLate(r)?'co-late':''}">${esc(fmtDate(r.need))}</span>` : '·'}</td><td data-l="${esc(cot('cLvl'))}">${lvl(r)}</td><td data-l="${esc(cot('cSt'))}">${coJstHTML(r)}</td></tr>`; };
+  const row=(r)=>{ const a=coJzAge(r), op=coJzOpen(r); return `<tr class="task ${op?'':'closed'}" data-action="co-open" data-id="${esc(r.id)}" tabindex="0"><td class="title"><div class="t">${coBi(r.title||'')}${r.draft? ' '+coTag('draft', cot('draftTag')) : ''}${coPropTag(r)}${askTag('co', r)}</div>${r.next? `<small>${esc(cot('cNext'))}: ${esc(r.next)}</small>` : ''}</td>${who(r)}<td class="num" data-l="${esc(cot('cAge'))}">${a===null? '·' : `<b class="co-age ${op && a>60?'a3':op && a>30?'a2':''}">${a}</b>`}${r.asked? `<small>${esc(cot('cSince')(fmtDate(r.asked)))}</small>` : ''}</td><td class="num" data-l="${esc(cot('cNeed'))}">${r.need? `<span class="${coJzLate(r)?'co-late':''}">${esc(fmtDate(r.need))}</span>` : '·'}</td><td data-l="${esc(cot('cLvl'))}">${lvl(r)}</td><td data-l="${esc(cot('cSt'))}">${coJstHTML(r)}</td></tr>`; };
   const head=`<thead><tr><th>${esc(cot('cItem'))}</th><th>${esc(cot(U.jv==='who'? 'cMarn' : U.jv==='dept'? 'cJahez' : 'cBoth'))}</th><th>${esc(cot('cAge'))}</th><th>${esc(cot('cNeed'))}</th><th>${esc(cot('cLvl'))}</th><th>${esc(cot('cSt'))}</th></tr></thead>`;
   h+=`<div class="tscroll"><table class="ttable co-jt">${head}<tbody>${coJzGroups(list, U.jv).map(g=>{ const og=g[1].filter(coJzOpen), mx=Math.max(0, ...og.map(r=>coJzAge(r)||0)); return (g[0]? `<tr class="group"><td colspan="6">${esc(g[0])} <span class="num muted">${g[1].length}${og.length && mx? ' · '+esc(cot('oldest')(mx)) : ''}</span></td></tr>` : '')+g[1].map(row).join(''); }).join('')}</tbody></table></div>`;
   return h;
@@ -6419,7 +6434,7 @@ function coJzHTML(){
 const coRoadM=(r)=> (r.st==='live' && /^\d{4}-\d{2}/.test(String(r.rel||'')))? String(r.rel).slice(0,7) : (/^\d{4}-\d{2}$/.test(String(r.eta||''))? r.eta : '');
 const coUpcoming=()=> coList('road').map(r=>({r, m:coRoadM(r)})).filter(o=> o.m && o.r.st!=='live' && o.m>=todayISO().slice(0,7)).sort((a,b)=> a.m.localeCompare(b.m) || coTx(a.r,'t').localeCompare(coTx(b.r,'t'), L()));
 const coFt=(r)=> `<button type="button" class="co-ft s-${esc(r.st||'plan')}" data-action="co-open" data-id="${esc(r.id)}" title="${esc(coTx(r,'t')+' · '+coOpt(CO_RST, r.st||'plan'))}"><span>${coBi(coTx(r,'t'))}</span>${r.draft? `<i class="q">${L()==='ar'?'؟':'?'}</i>` : ''}</button>`;
-const coVf=(r)=>{ const v=coTx(r,'v'), p=coTx(r,'p'), st=r.st||'plan'; return `<article class="co-vf s-${esc(st)}" data-action="co-open" data-id="${esc(r.id)}" tabindex="0" role="button"><div class="hd"><div class="t">${coBi(coTx(r,'t'))}</div><span class="co-ft s-${esc(st)} demo"><span>${esc(coOpt(CO_RST, st))}</span></span>${r.draft? coTag('draft', cot('draftTag')) : ''}${askTag('co', r)}</div><div class="meta">${coBi(coOpt(CO_PROD, r.prod||'other'))}${r.who? ` · ${esc(cot('vWho'))}: <bdi>${esc(r.who)}</bdi>` : ''}</div>${(v||p)? `<div class="vp">${v? `<div><span>${esc(cot('vValue'))}</span><p>${esc(v)}</p></div>` : ''}${p? `<div><span>${esc(cot('vProblem'))}</span><p>${esc(p)}</p></div>` : ''}</div>` : ''}</article>`; };
+const coVf=(r)=>{ const v=coTx(r,'v'), p=coTx(r,'p'), st=r.st||'plan'; return `<article class="co-vf s-${esc(st)}" data-action="co-open" data-id="${esc(r.id)}" tabindex="0" role="button"><div class="hd"><div class="t">${coBi(coTx(r,'t'))}</div><span class="co-ft s-${esc(st)} demo"><span>${esc(coOpt(CO_RST, st))}</span></span>${r.draft? coTag('draft', cot('draftTag')) : ''}${coPropTag(r)}${askTag('co', r)}</div><div class="meta">${coBi(coOpt(CO_PROD, r.prod||'other'))}${r.who? ` · ${esc(cot('vWho'))}: <bdi>${esc(r.who)}</bdi>` : ''}</div>${(v||p)? `<div class="vp">${v? `<div><span>${esc(cot('vValue'))}</span><p>${esc(v)}</p></div>` : ''}${p? `<div><span>${esc(cot('vProblem'))}</span><p>${esc(p)}</p></div>` : ''}</div>` : ''}</article>`; };
 function coRoadLine(){
   const U=S.coUI, now=todayISO().slice(0,7), placed=coList('road').map(r=>({r, m:coRoadM(r)})), byName=(a,b)=> coTx(a.r,'t').localeCompare(coTx(b.r,'t'), L());
   const dated=placed.filter(o=>o.m).sort((a,b)=> a.m.localeCompare(b.m) || byName(a,b)), none=placed.filter(o=>!o.m).sort(byName), from=coYmShift(now, -3), old=dated.filter(o=>o.m<from), show= U.rpast? dated : dated.filter(o=>o.m>=from);
@@ -6495,9 +6510,9 @@ const CO_FORM={
   jz:[CF('title','text','Item','البند',{req:1, max:200, full:1}), CF('detail','area','What is needed from Jahez','المطلوب من جاهز',{max:800, full:1}), CF('dept','dept','Marn department','إدارة مرن',{req:1}), CF('owner','text','Owner at Marn','المسؤول في مرن',{max:100}), CF('jdept','sel','Jahez function','الجهة في جاهز',{opts:CO_JD, def:'other'}), CF('jwho','text','Position at Jahez','المنصب المعني في جاهز',{max:120}), CF('asked','date','First asked on','تاريخ أول طلب',{req:1}), CF('need','date','Needed by','مطلوب قبل'), CF('pr','sel','Priority','الأولوية',{opts:CO_PR, def:'med'}), CF('lvl','sel','Escalation level','مستوى التصعيد',{opts:CO_LVL, def:'0'}), CF('st','sel','Status','الحالة',{opts:CO_JST, def:'open'}), CF('ref','text','Reference (email subject and date)','المرجع (عنوان الرسالة وتاريخها)',{max:200}), CF('impact','area','Impact if delayed','الأثر إن تأخر',{max:600, full:1}), CF('next','text','Next step','الخطوة التالية',{max:240, full:1}), CF('note','area','Follow-up note (added to the log)','ملاحظة متابعة (تُضاف إلى السجل)',{max:600, full:1, virtual:1}), CF('draft','check','To confirm','للتأكيد')],
   road:[CF('tAr','text','Feature (Arabic)','الميزة (بالعربية)',{max:120}), CF('tEn','text','Feature (English)','الميزة (بالإنجليزية)',{max:120, ltr:1}), CF('prod','sel','Product','المنتج',{opts:CO_PROD, def:'other'}), CF('st','sel','Status','الحالة',{opts:CO_RST, def:'plan'}), CF('eta','month','Target month','الشهر المستهدف'), CF('rel','date','Released on','تاريخ الإطلاق'), CF('vAr','area','The value it adds (Arabic)','ما تضيفه من قيمة (بالعربية)',{max:500}), CF('vEn','area','The value it adds (English)','ما تضيفه من قيمة (بالإنجليزية)',{max:500, ltr:1}), CF('pAr','area','The problem it solves (Arabic)','المشكلة التي تحلها (بالعربية)',{max:500}), CF('pEn','area','The problem it solves (English)','المشكلة التي تحلها (بالإنجليزية)',{max:500, ltr:1}), CF('who','text','Who benefits','المستفيد',{max:200}), CF('owner','text','Owner','المسؤول',{max:100}), CF('details','area','Details','التفاصيل',{max:1200, full:1}), CF('draft','check','To confirm','للتأكيد')]
 };
-function coBlank(p){ const x={page:p}; for(const f of CO_FORM[p]) if(f.def!==undefined) x[f.k]=f.def; if(p==='ach'){ x.date=todayISO(); const md=coMyDepts(); if(md.length===1) x.dept=md[0]; else if(S.coUI.dept && md.includes(S.coUI.dept)) x.dept=S.coUI.dept; } if(p==='jz'){ x.asked=todayISO(); const md=coMyDepts(); if(md.length===1) x.dept=md[0]; x.owner=myName()||''; } return x; }
+function coBlank(p){ const x={page:p}; for(const f of CO_FORM[p]) if(f.def!==undefined) x[f.k]=f.def; if(p!=='road' && !coMyDepts().length){ const home=(S.mine||[]).filter(d=>coAllDepts().includes(d)); if(home.length===1) x.dept=home[0]; } if(p==='ach'){ x.date=todayISO(); const md=coMyDepts(); if(md.length===1) x.dept=md[0]; else if(S.coUI.dept && md.includes(S.coUI.dept)) x.dept=S.coUI.dept; } if(p==='jz'){ x.asked=todayISO(); const md=coMyDepts(); if(md.length===1) x.dept=md[0]; x.owner=myName()||''; } return x; }
 function coOpenDlg(id, page){
-  const r= id? S.co.get(id) : null, p= r? r.page : page; if(!CO_FORM[p] || (id && !coSees(r)) || (!r && !coCanAdd(p))) return;
+  const r= id? S.co.get(id) : null, p= r? r.page : page; if(!CO_FORM[p] || (id && !coSees(r)) || (!r && !coCanAdd(p) && !coCanPropose(p))) return;
   S.coUI.dlg={id: r? r.id : '', page:p, mode: r? 'view' : 'edit', draft: r? JSON.parse(JSON.stringify(r)) : coBlank(p), confirm:false, bad:[]}; if(r && p==='ach' && r.share===undefined) S.coUI.dlg.draft.share=true; coDlg();
   setTimeout(()=>{ const el=document.querySelector('#cohost .onb-dlg input, #cohost .onb-dlg select, #cohost .onb-dlg button'); if(el) try{ el.focus({preventScroll:true}); }catch(e){} }, 30);
 }
@@ -6507,33 +6522,35 @@ function coFieldHTML(f, x, bad){
   let inner;
   if(f.type==='area') inner=`<textarea id="${id}" data-cf="${f.k}" rows="3" ${dir} maxlength="${f.max||600}" class="${cls}">${esc(v||'')}</textarea>`;
   else if(f.type==='sel') inner=`<select id="${id}" data-cf="${f.k}">${f.opts.map(o=>`<option value="${o[0]}" ${String(v??f.def??'')===o[0]?'selected':''}>${esc(optL(o[1]))}</option>`).join('')}</select>`;
-  else if(f.type==='dept'){ const mine=coMyDepts(), opts=OX_DEPTS.filter(d=> mine.includes(d[0]) || d[0]===v); inner=`<select id="${id}" data-cf="${f.k}" class="${cls}"><option value=""></option>${opts.map(d=>`<option value="${d[0]}" ${v===d[0]?'selected':''}>${esc(optL(d[1]))}</option>`).join('')}</select>`; }
+  else if(f.type==='dept'){ const mine=coMyDepts(), opts= mine.length? OX_DEPTS.filter(d=> mine.includes(d[0]) || d[0]===v) : OX_DEPTS; inner=`<select id="${id}" data-cf="${f.k}" class="${cls}"><option value=""></option>${opts.map(d=>`<option value="${d[0]}" ${v===d[0]?'selected':''}>${esc(optL(d[1]))}</option>`).join('')}</select>`; }
   else inner=`<input id="${id}" data-cf="${f.k}" type="${f.type==='date'?'date':f.type==='month'?'month':'text'}" ${f.type==='text'? dir+` maxlength="${f.max||200}"` : ''} value="${esc(v||'')}" autocomplete="off" class="${cls}">`;
   return `<div class="field ${f.full || f.type==='area' && !/(Ar|En)$/.test(f.k)?'full':''}" id="w-${id}"><label for="${id}">${esc(lab)}</label>${inner}</div>`;
 }
 function coViewHTML(D){
   const r=D.draft, p=D.page, row=(l, v)=> String(v??'').trim()? `<div class="vr"><span>${esc(l)}</span><div><bdi>${esc(String(v))}</bdi></div></div>` : '', blk=(l, v)=> String(v??'').trim()? `<div class="vb"><span>${esc(l)}</span><p><bdi>${esc(String(v))}</bdi></p></div>` : '';
-  const upd= r.updatedAt? `<p class="co-upd muted">${esc(cot('vUpdL'))} <span class="num">${esc(fmtDate(String(r.updatedAt).slice(0,10)))}</span> · <bdi>${esc(r.updatedBy||r.updatedByEmail||'')}</bdi></p>` : '';
-  if(p==='ach') return `<div class="co-view"><div class="tags">${coTag('', deptName(r.dept)||'')}${r.date? coTag('', fmtDate(r.date)) : ''}${r.st==='ok'? coTag('ok', coOpt(CO_ACH_ST,'ok')) : coTag('draft', cot('draftTag'))}${r.hi? coTag('hi', cot('hiTag')) : ''}${r.share===false? coTag('', cot('noShare')) : ''}</div>${coTx(r,'m')? `<div class="co-m big num"><bdi>${esc(coTx(r,'m'))}</bdi></div>` : ''}<h3 id="co-h">${coBi(coTx(r,'t'))}</h3>${blk(cot('cImpact'), coTx(r,'i'))}${row(cot('vSrc'), r.src)}${upd}</div>`;
+  const pby= (r.prop && (coCanEditRec(r) || coMine(r)))? `<p class="co-upd co-pby muted">${esc(cot('propByL'))} <bdi>${esc(r.prop.by||r.prop.byEmail||'')}</bdi> · <span class="num">${esc(fmtDate(String(r.prop.at||'').slice(0,10)))}</span></p>` : '';
+  const upd= pby+(r.updatedAt? `<p class="co-upd muted">${esc(cot('vUpdL'))} <span class="num">${esc(fmtDate(String(r.updatedAt).slice(0,10)))}</span> · <bdi>${esc(r.updatedBy||r.updatedByEmail||'')}</bdi></p>` : '');
+  if(p==='ach') return `<div class="co-view"><div class="tags">${coTag('', deptName(r.dept)||'')}${r.date? coTag('', fmtDate(r.date)) : ''}${r.st==='ok'? coTag('ok', coOpt(CO_ACH_ST,'ok')) : coTag('draft', cot('draftTag'))}${coPropTag(r)}${r.hi? coTag('hi', cot('hiTag')) : ''}${r.share===false? coTag('', cot('noShare')) : ''}</div>${coTx(r,'m')? `<div class="co-m big num"><bdi>${esc(coTx(r,'m'))}</bdi></div>` : ''}<h3 id="co-h">${coBi(coTx(r,'t'))}</h3>${blk(cot('cImpact'), coTx(r,'i'))}${row(cot('vSrc'), r.src)}${upd}</div>`;
   if(p==='jz'){ const a=coJzAge(r), log=Array.isArray(r.log)? r.log : [];
-    return `<div class="co-view"><div class="tags">${coJstHTML(r)}${coLvlHTML(r)}${r.draft? coTag('draft', cot('draftTag')) : ''}</div><h3 id="co-h">${coBi(r.title||'')}</h3>${blk(cot('vDetail'), r.detail)}<div class="vg">${row(cot('cMarn'), deptName(r.dept))}${row(cot('vOwner'), r.owner)}${row(cot('cJahez'), coOpt(CO_JD, r.jdept||'other')+(r.jwho? ' · '+r.jwho : ''))}${row(cot('cLvl'), coOpt(CO_LVL, coLvl(r)))}${row(cot('cAsked'), r.asked? fmtDate(r.asked) : '')}${row(coJzOpen(r)? cot('cAge') : cot('cAgeClosed'), a===null? '' : a)}${row(cot('cNeed'), r.need? fmtDate(r.need) : '')}${row(optL(CO_FORM.jz.find(f=>f.k==='pr').label), coOpt(CO_PR, r.pr||'med'))}${row(cot('vRef'), r.ref)}</div>${blk(cot('vImpact'), r.impact)}${blk(cot('cNext'), r.next)}<div class="vb"><span>${esc(cot('jLog'))}</span>${log.length? `<ul class="co-log">${log.slice().reverse().map(e=>`<li><span class="num">${esc(fmtDate(String(e.at||'').slice(0,10)))}</span><div><bdi>${esc(e.text||'')}</bdi><small>${esc(e.by||'')}</small></div></li>`).join('')}</ul>` : `<p class="muted">${esc(cot('jLogNone'))}</p>`}</div>${upd}</div>`; }
+    return `<div class="co-view"><div class="tags">${coJstHTML(r)}${coLvlHTML(r)}${r.draft? coTag('draft', cot('draftTag')) : ''}${coPropTag(r)}</div><h3 id="co-h">${coBi(r.title||'')}</h3>${blk(cot('vDetail'), r.detail)}<div class="vg">${row(cot('cMarn'), deptName(r.dept))}${row(cot('vOwner'), r.owner)}${row(cot('cJahez'), coOpt(CO_JD, r.jdept||'other')+(r.jwho? ' · '+r.jwho : ''))}${row(cot('cLvl'), coOpt(CO_LVL, coLvl(r)))}${row(cot('cAsked'), r.asked? fmtDate(r.asked) : '')}${row(coJzOpen(r)? cot('cAge') : cot('cAgeClosed'), a===null? '' : a)}${row(cot('cNeed'), r.need? fmtDate(r.need) : '')}${row(optL(CO_FORM.jz.find(f=>f.k==='pr').label), coOpt(CO_PR, r.pr||'med'))}${row(cot('vRef'), r.ref)}</div>${blk(cot('vImpact'), r.impact)}${blk(cot('cNext'), r.next)}<div class="vb"><span>${esc(cot('jLog'))}</span>${log.length? `<ul class="co-log">${log.slice().reverse().map(e=>`<li><span class="num">${esc(fmtDate(String(e.at||'').slice(0,10)))}</span><div><bdi>${esc(e.text||'')}</bdi><small>${esc(e.by||'')}</small></div></li>`).join('')}</ul>` : `<p class="muted">${esc(cot('jLogNone'))}</p>`}</div>${upd}</div>`; }
   const m=coRoadM(r);
-  return `<div class="co-view"><div class="tags">${coTag('', coOpt(CO_PROD, r.prod||'other'))}<span class="co-ft s-${esc(r.st||'plan')} demo"><span>${esc(coOpt(CO_RST, r.st||'plan'))}</span></span>${m? coTag('', coMonS(m)+' '+m.slice(0,4)) : coTag('', cot('rNoDate'))}${r.draft? coTag('draft', cot('draftTag')) : ''}</div><h3 id="co-h">${coBi(coTx(r,'t'))}</h3>${blk(cot('vValue'), coTx(r,'v'))}${blk(cot('vProblem'), coTx(r,'p'))}${blk(cot('vWho'), r.who)}${blk(cot('vDetails'), r.details)}${row(cot('vOwner'), r.owner)}${upd}</div>`;
+  return `<div class="co-view"><div class="tags">${coTag('', coOpt(CO_PROD, r.prod||'other'))}<span class="co-ft s-${esc(r.st||'plan')} demo"><span>${esc(coOpt(CO_RST, r.st||'plan'))}</span></span>${m? coTag('', coMonS(m)+' '+m.slice(0,4)) : coTag('', cot('rNoDate'))}${r.draft? coTag('draft', cot('draftTag')) : ''}${coPropTag(r)}</div><h3 id="co-h">${coBi(coTx(r,'t'))}</h3>${blk(cot('vValue'), coTx(r,'v'))}${blk(cot('vProblem'), coTx(r,'p'))}${blk(cot('vWho'), r.who)}${blk(cot('vDetails'), r.details)}${row(cot('vOwner'), r.owner)}${upd}</div>`;
 }
 function coDlg(){
   let host=$('#cohost'); const D=S.coUI.dlg;
   if(!D){ if(host) host.innerHTML=''; return; }
   if(!host){ host=document.createElement('div'); host.id='cohost'; document.getElementById('app').appendChild(host); }
-  const can= D.id? coCanEditRec(S.co.get(D.id)||D.draft) : coCanAdd(D.page);
+  const cur= D.id? (S.co.get(D.id)||D.draft) : null, can= D.id? coCanChange(cur) : (coCanAdd(D.page) || coCanPropose(D.page));
+  const prop= D.id? !coCanEditRec(cur) : !coCanAdd(D.page);   // the form of a proposer: no status, no flags
   if(D.mode==='view'){ host.innerHTML=`<div class="onb-ov" data-action="co-ov"><div class="onb-dlg co-dlg" role="dialog" aria-modal="true" aria-labelledby="co-h">${D.id? askBoxHTML('co', D.id) : ''}${coViewHTML(D)}<div class="onb-acts">${can? `<button type="button" class="btn primary" data-action="co-edit">${esc(cot('edit'))}</button>` : ''}<button type="button" class="btn" data-action="co-cancel">${esc(cot('close'))}</button><span class="sp"></span>${D.id? askBtnHTML('co', D.id) : ''}</div></div></div>`; return; }
-  const title= D.id? cot('edit') : cot(D.page==='ach'? 'newAch' : D.page==='jz'? 'newJz' : 'newRoad').replace(/^\+\s*/, '');
-  host.innerHTML=`<div class="onb-ov" data-action="co-ov"><div class="onb-dlg co-dlg" role="dialog" aria-modal="true" aria-labelledby="co-h"><h3 id="co-h">${esc(title)}</h3><div class="fgrid">${CO_FORM[D.page].map(f=>coFieldHTML(f, D.draft, D.bad)).join('')}</div>${D.bad.length? `<p class="co-err" role="alert">${esc(cot('need'))}</p>` : ''}<div class="onb-acts"><button type="button" class="btn primary" data-action="co-save">${esc(cot('save'))}</button><button type="button" class="btn" data-action="co-cancel">${esc(cot('cancel'))}</button><span class="sp"></span>${D.id && can? `<button type="button" class="btn${D.confirm?' primary':''}" data-action="co-del">${esc(cot(D.confirm?'delAsk':'del'))}</button>` : ''}</div></div></div>`;
+  const title= D.id? cot('edit') : cot(prop? (D.page==='ach'? 'propAch' : D.page==='jz'? 'propJz' : 'propRoad') : (D.page==='ach'? 'newAch' : D.page==='jz'? 'newJz' : 'newRoad')).replace(/^\+\s*/, '');
+  host.innerHTML=`<div class="onb-ov" data-action="co-ov"><div class="onb-dlg co-dlg" role="dialog" aria-modal="true" aria-labelledby="co-h"><h3 id="co-h">${esc(title)}</h3>${prop? `<p class="co-pnote">${esc(cot('propNote'))}</p>` : ''}<div class="fgrid">${CO_FORM[D.page].filter(f=> !(prop && CO_PROP_HIDE[D.page].includes(f.k))).map(f=>coFieldHTML(f, D.draft, D.bad)).join('')}</div>${D.bad.length? `<p class="co-err" role="alert">${esc(cot('need'))}</p>` : ''}<div class="onb-acts"><button type="button" class="btn primary" data-action="co-save">${esc(cot('save'))}</button><button type="button" class="btn" data-action="co-cancel">${esc(cot('cancel'))}</button><span class="sp"></span>${D.id && can? `<button type="button" class="btn${D.confirm?' primary':''}" data-action="co-del">${esc(cot(D.confirm?'delAsk':'del'))}</button>` : ''}</div></div></div>`;
 }
 async function coSaveDlg(){
   const U=S.coUI, D=U.dlg; if(!D || D.mode!=='edit') return false; const x=D.draft, p=D.page, prev= D.id? S.co.get(D.id) : null, bad=[];
   for(const f of CO_FORM[p]) if(f.req && !String(x[f.k]??'').trim()) bad.push(f.k);
   if((p==='ach' || p==='road') && !String(x.tAr||'').trim() && !String(x.tEn||'').trim()) bad.push('tAr','tEn');
-  if(p!=='road' && x.dept && !coEdits(x.dept)) bad.push('dept');
+  if(p!=='road' && x.dept && !coEdits(x.dept) && coMyDepts().length) bad.push('dept');   // someone who edits a department keeps to it; someone who edits none proposes
   if(bad.length){ D.bad=bad; coDlg(); const el=$('#cf-'+bad[0]); if(el) el.focus(); return false; }
   const rec={...x, id:D.id||undefined, page:p};
   if(p==='jz'){ const log=Array.isArray(prev && prev.log)? prev.log.slice() : [], now=new Date().toISOString(), by=myName()||myMail(), add=(tx)=> log.push({at:now, by, text:tx});
@@ -6542,7 +6559,10 @@ async function coSaveDlg(){
     if(String(x.note||'').trim()) add(String(x.note).trim());
     rec.log=log.slice(-30); delete rec.note; rec.closed= coJzOpen(rec)? '' : ((prev && !coJzOpen(prev) && prev.closed) || todayISO()); }
   if(p==='road' && rec.st==='live' && !rec.rel) rec.rel=todayISO();
-  const id=await coSave(rec); if(!id) return false; U.dlg=null; coDlg(); return true;
+  const wasProp=!coCanEditRec(rec), fresh=!D.id;
+  const id=await coSave(rec); if(!id) return false; U.dlg=null; coDlg();
+  if(wasProp) toast(fresh? cot('propSent')(deptName(p==='road'? 'technology' : rec.dept)) : cot('propSaved'));
+  return true;
 }
 
 /* ----- sales dialog: one month, or the annual target ----- */
@@ -6676,7 +6696,8 @@ const AK_T={
   write:'اكتب تحديثًا', waitT:(w)=>`بانتظار تحديث من ${w}`, noOwner:'أضف مسؤولًا أولًا ليُطلب منه التحديث', onlyMe:'أنت المسؤول الوحيد عن هذا البند',
   mineT:'مطلوب منك تحديث', mineS:'يزول الطلب عند حفظ تحديثك.', sentT:'طلباتك بانتظار التحديث', sentS:'لم يحدّثها أصحابها بعد.',
   go:'حدّث الآن', open:'فتح', from:(w)=>`من ${w}`, onlyAsk:'المطلوب تحديثها فقط',
-  noMgr:(d)=>`لم يُعيَّن مدير لإدارة «${d}» في صفحة الصلاحيات. لن يظهر الطلب إلا لمن يحرّر كل الإدارات.` },
+  noMgr:(d)=>`لم يُعيَّن مدير لإدارة «${d}» في صفحة الصلاحيات. لن يظهر الطلب إلا لمن يحرّر كل الإدارات.`,
+  pTag:'مقترح بانتظار التأكيد', pTagMe:'مقترح بانتظار تأكيدك', pMeT:'مقترح بانتظار تأكيدك', pBy:(n, when)=>`مقترح من ${n} · ${when}`, pHCo:'اضغط «تعديل»، راجع البند، ثم أكّده واحفظ.', pWaitT:(w)=>`بانتظار تأكيد من ${w}`, pGo:'راجِع الآن' },
  en:{ ask:'Ask for an update', askTip:'The owner sees the request on the item and on My tasks', again:'Remind again', off:'Withdraw the request', tag:'Update requested', tagMe:'Update requested from you',
   asked:(w)=>`Update requested from ${w}. It shows on the My tasks page.`, askedAgain:(w)=>`${w} was reminded again.`, withdrawn:'The request was withdrawn.',
   meT:'An update is requested from you', by:(n, when)=>`Asked by ${n} · ${when}`, times:(n)=>`Times asked: ${n}`,
@@ -6684,9 +6705,14 @@ const AK_T={
   write:'Write an update', waitT:(w)=>`Waiting for an update from ${w}`, noOwner:'Add an owner first, so there is someone to ask', onlyMe:'You are the only owner of this item',
   mineT:'Updates requested from you', mineS:'A request goes away when you save your update.', sentT:'Your requests still waiting', sentS:'Their owners have not updated them yet.',
   go:'Update now', open:'Open', from:(w)=>`from ${w}`, onlyAsk:'Update requested only',
-  noMgr:(d)=>`No manager is set for ${d} on the access page. The request shows only to the people who edit every department.` }
+  noMgr:(d)=>`No manager is set for ${d} on the access page. The request shows only to the people who edit every department.`,
+  pTag:'Proposal to confirm', pTagMe:'Proposal waiting for you', pMeT:'A proposal is waiting for you to confirm', pBy:(n, when)=>`Proposed by ${n} · ${when}`, pHCo:'Press "Edit", review the item, confirm it, then save.', pWaitT:(w)=>`Waiting for ${w} to confirm`, pGo:'Review now' }
 };
 const akt=(k)=> AK_T[L()][k] ?? AK_T.en[k] ?? k;
+// a proposal on the company pages asks the department's managers to confirm it: same request, its own wording
+const AK_P={tag:'pTag', tagMe:'pTagMe', meT:'pMeT', by:'pBy', hCo:'pHCo', waitT:'pWaitT', go:'pGo'};
+const askP=(a)=> !!(a && a.kind==='prop');
+const aktA=(a, k)=> akt(askP(a)? (AK_P[k]||k) : k);
 const AK_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.5v3a1 1 0 0 0 1 1H7l7.5 4V5.5L7 9.5H4.5a1 1 0 0 0-1 1z"/><path d="M18 9.2a4.2 4.2 0 0 1 0 5.6"/><path d="M8 14.5V18a1.6 1.6 0 0 0 3.2 0v-1.8"/></svg>';
 
 /* ----- the record, who is asked, who may ask ----- */
@@ -6734,10 +6760,11 @@ function askMineHas(kind, id){ const r=askRec(kind==='ox'? 'ox' : 'task', id); r
 async function askSet(kind, id, on){
   const r=askRec(kind, id); if(!r) return false;
   const was=askOpen(kind, r), prev=r.ask||{};
-  if(on && (!askCan(kind, r) || !askHasTarget(kind, r))) return false;
+  const own= was && lc(prev.byEmail)===myMail();
+  if(on && (!(askCan(kind, r) || own) || !askHasTarget(kind, r))) return false;
   if(!on && !(askCan(kind, r) || lc(prev.byEmail)===myMail())) return false;
   const now=new Date().toISOString();
-  const ask= on? {at:now, by:myName()||myMail(), byEmail:myMail(), n: was? (Number(prev.n)||1)+1 : 1, first: was? (prev.first||prev.at||now) : now} : null;
+  const ask= on? {at:now, by:myName()||myMail(), byEmail:myMail(), n: was? (Number(prev.n)||1)+1 : 1, first: was? (prev.first||prev.at||now) : now, ...(was && prev.kind? {kind:prev.kind} : {})} : null;
   const write=()=> S.db.collection(kind==='ox'? 'ox' : kind==='task'? 'tasks' : 'co').doc(id).update({ask});
   try{ if(kind==='task') await queued(id, write); else await write(); }
   catch(e){ console.warn('ask', e); toast(t('saveFail'), true); askRefresh(); return false; }
@@ -6765,15 +6792,15 @@ function askGo(kind, id){
 function askTag(kind, r){
   if(!askOpen(kind, r) || (kind==='co' && !coCanEditRec(r))) return '';
   const me=askForMe(kind, r);
-  return ` <span class="ask-tag ${me?'me':''}" title="${esc(akt('by')(r.ask.by||'', fmtRel(r.ask.at)))}">${esc(akt(me?'tagMe':'tag'))}</span>`;
+  return ` <span class="ask-tag ${me?'me':''}" title="${esc(aktA(r.ask,'by')(r.ask.by||'', fmtRel(r.ask.at)))}">${esc(aktA(r.ask, me?'tagMe':'tag'))}</span>`;
 }
 function askBoxHTML(kind, id){
-  const r=askRec(kind, id); if(!r || !askOpen(kind, r) || (kind==='co' && !coCanEditRec(r))) return '';
-  const a=r.ask, n=Number(a.n)||1, meta=akt('by')(a.by||'', fmtRel(a.at))+(n>1? ' · '+akt('times')(n) : '');
-  if(askForMe(kind, r)) return `<div class="ask-box me" role="status"><span class="ic">${AK_SVG}</span><div class="tx"><b>${esc(akt('meT'))}</b><span>${esc(meta)}</span><span>${esc(akt(kind==='ox'? 'hOx' : kind==='task'? 'hTask' : 'hCo'))}</span></div>${kind==='task' && canWrite()? `<div class="acts"><button type="button" class="btn primary" data-action="ask-write">${esc(akt('write'))}</button></div>` : ''}</div>`;
-  const can= askCan(kind, r) || lc(a.byEmail)===myMail(), d= kind==='co'? askCoDept(r) : '';
+  const r=askRec(kind, id); if(!r || !askOpen(kind, r) || (kind==='co' && !coCanEditRec(r) && lc(r.ask.byEmail)!==myMail())) return '';
+  const a=r.ask, n=Number(a.n)||1, meta=aktA(a,'by')(a.by||'', fmtRel(a.at))+(n>1? ' · '+akt('times')(n) : '');
+  if(askForMe(kind, r)) return `<div class="ask-box me" role="status"><span class="ic">${AK_SVG}</span><div class="tx"><b>${esc(aktA(a,'meT'))}</b><span>${esc(meta)}</span><span>${esc(kind==='ox'? akt('hOx') : kind==='task'? akt('hTask') : aktA(a,'hCo'))}</span></div>${kind==='task' && canWrite()? `<div class="acts"><button type="button" class="btn primary" data-action="ask-write">${esc(akt('write'))}</button></div>` : ''}</div>`;
+  const can= lc(a.byEmail)===myMail() || (!askP(a) && askCan(kind, r)), d= kind==='co'? askCoDept(r) : '';
   const hint= kind==='co' && isAdmin() && S.access && !askCoHasMgr(d)? `<span>${esc(akt('noMgr')(deptName(d)))}</span>` : '';
-  return `<div class="ask-box" role="status"><span class="ic">${AK_SVG}</span><div class="tx"><b>${esc(akt('waitT')(askWho(kind, r)))}</b><span>${esc(meta)}</span>${hint}</div>${can? `<div class="acts"><button type="button" class="btn" data-action="ask-req" data-k="${kind}" data-id="${esc(id)}">${esc(akt('again'))}</button><button type="button" class="linkbtn" data-action="ask-off" data-k="${kind}" data-id="${esc(id)}">${esc(akt('off'))}</button></div>` : ''}</div>`;
+  return `<div class="ask-box" role="status"><span class="ic">${AK_SVG}</span><div class="tx"><b>${esc(aktA(a,'waitT')(askWho(kind, r)))}</b><span>${esc(meta)}</span>${hint}</div>${can? `<div class="acts"><button type="button" class="btn" data-action="ask-req" data-k="${kind}" data-id="${esc(id)}">${esc(akt('again'))}</button><button type="button" class="linkbtn" data-action="ask-off" data-k="${kind}" data-id="${esc(id)}">${esc(akt('off'))}</button></div>` : ''}</div>`;
 }
 function askBtnHTML(kind, id){
   const r=askRec(kind, id); if(!r || !askCan(kind, r) || askOpen(kind, r)) return '';
@@ -6781,8 +6808,8 @@ function askBtnHTML(kind, id){
   return `<button type="button" class="btn ask-btn" data-action="ask-req" data-k="${kind}" data-id="${esc(id)}" ${ok?'':'disabled'} title="${esc(ok? akt('askTip') : akt(any? 'onlyMe' : 'noOwner'))}">${AK_SVG}<span>${esc(akt('ask'))}</span></button>`;
 }
 function askRowHTML(i, me){
-  const n=Number(i.ask.n)||1, sub= i.where+' · '+(me? akt('by')(i.ask.by||'', fmtRel(i.ask.at)) : akt('from')(i.who)+' · '+fmtRel(i.ask.at))+(n>1? ' · '+akt('times')(n) : '');
-  return `<li><button class="ov-it ask ${me?'me':''}" data-action="ask-open" data-k="${i.kind}" data-id="${esc(i.id)}" type="button"><i class="mk"></i><span class="tx"><b>${esc(i.title)}</b><span>${esc(sub)}</span></span><span class="ask-go ${me?'':'quiet'}">${esc(akt(me?'go':'open'))}</span></button></li>`;
+  const n=Number(i.ask.n)||1, sub= i.where+' · '+(me? aktA(i.ask,'by')(i.ask.by||'', fmtRel(i.ask.at)) : akt('from')(i.who)+' · '+fmtRel(i.ask.at))+(n>1? ' · '+akt('times')(n) : '');
+  return `<li><button class="ov-it ask ${me?'me':''}" data-action="ask-open" data-k="${i.kind}" data-id="${esc(i.id)}" type="button"><i class="mk"></i><span class="tx"><b>${esc(i.title)}</b><span>${esc(sub)}</span></span><span class="ask-go ${me?'':'quiet'}">${esc(me? aktA(i.ask,'go') : akt('open'))}</span></button></li>`;
 }
 function askMineHTML(){
   const mine=askMine(), sent=askSent(); if(!mine.length && !sent.length) return '';
