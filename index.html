@@ -3192,7 +3192,9 @@ function startAccess(){
   if(!email){ S.mine=[]; S.accessLoaded=true; render(); return; }
   db.doc('memberships/'+email).onSnapshot(snap=>{ const d=snap.exists? snap.data(): null; S.mine = d && Array.isArray(d.depts) ? d.depts : []; S.myLeads = d && Array.isArray(d.leads) ? d.leads : []; S.oxPublic = !!(d && d.ox); S.oxGrantPages = (d && Array.isArray(d.oxPages)) ? d.oxPages : null; S.coDepts = (d && Array.isArray(d.coDepts)) ? d.coDepts : []; S.accessLoaded=true; resubscribe(); render(); },
     err=>{ console.warn('membership', err); S.mine=[]; S.myLeads=[]; S.accessLoaded=true; resubscribe(); render(); });
-  if(isAdmin()) db.doc('access/departments').onSnapshot(snap=>{ S.access = snap.exists? snap.data(): null; if(S.access && !S.access.mirrored) mirrorAccess(S.access, accLists(null)); render(); },
+  // accessDoc: the stored lists have answered at least once (an empty answer from the local cache does not count)
+  S.accessDoc=false;
+  if(isAdmin()) db.doc('access/departments').onSnapshot(snap=>{ if(!snap.exists && snap.metadata && snap.metadata.fromCache) return; const first=!S.accessDoc; S.accessDoc=true; S.access = snap.exists? snap.data(): null; if(S.access && !S.access.mirrored) mirrorAccess(S.access, accLists(null)); if(first){ S.accDraft=null; S.accLeadsDraft=null; S.accOxpDraft=null; if(S.view==='access') S.mainKey=''; } render(); },
     err=> console.warn('access', err));
 }
 // write each person's membership record from the lists; people dropped from every list get an empty record
@@ -3774,6 +3776,7 @@ function accOxpToggle(e, p){ S.accOxpDraft=S.accOxpDraft||accOxp(S.access); cons
 function accSeed(){ const d=accLists(S.access); if(!S.access){ const owners=((window.MARN_CONFIG||{}).owners)||[]; d['human-capital']=[...new Set([...d['human-capital'], ...owners.map(lc)])]; } return d; }
 function accessHTML(){
   if(!isAdmin()) return `<div class="notice"><h2>${esc(t('accessTitle'))}</h2><p>${esc(t('adminOnly'))}</p></div>`;
+  if(!S.accessDoc) return `<div class="notice"><h2>${esc(t('connecting'))}…</h2></div>`;
   if(!S.accDraft){ S.accDraft=accSeed(); S.accLeadsDraft=accLeads(S.access); }
   const D=S.accDraft, LD=S.accLeadsDraft||accLeads(S.access), dirty = !S.access || JSON.stringify(D)!==JSON.stringify(accLists(S.access)) || JSON.stringify(LD)!==JSON.stringify(accLeads(S.access)) || (!!S.accOxpDraft && JSON.stringify(S.accOxpDraft)!==JSON.stringify(accOxp(S.access))) || coAccDirty();
   const ceo=((window.MARN_CONFIG||{}).ceo||['loai@marn.com']).join(', ');
@@ -3804,6 +3807,7 @@ function accAdd(b){
 function accRm(b, i){ const e=S.accDraft[b][i]; S.accDraft[b].splice(i,1); if(S.accLeadsDraft && S.accLeadsDraft[b]) S.accLeadsDraft[b]=S.accLeadsDraft[b].filter(x=>x!==e); renderMain(true); }
 function accLead(b, i){ const e=S.accDraft[b][i]; if(!e) return; S.accLeadsDraft=S.accLeadsDraft||accLeads(S.access); const l=S.accLeadsDraft[b]=S.accLeadsDraft[b]||[]; const k=l.indexOf(e); if(k>=0) l.splice(k,1); else l.push(e); renderMain(true); }
 async function accSave(){
+  if(!S.accessDoc || !S.accDraft) return;
   const before=accLists(S.access), beforeL=accLeads(S.access), D=S.accDraft, now=new Date().toISOString(), by=lc(S.me.email);
   const LD={}; for(const id of DEPT_IDS) LD[id]=((S.accLeadsDraft||beforeL)[id]||[]).filter(e=>D[id].includes(e));
   const changes=ACC_IDS.map(b=>({b, added:D[b].filter(e=>!before[b].includes(e)), removed:before[b].filter(e=>!D[b].includes(e)), leadsAdded:(LD[b]||[]).filter(e=>!(beforeL[b]||[]).includes(e)), leadsRemoved:(beforeL[b]||[]).filter(e=>!(LD[b]||[]).includes(e))})).filter(c=>c.added.length||c.removed.length||c.leadsAdded.length||c.leadsRemoved.length);
