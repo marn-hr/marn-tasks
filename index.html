@@ -1641,6 +1641,164 @@ svg.fish .more{fill:var(--g5);font-size:12px;font-weight:700}
   .co-st.sm thead{display:table-header-group}
   .co-st.sm tbody{display:table-row-group}
 }
+/* ===== Company pages, part two (version 10): announcements, strategy, scorecards ===== */
+@media (min-width:1101px){ .co-doors{grid-template-columns:repeat(4,minmax(0,1fr))} }
+.co-door .tx .num{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* announcements: a list, newest first; the date is the anchor of each row */
+.an-list{display:flex;flex-direction:column;gap:10px;max-width:860px}
+.an{display:flex;gap:16px;min-width:0;padding:16px 18px;border:1px solid var(--g2);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow-1);cursor:pointer}
+.an:hover{border-color:var(--g4)}
+.an:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.an.pin{border-inline-start:3px solid var(--fg)}
+.an.draft{border-style:dashed}
+.an .when{flex:none;display:flex;flex-direction:column;align-items:center;width:52px;padding-top:2px;color:var(--g5);font-size:12px;line-height:1.35}
+.an .when b{font-size:26px;line-height:1;font-weight:700;color:var(--fg)}
+.an .when .y{font-size:11px}
+.an .tx{flex:1;min-width:0}
+.an .hd{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin-bottom:6px}
+.an .hd .from{font-size:12px;color:var(--g5)}
+.an h3{margin:0;font-size:17px;line-height:1.45;font-weight:700}
+.an .b{margin:6px 0 0;color:var(--g6);line-height:1.7;white-space:pre-line;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.an-new{padding:0 9px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-size:11px;font-weight:500;line-height:20px}
+.an-past{margin-top:22px;max-width:860px}
+.an-past h3{margin:0 0 10px;font-size:15px}
+.an-past .an{box-shadow:none;background:transparent}
+.an-past .an .when b{color:var(--g5)}
+.an-link{margin:0 0 12px}
+.an-link a{color:var(--accent);font-weight:500}
+
+/* strategy: one statement, a path of stages, two lists, four weighted areas, the values */
+.co-strat{max-width:1040px}
+.st-hero{margin:4px 0 26px}
+.st-hero .k{display:flex;gap:8px;align-items:center;font-size:12.5px;color:var(--g5);font-weight:500}
+.st-v .big{margin:6px 0 0;font-size:25px;line-height:1.55;font-weight:700;max-width:900px;text-wrap:balance}
+.st-m{margin-top:16px;padding-top:14px;border-top:1px solid var(--g2);max-width:900px}
+.st-m p{margin:4px 0 0;font-size:15px;line-height:1.8;color:var(--g6)}
+.st-sec{margin:0 0 26px;min-width:0}
+.st-sec>h2,.sc-co h2,.sc-dp h2{margin:0 0 10px;font-size:18px;line-height:1.4;font-weight:700}
+.st-sub{margin:-6px 0 12px;font-size:13px;color:var(--g5)}
+.st-path{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:0}
+.st-stage{position:relative;min-width:0;padding:26px 16px 0 0;padding-inline:0 16px}
+.st-stage::before{content:"";position:absolute;top:6px;inset-inline:0;height:2px;background:var(--g3)}
+.st-stage::after{content:"";position:absolute;top:0;inset-inline-start:0;box-sizing:border-box;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--fg)}
+.st-stage.past::after{border-color:var(--g4)}
+.st-stage.now::after{background:var(--fg)}
+.st-stage header{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+.st-stage .yr{font-size:22px;line-height:1.2;font-weight:700}
+.st-stage.past .yr{color:var(--g5)}
+.st-stage em{padding:0 9px;border-radius:999px;background:var(--fg);color:var(--bg);font-style:normal;font-size:11px;font-weight:500;line-height:20px}
+.st-stage>b{display:block;margin-top:4px;font-size:15.5px;line-height:1.5}
+.st-stage p{margin:4px 0 0;font-size:13.5px;line-height:1.7;color:var(--g6)}
+.st-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}
+.st-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--g2)}
+.st-list li{padding:10px 0;border-bottom:1px solid var(--g2)}
+.st-list li b{font-size:14.5px}
+.st-list li p{margin:2px 0 0;font-size:13.5px;line-height:1.7;color:var(--g6)}
+.st-list li .co-tag,.st-val .co-tag,.st-note .co-tag{margin-inline-start:8px}
+.st-wbar{display:flex;gap:3px;height:30px;margin-bottom:12px}
+.st-wbar span{display:flex;align-items:center;min-width:0;padding:0 10px;border-radius:6px;font-size:12px}
+.st-wbar .w0{background:var(--fg);color:var(--bg)} .st-wbar .w1{background:var(--g6);color:var(--bg)} .st-wbar .w2{background:var(--g4);color:var(--fg)} .st-wbar .w3{background:var(--g2);color:var(--fg)}
+.st-areas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.st-area{min-width:0;padding:14px 16px;border:1px solid var(--g2);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow-1)}
+.st-area header{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}
+.st-area header b{font-size:15.5px}
+.st-area .wt{font-size:12px;color:var(--g5)}
+.st-area .m{margin:4px 0 0;font-size:13.5px;line-height:1.6;font-weight:500}
+.st-kv{margin:10px 0 0;padding-top:8px;border-top:1px solid var(--g2)}
+.st-kv>div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 10px;padding:3px 0;font-size:13px}
+.st-kv dt{color:var(--g5)} .st-kv dd{margin:0;font-weight:500}
+.st-notes{margin:0 0 26px}
+.st-note{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;padding:14px 16px;border-radius:var(--radius);background:var(--g1)}
+.st-note>div{flex:1 1 320px;min-width:0}
+.st-note p{margin:2px 0 0;font-size:13.5px;line-height:1.7;color:var(--g6)}
+.st-vals{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 18px;border-top:2px solid var(--fg)}
+.st-val{min-width:0;padding:10px 0}
+.st-val b{font-size:14.5px}
+.st-val p{margin:2px 0 0;font-size:13px;line-height:1.65;color:var(--g6)}
+.co-strat [data-action="co-open"]{cursor:pointer;border-radius:6px}
+.co-strat [data-action="co-open"]:hover{background:var(--g1)}
+.co-strat .st-area[data-action="co-open"]:hover{background:var(--surface);border-color:var(--g4)}
+.co-strat [data-action="co-open"]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* scorecards: the company card as four tiles, then one department card as rows */
+.sc-co{margin:0 0 26px}
+.sc-co>header,.sc-dp>header{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;margin-bottom:10px}
+.sc-co>header h2,.sc-dp>header h2{margin:0}
+.sc-all{display:inline-flex;gap:6px;align-items:center;font-size:12.5px;color:var(--g5)}
+.sc-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.sc-tile{display:flex;flex-direction:column;gap:6px;min-width:0;padding:14px 16px;border:1px solid var(--g2);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow-1);cursor:pointer}
+.sc-tile:hover,.sc-row:not(.hd):hover{border-color:var(--g4)}
+.sc-tile:focus-visible,.sc-row:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sc-tile header{display:flex;justify-content:space-between;gap:8px;align-items:baseline;font-size:12.5px;color:var(--g5)}
+.sc-tile .wt{font-size:20px;line-height:1;font-weight:700;color:var(--fg)}
+.sc-tile .t{font-size:15px;line-height:1.5;min-height:3em}
+.sc-tile .fig{display:flex;justify-content:space-between;gap:8px;align-items:baseline;font-size:12.5px;color:var(--g5)}
+.sc-tile .fig b{font-size:15px;color:var(--fg)}
+.sc-tile footer{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:4px}.sc-tile footer small{font-size:11.5px}
+.sc-st{display:inline-block;border:1px solid var(--g3);border-radius:999px;padding:0 10px;font-size:11.5px;font-weight:500;line-height:20px;white-space:nowrap}
+.sc-st.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.sc-st.watch{border-color:var(--fg);color:var(--fg)}
+.sc-st.behind{background:var(--fg);border-color:var(--fg);color:var(--bg)}
+.sc-st.no{border-style:dashed;color:var(--g5)}
+.sc-card{border:1px solid var(--g2);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow-1);overflow:hidden}
+.sc-hd{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--g2)}
+.sc-hd>b{font-size:16px}
+.sc-hd .sp{flex:1}
+.sc-hd .warn{color:var(--fg);font-weight:700}
+.sc-row{display:grid;grid-template-columns:minmax(0,3fr) minmax(120px,1.3fr) minmax(0,.9fr) minmax(0,1.1fr) minmax(0,1.1fr) minmax(0,1.5fr);gap:0 12px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--g2);border-inline-start:2px solid transparent;font-size:13.5px}
+.sc-row:last-child{border-bottom:0}
+.sc-row.hd{padding-block:8px;background:var(--g1);font-size:12px;color:var(--g5)}
+.sc-row:not(.hd){cursor:pointer}
+.sc-row:not(.hd):hover{border-inline-start-color:var(--fg)}
+.sc-row .m{min-width:0}
+.sc-row .m b{display:block;font-size:14px;line-height:1.5;font-weight:500}
+.sc-row .m small{display:block;font-size:11.5px;color:var(--g5)}
+.sc-row .m .co-tag{margin-top:4px}
+.sc-row .ar,.sc-row .m i.ar{display:block;font-style:normal;font-size:11.5px;color:var(--g5)}
+.sc-row .w{display:flex;align-items:center;gap:8px}
+.sc-row .w b{min-width:34px}
+.sc-row .wb{flex:1;display:block;max-width:110px;height:6px;border-radius:3px;background:var(--g2);overflow:hidden}
+.sc-row .wb i{display:block;height:100%;background:var(--fg)}
+.sc-row .tg{font-weight:700}
+.sc-row em{font-style:normal;font-weight:400;color:var(--g5)}
+.sc-row small{margin-inline-start:6px;font-size:11.5px;color:var(--g5)}
+.sc-row .st{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between}
+.sc-in{height:28px;padding:0 10px;font-size:12.5px}
+.sc-figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 12px}
+.sc-figs>div{min-width:0;padding:10px 12px;border:1px solid var(--g2);border-radius:var(--radius);background:var(--surface)}
+.sc-figs span{display:block;font-size:12px;color:var(--g5)}
+.sc-figs b{font-size:18px;line-height:1.4}
+.sc-ms{display:flex;flex-wrap:wrap;gap:6px}
+.sc-ms span{display:inline-flex;gap:6px;align-items:baseline;padding:2px 10px;border:1px solid var(--g2);border-radius:999px;font-size:12.5px}
+.sc-ms i{font-style:normal;color:var(--g5)}
+.sc-act{margin:0 0 12px}
+.sc-hint{margin:8px 0 0;font-size:12.5px}
+.sc-adlg{max-width:460px}
+@media (max-width:1100px){ .st-areas,.sc-tiles{grid-template-columns:repeat(2,minmax(0,1fr))} .st-vals{grid-template-columns:repeat(3,minmax(0,1fr))} }
+@media (max-width:760px){
+  .st-v .big{font-size:20px}
+  .st-two{grid-template-columns:minmax(0,1fr)}
+  .st-path{grid-auto-flow:row;grid-auto-columns:auto;gap:0}
+  .st-stage{padding:0 0 18px;padding-inline:26px 0}
+  .st-stage::before{top:0;bottom:0;inset-inline:6px auto;width:2px;height:auto}
+  .st-stage:last-child::before{bottom:auto;height:8px}
+  .st-stage::after{top:4px}
+  .st-vals{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sc-row.hd{display:none}
+  .sc-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;padding:12px 14px}
+  .sc-row .m,.sc-row .st{grid-column:1/-1}
+  .sc-row [data-l]::before{content:attr(data-l);display:block;font-size:11.5px;font-weight:400;color:var(--g5)}
+  .sc-row .w{flex-wrap:wrap} .sc-row .w::before{flex-basis:100%}
+  .sc-row .w .wb{max-width:90px}
+}
+@media (max-width:640px){
+  .an{gap:12px;padding:14px}
+  .an .when{width:40px} .an .when b{font-size:21px}
+  .st-areas,.sc-tiles{grid-template-columns:minmax(0,1fr)}
+  .sc-tile .t{min-height:0}
+  .sc-figs{grid-template-columns:minmax(0,1fr)}
+}
 
 /* ---------- ask for an update (14 Dec 2026): one accent, used for the action asked of a person ---------- */
 .ask-tag{display:inline-flex;align-items:center;gap:5px;margin-inline-start:6px;border:1px solid var(--accent);border-radius:999px;padding:0 9px;font-size:11.5px;font-weight:600;line-height:20px;white-space:nowrap;color:var(--accent);background:var(--accent-soft);vertical-align:middle}
@@ -6288,10 +6446,13 @@ const coCanRead=()=> !!S.me.email && (isAdmin() || isCEO() || (S.mine||[]).lengt
 const coAllDepts=()=> OX_DEPTS.map(d=>d[0]);
 const coMyDepts=()=> !canWrite()? [] : (isAdmin() || isCEO())? coAllDepts() : coAllDepts().filter(d=> (S.coDepts||[]).includes(d) || (S.myLeads||[]).includes(d));
 const coEdits=(d)=> coMyDepts().includes(d);
-const coCanAdd=(p)=> p==='road'? coEdits('technology') : p==='sales'? coEdits('sales') : coMyDepts().length>0;
-const coCanEditRec=(r)=> !!r && (r.page==='road'? coEdits('technology') : coEdits(r.dept));
+// Version 10 (15 Dec 2026): announcements are posted by Human Capital and the CEO Office, everyone else proposes; the strategy and the scorecard definitions are kept by the administrators and the CEO, and a department's editors enter its monthly actuals
+const coTop=()=> canWrite() && (isAdmin() || isCEO());
+const CO_ANN_FROM=['human-capital','ceo-office'];
+const coCanAdd=(p)=> p==='road'? coEdits('technology') : p==='sales'? coEdits('sales') : p==='ann'? CO_ANN_FROM.some(d=>coEdits(d)) : (p==='strat' || p==='score')? coTop() : coMyDepts().length>0;
+const coCanEditRec=(r)=> !!r && (r.page==='road'? coEdits('technology') : r.page==='ann'? (CO_ANN_FROM.includes(r.dept) && coEdits(r.dept)) : (r.page==='strat' || r.page==='score')? coTop() : coEdits(r.dept));
 // proposals: anyone who reads the pages may propose an item. It stays a draft, seen by its proposer and by whoever edits that department, until one of them confirms it.
-const CO_PROP_HIDE={ach:['st','hi','share'], jz:['draft'], road:['draft','st','rel']};
+const CO_PROP_HIDE={ach:['st','hi','share'], jz:['draft'], road:['draft','st','rel'], ann:['draft','pin','until']};
 const coCanPropose=(p)=> canWrite() && coCanRead() && !!CO_PROP_HIDE[p];
 const coMine=(r)=> !!r && !!r.prop && lc(r.prop.byEmail)===myMail();
 const coCanChange=(r)=> coCanEditRec(r) || (canWrite() && coMine(r) && coIsDraft(r));
@@ -6309,7 +6470,7 @@ function coSubscribe(){
   ];
 }
 const coIsDraft=(r)=> r.page==='ach'? r.st!=='ok' : !!r.draft;
-const coSees=(r)=> !!r && (!coIsDraft(r) || r.page==='road' || coCanEditRec(r) || coMine(r));   // on the roadmap every reader sees everything, drafts and proposals included, marked "to confirm" (decision of 15 Dec 2026); elsewhere a draft shows to its proposer and its editors
+const coSees=(r)=> !!r && (!coIsDraft(r) || r.page==='road' || coCanEditRec(r) || coMine(r) || (r.page==='score' && coEdits(r.dept)));   // on the roadmap every reader sees everything, drafts and proposals included, marked "to confirm" (decision of 15 Dec 2026); elsewhere a draft shows to its proposer and its editors
 const coList=(p)=> [...S.co.values()].filter(r=>r.page===p && coSees(r));
 const coTx=(r, k)=>{ const a=String(r[k+'Ar']||'').trim(), e=String(r[k+'En']||'').trim(); return L()==='ar'? (a||e) : (e||a); };
 const coNum=(n)=> (n===null || n===undefined || isNaN(n))? '' : Math.round(n).toLocaleString('en-US');
@@ -6335,18 +6496,19 @@ async function coRemove(id){ try{ await S.db.collection('co').doc(id).delete(); 
 
 /* ----- shell ----- */
 function coRailHTML(sep){
-  if(!coCanRead()) return ''; const n=coOpenJz().length; S.coRailN=n;
-  return `${sep?'<span class="rsep"></span>':''}<h4>${esc(cot('grp'))}</h4>`+CO_PAGES.map(p=>`<button class="item ${S.view==='co'&&S.coPage===p?'on':''}" data-action="nav" data-nav="co:${p}" type="button" title="${esc(cot('p_'+p))}"><span class="ibox">${CO_IC[p]}</span><span class="lbl">${esc(cot('p_'+p))}</span>${p==='jz' && n? `<span class="cnt">${n}</span>` : ''}</button>`).join('');
+  if(!coCanRead()) return ''; const n=coOpenJz().length; S.coRailN=n; if(!(S.view==='co' && S.coPage==='ann')) S.coUI.annOn=false;
+  return `${sep?'<span class="rsep"></span>':''}<h4>${esc(cot('grp'))}</h4>`+CO_PAGES.map(p=>`<button class="item ${S.view==='co'&&S.coPage===p?'on':''}" data-action="nav" data-nav="co:${p}" type="button" title="${esc(cot('p_'+p))}"><span class="ibox">${CO_IC[p]}</span><span class="lbl">${esc(cot('p_'+p))}</span>${p==='jz' && n? `<span class="cnt">${n}</span>` : (p==='ann' && co3Unread())? `<span class="cnt">${co3Unread()}</span>` : ''}</button>`).join('');
 }
 function coHomeHTML(){
   if(!coCanRead()) return ''; const y=todayISO().slice(0,4), ach=coList('ach').filter(r=>String(r.date||'').slice(0,4)===y), S2=coSalesCalc(y), nx=coUpcoming()[0];
   const num={ ach:ach.length, ytd:ach.filter(r=>r.st==='ok' && r.share!==false).length, jz:coOpenJz().length, road: nx? coMonS(nx.m) : '·', sales: S2.ytdPct===null? '·' : S2.ytdPct+'%' };
-  return `<div class="ov-sec"><h2>${esc(cot('homeT'))}</h2><p>${esc(cot('homeS'))}</p></div><div class="co-doors">${CO_PAGES.map(p=>`<a href="#co/${p}" class="co-door" data-action="nav" data-nav="co:${p}"><span class="ibox">${CO_IC[p]}</span><span class="tx"><b>${esc(cot('p_'+p))}</b><span class="num">${esc(String(num[p]))}</span></span></a>`).join('')}</div>`;
+  return `<div class="ov-sec"><h2>${esc(cot('homeT'))}</h2><p>${esc(cot('homeS'))}</p></div><div class="co-doors">${CO_PAGES.map(p=>`<a href="#co/${p}" class="co-door" data-action="nav" data-nav="co:${p}"><span class="ibox">${CO_IC[p]}</span><span class="tx"><b>${esc(cot('p_'+p))}</b><span class="num">${esc(String(num[p]??co3Door(p)))}</span></span></a>`).join('')}</div>`;
 }
 function coRenderMain(main, force){
   if(!coCanRead()){ S.view='home'; setHash(); return false; }
   if(!coPage(S.coPage)) S.coPage='ach';
   const k=['co', S.coPage, S.lang, S.coRev||0, S.coUI.rev||0, S.me.canWrite, (S.coDepts||[]).join(','), (S.myLeads||[]).join(',')].join('|');
+  if(S.coPage==='ann') co3AnnEnter();
   if(k!==S.mainKey || force){ S.mainKey=k; main.innerHTML=coMainHTML(); coRoadPlace(main); }
   return true;
 }
@@ -6359,10 +6521,13 @@ function coMainHTML(){
   if(p==='ach' || p==='ytd') add('ach', 'newAch', 'propAch');
   if(p==='jz') add('jz', 'newJz', 'propJz');
   if(p==='road') add('road', 'newRoad', 'propRoad');
+  if(p==='ann') add('ann', 'newAnn', 'propAnn');
+  if(p==='strat') add('strat', 'newStrat', '');
+  if(p==='score') add('score', 'newScore', '');
   let h=`<div class="vhead"><h1>${esc(cot('p_'+p))}</h1><div class="actions">${acts.join('')}</div></div><p class="co-sub">${esc(cot('s_'+p))}</p>`;
   if(S.coErr) return h+`<div class="empty"><b>${esc(cot('loadErr'))}</b></div>`;
   if(!S.coLoaded) return h+`<div class="empty"><b>${esc(cot('loading'))}</b></div>`;
-  return h+`<div class="co co-${p}">${p==='ach'? coAchHTML() : p==='ytd'? coYtdHTML() : p==='jz'? coJzHTML() : p==='road'? coRoadHTML() : coSalesHTML()}</div>`;
+  return h+`<div class="co co-${p}">${p==='ach'? coAchHTML() : p==='ytd'? coYtdHTML() : p==='jz'? coJzHTML() : p==='road'? coRoadHTML() : p==='ann'? co3AnnHTML() : p==='strat'? co3StratHTML() : p==='score'? co3ScoreHTML() : coSalesHTML()}</div>`;
 }
 const coYearBar=()=>{ const y=coY(); return `<div class="co-bar"><button type="button" class="btn sm" data-action="co-year" data-n="-1" aria-label="${esc(cot('prevY'))}" title="${esc(cot('prevY'))}">${L()==='ar'?'›':'‹'}</button><b class="num">${esc(y)}</b><button type="button" class="btn sm" data-action="co-year" data-n="1" aria-label="${esc(cot('nextY'))}" title="${esc(cot('nextY'))}">${L()==='ar'?'‹':'›'}</button>`; };
 const coChip=(act, val, label, on, n)=> `<button type="button" class="co-chip ${on?'on':''}" data-action="${act}" data-v="${esc(val)}" aria-pressed="${on}">${esc(label)}${n===undefined?'':` <span class="num">${n}</span>`}</button>`;
@@ -6538,7 +6703,7 @@ const CO_FORM={
   jz:[CF('title','text','Item','البند',{req:1, max:200, full:1}), CF('detail','area','What is needed from Jahez','المطلوب من جاهز',{max:800, full:1}), CF('dept','dept','Marn department','إدارة مرن',{req:1}), CF('owner','text','Owner at Marn','المسؤول في مرن',{max:100}), CF('jdept','sel','Jahez function','الجهة في جاهز',{opts:CO_JD, def:'other'}), CF('jwho','text','Position at Jahez','المنصب المعني في جاهز',{max:120}), CF('asked','date','First asked on','تاريخ أول طلب',{req:1}), CF('need','date','Needed by','مطلوب قبل'), CF('pr','sel','Priority','الأولوية',{opts:CO_PR, def:'med'}), CF('lvl','sel','Escalation level','مستوى التصعيد',{opts:CO_LVL, def:'0'}), CF('st','sel','Status','الحالة',{opts:CO_JST, def:'open'}), CF('ref','text','Reference (email subject and date)','المرجع (عنوان الرسالة وتاريخها)',{max:200}), CF('impact','area','Impact if delayed','الأثر إن تأخر',{max:600, full:1}), CF('next','text','Next step','الخطوة التالية',{max:240, full:1}), CF('note','area','Follow-up note (added to the log)','ملاحظة متابعة (تُضاف إلى السجل)',{max:600, full:1, virtual:1}), CF('draft','check','To confirm','للتأكيد')],
   road:[CF('tAr','text','Feature (Arabic)','الميزة (بالعربية)',{max:120}), CF('tEn','text','Feature (English)','الميزة (بالإنجليزية)',{max:120, ltr:1}), CF('prod','sel','Product','المنتج',{opts:CO_PROD, def:'other'}), CF('st','sel','Status','الحالة',{opts:CO_RST, def:'plan'}), CF('eta','month','Target month','الشهر المستهدف'), CF('rel','date','Released on','تاريخ الإطلاق'), CF('vAr','area','The value it adds (Arabic)','ما تضيفه من قيمة (بالعربية)',{max:500}), CF('vEn','area','The value it adds (English)','ما تضيفه من قيمة (بالإنجليزية)',{max:500, ltr:1}), CF('pAr','area','The problem it solves (Arabic)','المشكلة التي تحلها (بالعربية)',{max:500}), CF('pEn','area','The problem it solves (English)','المشكلة التي تحلها (بالإنجليزية)',{max:500, ltr:1}), CF('who','text','Who benefits','المستفيد',{max:200}), CF('owner','text','Owner','المسؤول',{max:100}), CF('details','area','Details','التفاصيل',{max:1200, full:1}), CF('draft','check','To confirm','للتأكيد')]
 };
-function coBlank(p){ const x={page:p}; for(const f of CO_FORM[p]) if(f.def!==undefined) x[f.k]=f.def; if(p!=='road' && !coMyDepts().length){ const home=(S.mine||[]).filter(d=>coAllDepts().includes(d)); if(home.length===1) x.dept=home[0]; } if(p==='ach'){ x.date=todayISO(); const md=coMyDepts(); if(md.length===1) x.dept=md[0]; else if(S.coUI.dept && md.includes(S.coUI.dept)) x.dept=S.coUI.dept; } if(p==='jz'){ x.asked=todayISO(); const md=coMyDepts(); if(md.length===1) x.dept=md[0]; x.owner=myName()||''; } return x; }
+function coBlank(p){ const x={page:p}; for(const f of CO_FORM[p]) if(f.def!==undefined) x[f.k]=f.def; if(p!=='road' && !coMyDepts().length){ const home=(S.mine||[]).filter(d=>coAllDepts().includes(d)); if(home.length===1) x.dept=home[0]; } if(p==='ach'){ x.date=todayISO(); const md=coMyDepts(); if(md.length===1) x.dept=md[0]; else if(S.coUI.dept && md.includes(S.coUI.dept)) x.dept=S.coUI.dept; } if(p==='jz'){ x.asked=todayISO(); const md=coMyDepts(); if(md.length===1) x.dept=md[0]; x.owner=myName()||''; } if(p==='ann'){ x.date=todayISO(); x.dept=CO_ANN_FROM.find(d=>coEdits(d)) || 'human-capital'; } if(p==='strat') x.dept='ceo-office'; if(p==='score'){ x.dept=S.coUI.sdept||'ceo-office'; x.year=co3Year(); } return x; }
 function coOpenDlg(id, page){
   const r= id? S.co.get(id) : null, p= r? r.page : page; if(!CO_FORM[p] || (id && !coSees(r)) || (!r && !coCanAdd(p) && !coCanPropose(p))) return;
   S.coUI.dlg={id: r? r.id : '', page:p, mode: r? 'view' : 'edit', draft: r? JSON.parse(JSON.stringify(r)) : coBlank(p), confirm:false, bad:[]}; if(r && p==='ach' && r.share===undefined) S.coUI.dlg.draft.share=true; coDlg();
@@ -6558,27 +6723,29 @@ function coViewHTML(D){
   const r=D.draft, p=D.page, row=(l, v)=> String(v??'').trim()? `<div class="vr"><span>${esc(l)}</span><div><bdi>${esc(String(v))}</bdi></div></div>` : '', blk=(l, v)=> String(v??'').trim()? `<div class="vb"><span>${esc(l)}</span><p><bdi>${esc(String(v))}</bdi></p></div>` : '';
   const pby= (r.prop && (coCanEditRec(r) || coMine(r) || (r.page==='road' && coIsDraft(r))))? `<p class="co-upd co-pby muted">${esc(cot('propByL'))} <bdi>${esc(r.prop.by||r.prop.byEmail||'')}</bdi> · <span class="num">${esc(fmtDate(String(r.prop.at||'').slice(0,10)))}</span></p>` : '';
   const upd= pby+(r.updatedAt? `<p class="co-upd muted">${esc(cot('vUpdL'))} <span class="num">${esc(fmtDate(String(r.updatedAt).slice(0,10)))}</span> · <bdi>${esc(r.updatedBy||r.updatedByEmail||'')}</bdi></p>` : '');
+  if(p==='ann' || p==='strat' || p==='score') return co3ViewHTML(r, upd, row, blk);
   if(p==='ach') return `<div class="co-view"><div class="tags">${coTag('', deptName(r.dept)||'')}${r.date? coTag('', fmtDate(r.date)) : ''}${r.st==='ok'? coTag('ok', coOpt(CO_ACH_ST,'ok')) : coTag('draft', cot('draftTag'))}${coPropTag(r)}${r.hi? coTag('hi', cot('hiTag')) : ''}${r.share===false? coTag('', cot('noShare')) : ''}</div>${coTx(r,'m')? `<div class="co-m big num"><bdi>${esc(coTx(r,'m'))}</bdi></div>` : ''}<h3 id="co-h">${coBi(coTx(r,'t'))}</h3>${blk(cot('cImpact'), coTx(r,'i'))}${row(cot('vSrc'), r.src)}${upd}</div>`;
   if(p==='jz'){ const a=coJzAge(r), log=Array.isArray(r.log)? r.log : [];
     return `<div class="co-view"><div class="tags">${coJstHTML(r)}${coLvlHTML(r)}${r.draft? coTag('draft', cot('draftTag')) : ''}${coPropTag(r)}</div><h3 id="co-h">${coBi(r.title||'')}</h3>${blk(cot('vDetail'), r.detail)}<div class="vg">${row(cot('cMarn'), deptName(r.dept))}${row(cot('vOwner'), r.owner)}${row(cot('cJahez'), coOpt(CO_JD, r.jdept||'other')+(r.jwho? ' · '+r.jwho : ''))}${row(cot('cLvl'), coOpt(CO_LVL, coLvl(r)))}${row(cot('cAsked'), r.asked? fmtDate(r.asked) : '')}${row(coJzOpen(r)? cot('cAge') : cot('cAgeClosed'), a===null? '' : a)}${row(cot('cNeed'), r.need? fmtDate(r.need) : '')}${row(optL(CO_FORM.jz.find(f=>f.k==='pr').label), coOpt(CO_PR, r.pr||'med'))}${row(cot('vRef'), r.ref)}</div>${blk(cot('vImpact'), r.impact)}${blk(cot('cNext'), r.next)}<div class="vb"><span>${esc(cot('jLog'))}</span>${log.length? `<ul class="co-log">${log.slice().reverse().map(e=>`<li><span class="num">${esc(fmtDate(String(e.at||'').slice(0,10)))}</span><div><bdi>${esc(e.text||'')}</bdi><small>${esc(e.by||'')}</small></div></li>`).join('')}</ul>` : `<p class="muted">${esc(cot('jLogNone'))}</p>`}</div>${upd}</div>`; }
   const m=coRoadM(r);
   return `<div class="co-view"><div class="tags">${coTag('', coOpt(CO_PROD, r.prod||'other'))}<span class="co-ft s-${esc(r.st||'plan')} demo"><span>${esc(coOpt(CO_RST, r.st||'plan'))}</span></span>${m? coTag('', coMonS(m)+' '+m.slice(0,4)) : coTag('', cot('rNoDate'))}${r.draft? coTag('draft', cot('draftTag')) : ''}${coPropTag(r)}</div><h3 id="co-h">${coBi(coTx(r,'t'))}</h3>${blk(cot('vValue'), coTx(r,'v'))}${blk(cot('vProblem'), coTx(r,'p'))}${blk(cot('vWho'), r.who)}${blk(cot('vDetails'), r.details)}${row(cot('vOwner'), r.owner)}${upd}</div>`;
 }
+const CO_NEWK={ach:['newAch','propAch'], jz:['newJz','propJz'], road:['newRoad','propRoad'], ann:['newAnn','propAnn'], strat:['newStrat','newStrat'], score:['newScore','newScore']};
 function coDlg(){
   let host=$('#cohost'); const D=S.coUI.dlg;
   if(!D){ if(host) host.innerHTML=''; return; }
   if(!host){ host=document.createElement('div'); host.id='cohost'; document.getElementById('app').appendChild(host); }
   const cur= D.id? (S.co.get(D.id)||D.draft) : null, can= D.id? coCanChange(cur) : (coCanAdd(D.page) || coCanPropose(D.page));
   const prop= D.id? !coCanEditRec(cur) : !coCanAdd(D.page);   // the form of a proposer: no status, no flags
-  if(D.mode==='view'){ host.innerHTML=`<div class="onb-ov" data-action="co-ov"><div class="onb-dlg co-dlg" role="dialog" aria-modal="true" aria-labelledby="co-h">${D.id? askBoxHTML('co', D.id) : ''}${coViewHTML(D)}<div class="onb-acts">${can? `<button type="button" class="btn primary" data-action="co-edit">${esc(cot('edit'))}</button>` : ''}<button type="button" class="btn" data-action="co-cancel">${esc(cot('close'))}</button><span class="sp"></span>${D.id? askBtnHTML('co', D.id) : ''}</div></div></div>`; return; }
-  const title= D.id? cot('edit') : cot(prop? (D.page==='ach'? 'propAch' : D.page==='jz'? 'propJz' : 'propRoad') : (D.page==='ach'? 'newAch' : D.page==='jz'? 'newJz' : 'newRoad')).replace(/^\+\s*/, '');
-  host.innerHTML=`<div class="onb-ov" data-action="co-ov"><div class="onb-dlg co-dlg" role="dialog" aria-modal="true" aria-labelledby="co-h"><h3 id="co-h">${esc(title)}</h3>${prop? `<p class="co-pnote">${esc(cot(D.page==='road'? 'propNoteRoad' : 'propNote'))}</p>` : ''}<div class="fgrid">${CO_FORM[D.page].filter(f=> !(prop && CO_PROP_HIDE[D.page].includes(f.k))).map(f=>coFieldHTML(f, D.draft, D.bad)).join('')}</div>${D.bad.length? `<p class="co-err" role="alert">${esc(cot('need'))}</p>` : ''}<div class="onb-acts"><button type="button" class="btn primary" data-action="co-save">${esc(cot('save'))}</button><button type="button" class="btn" data-action="co-cancel">${esc(cot('cancel'))}</button><span class="sp"></span>${D.id && can? `<button type="button" class="btn${D.confirm?' primary':''}" data-action="co-del">${esc(cot(D.confirm?'delAsk':'del'))}</button>` : ''}</div></div></div>`;
+  if(D.mode==='view'){ host.innerHTML=`<div class="onb-ov" data-action="co-ov"><div class="onb-dlg co-dlg" role="dialog" aria-modal="true" aria-labelledby="co-h">${D.id? askBoxHTML('co', D.id) : ''}${coViewHTML(D)}<div class="onb-acts">${can? `<button type="button" class="btn primary" data-action="co-edit">${esc(cot('edit'))}</button>` : ''}<button type="button" class="btn" data-action="co-cancel">${esc(cot('close'))}</button><span class="sp"></span>${D.id && D.page!=='strat' && D.page!=='score'? askBtnHTML('co', D.id) : ''}</div></div></div>`; return; }
+  const title= D.id? cot('edit') : cot((CO_NEWK[D.page]||['edit','edit'])[prop?1:0]).replace(/^\+\s*/, '');
+  host.innerHTML=`<div class="onb-ov" data-action="co-ov"><div class="onb-dlg co-dlg" role="dialog" aria-modal="true" aria-labelledby="co-h"><h3 id="co-h">${esc(title)}</h3>${prop? `<p class="co-pnote">${esc(cot(D.page==='road'? 'propNoteRoad' : D.page==='ann'? 'propNoteAnn' : 'propNote'))}</p>` : ''}<div class="fgrid">${CO_FORM[D.page].filter(f=> !(prop && CO_PROP_HIDE[D.page].includes(f.k))).map(f=>coFieldHTML(f, D.draft, D.bad)).join('')}</div>${D.bad.length? `<p class="co-err" role="alert">${esc(cot('need'))}</p>` : ''}<div class="onb-acts"><button type="button" class="btn primary" data-action="co-save">${esc(cot('save'))}</button><button type="button" class="btn" data-action="co-cancel">${esc(cot('cancel'))}</button><span class="sp"></span>${D.id && can? `<button type="button" class="btn${D.confirm?' primary':''}" data-action="co-del">${esc(cot(D.confirm?'delAsk':'del'))}</button>` : ''}</div></div></div>`;
 }
 async function coSaveDlg(){
   const U=S.coUI, D=U.dlg; if(!D || D.mode!=='edit') return false; const x=D.draft, p=D.page, prev= D.id? S.co.get(D.id) : null, bad=[];
   for(const f of CO_FORM[p]) if(f.req && !String(x[f.k]??'').trim()) bad.push(f.k);
-  if((p==='ach' || p==='road') && !String(x.tAr||'').trim() && !String(x.tEn||'').trim()) bad.push('tAr','tEn');
-  if(p!=='road' && x.dept && !coEdits(x.dept) && coMyDepts().length) bad.push('dept');   // someone who edits a department keeps to it; someone who edits none proposes
+  if(['ach','road','ann','strat','score'].includes(p) && !String(x.tAr||'').trim() && !String(x.tEn||'').trim()) bad.push('tAr','tEn');
+  if(!['road','ann','strat','score'].includes(p) && x.dept && !coEdits(x.dept) && coMyDepts().length) bad.push('dept');   // someone who edits a department keeps to it; someone who edits none proposes
   if(bad.length){ D.bad=bad; coDlg(); const el=$('#cf-'+bad[0]); if(el) el.focus(); return false; }
   const rec={...x, id:D.id||undefined, page:p};
   if(p==='jz'){ const log=Array.isArray(prev && prev.log)? prev.log.slice() : [], now=new Date().toISOString(), by=myName()||myMail(), add=(tx)=> log.push({at:now, by, text:tx});
@@ -6587,6 +6754,7 @@ async function coSaveDlg(){
     if(String(x.note||'').trim()) add(String(x.note).trim());
     rec.log=log.slice(-30); delete rec.note; rec.closed= coJzOpen(rec)? '' : ((prev && !coJzOpen(prev) && prev.closed) || todayISO()); }
   if(p==='road' && rec.st==='live' && !rec.rel) rec.rel=todayISO();
+  if(p==='ann' || p==='strat' || p==='score') co3Prep(rec, prev);
   const wasProp=!coCanEditRec(rec), fresh=!D.id;
   const id=await coSave(rec); if(!id) return false; U.dlg=null; coDlg();
   if(wasProp) toast(fresh? cot('propSent')(deptName(p==='road'? 'technology' : rec.dept)) : cot('propSaved'));
@@ -6706,6 +6874,228 @@ document.addEventListener('keydown', (ev)=>{
   else if((ev.key==='Enter' || ev.key===' ') && ev.target && ev.target.dataset && ev.target.dataset.action==='co-open' && ev.target.tagName!=='BUTTON'){ ev.preventDefault(); coOpenDlg(ev.target.dataset.id); }
   else if(ev.key==='Enter' && ev.target && ev.target.dataset && ev.target.dataset.sf){ ev.preventDefault(); const b=document.querySelector('#cohost2 [data-action="co-ssave"]'); if(b) b.click(); }
 });
+
+/* ===== Company pages, part two (version 10, 15 Dec 2026): announcements, the simplified strategy, the department scorecards =====
+   Three more pages in the "Company" group, read by the same people as the other company pages.
+   ann    Company announcements. Posted by Human Capital and the CEO Office; everyone else proposes one, which waits as a draft until it is confirmed.
+   strat  The strategy in plain words, as blocks: vision, mission, the stages of the path, where we play, how we win, the measured areas, the values.
+          Kept by the administrators and the CEO.
+   score  The scorecards cascaded from the strategy: the company card and one card per department, per year. A measure has an area of the company
+          card, a weight, a target and monthly actuals. Definitions are kept by the administrators and the CEO; a department's editors enter its actuals.
+   The records live in the same collection as the other company pages (co) and follow the same access rule; none of their content is in this file. */
+CO_PAGES.unshift('ann','strat','score');
+Object.assign(CO_IC, {
+  ann:IC('<path d="M4 10v4h3l6 4V6l-6 4z"/><path d="M16.5 9a4 4 0 0 1 0 6"/><path d="M7 14v4.5"/>'),
+  strat:IC('<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>'),
+  score:IC('<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 16v-3M12 16V8M16 16v-5"/>')
+});
+const CO3_CAT=[['gen',O('General','عام')],['ceo',O('From the CEO','من الرئيس التنفيذي')],['hc',O('People','الموظفون')],['pol',O('Policies','السياسات')],['sys',O('Systems','الأنظمة')],['ev',O('Events','الفعاليات')]];
+const CO3_FROM=OX_DEPTS.filter(d=>CO_ANN_FROM.includes(d[0]));
+const CO3_KIND=[['vision',O('Vision','الرؤية')],['mission',O('Mission','الرسالة')],['stage',O('Stage of the path','مرحلة في المسار')],['play',O('Where we play','أين نلعب')],['win',O('How we win','كيف نفوز')],['area',O('Measured area','مجال نقيسه')],['value',O('Value','قيمة')],['note',O('Note','ملاحظة')]];
+const CO3_AREA=[['fin',O('Finance','المالية')],['cust',O('Customers','العملاء')],['ops',O('Operational excellence','التميز التشغيلي')],['ppl',O('People','الموظفون')]];
+const CO3_UNIT=[['pct',O('Percent','نسبة مئوية')],['sar',O('Saudi riyals','ريال')],['num',O('Count','عدد')],['days',O('Days','أيام')]];
+const CO3_DIR=[['up',O('Higher is better','الأعلى أفضل')],['down',O('Lower is better','الأدنى أفضل')]];
+const CO3_SK=[['level',O('A level read each month','مستوى يُقرأ كل شهر')],['sum',O('Adds up through the year','يتراكم خلال السنة')]];
+CO_KEYS.ann=['dept','tAr','tEn','bAr','bEn','cat','date','until','pin','link','draft','pubAt'];
+CO_KEYS.strat=['dept','kind','ord','tag','tAr','tEn','bAr','bEn','mAr','mEn','draft'];
+CO_KEYS.score=['dept','year','area','ord','code','tAr','tEn','unit','dir','kind','w','base','target','oAr','oEn','sAr','sEn','act','draft'];
+CO_FORM.ann=[CF('tAr','text','Title (Arabic)','العنوان (بالعربية)',{max:140}), CF('tEn','text','Title (English)','العنوان (بالإنجليزية)',{max:140, ltr:1}), CF('bAr','area','Text (Arabic)','النص (بالعربية)',{max:2000}), CF('bEn','area','Text (English)','النص (بالإنجليزية)',{max:2000, ltr:1}), CF('cat','sel','Category','التصنيف',{opts:CO3_CAT, def:'gen'}), CF('dept','sel','From','الجهة',{opts:CO3_FROM, def:'human-capital'}), CF('date','date','Date','التاريخ',{req:1}), CF('until','date','Show until (optional)','يُعرض حتى (اختياري)'), CF('link','text','Link (optional)','رابط (اختياري)',{max:300, ltr:1, full:1}), CF('pin','check','Pin to the top','تثبيت في الأعلى'), CF('draft','check','To confirm','للتأكيد')];
+CO_FORM.strat=[CF('kind','sel','Kind of block','نوع الفقرة',{opts:CO3_KIND, def:'note'}), CF('ord','text','Order','الترتيب',{max:4, ltr:1}), CF('tAr','text','Title (Arabic)','العنوان (بالعربية)',{max:120}), CF('tEn','text','Title (English)','العنوان (بالإنجليزية)',{max:120, ltr:1}), CF('bAr','area','Text (Arabic)','النص (بالعربية)',{max:900}), CF('bEn','area','Text (English)','النص (بالإنجليزية)',{max:900, ltr:1}), CF('tag','text','Year or weight','السنة أو الوزن',{max:12, ltr:1}), CF('mAr','text','What we measure (Arabic)','ما نقيسه (بالعربية)',{max:120}), CF('mEn','text','What we measure (English)','ما نقيسه (بالإنجليزية)',{max:120, ltr:1}), CF('draft','check','To confirm','للتأكيد')];
+CO_FORM.score=[CF('dept','dept','Department','الإدارة',{req:1}), CF('year','text','Year','السنة',{max:4, ltr:1, req:1}), CF('area','sel','Area of the company card','مجال بطاقة الشركة',{opts:CO3_AREA, def:'fin'}), CF('ord','text','Order','الترتيب',{max:4, ltr:1}), CF('tAr','text','Measure (Arabic)','المقياس (بالعربية)',{max:140}), CF('tEn','text','Measure (English)','المقياس (بالإنجليزية)',{max:140, ltr:1}), CF('unit','sel','Unit','الوحدة',{opts:CO3_UNIT, def:'pct'}), CF('dir','sel','Better direction','الاتجاه الأفضل',{opts:CO3_DIR, def:'up'}), CF('kind','sel','How it is read','طريقة القراءة',{opts:CO3_SK, def:'level'}), CF('w','text','Weight (%)','الوزن (%)',{max:5, ltr:1}), CF('base','text','Starting point','نقطة البداية',{max:16, ltr:1}), CF('target','text','Target for the year','مستهدف السنة',{max:16, ltr:1}), CF('oAr','text','Owner, by position (Arabic)','المسؤول بالمنصب (بالعربية)',{max:120}), CF('oEn','text','Owner, by position (English)','المسؤول بالمنصب (بالإنجليزية)',{max:120, ltr:1}), CF('sAr','text','Source (Arabic)','المصدر (بالعربية)',{max:200}), CF('sEn','text','Source (English)','المصدر (بالإنجليزية)',{max:200, ltr:1}), CF('code','text','Shared measure code (optional)','رمز المقياس المشترك (اختياري)',{max:12, ltr:1}), CF('draft','check','To confirm','للتأكيد')];
+Object.assign(CO_T.ar, {
+  p_ann:'إعلانات الشركة', p_strat:'الاستراتيجية', p_score:'بطاقات الأداء',
+  s_ann:'كل إعلانات الشركة في مكان واحد، الأحدث أولًا.', s_strat:'إلى أين تتجه مرن من 2026 إلى 2028، بكلمات بسيطة.', s_score:'كيف تنزل الاستراتيجية إلى بطاقة الشركة، ثم إلى بطاقة كل إدارة، وأين نقف.',
+  newAnn:'+ إعلان جديد', propAnn:'اقترح إعلانًا', newStrat:'+ فقرة جديدة', newScore:'+ مقياس جديد',
+  propNoteAnn:'اقتراحك يبقى مسودة لا يراها غيرك وغير من ينشر الإعلانات، حتى يُؤكَّد.',
+  aAll:'الكل', aNone:'لا إعلانات بعد.', aNoneHint:'انشر أول إعلان من زر «إعلان جديد».', aNoneProp:'لك أن تقترح إعلانًا من زر «اقترح إعلانًا».', aNoneCat:'لا إعلانات في هذا التصنيف.', aPin:'مثبّت', aNew:'جديد', aFrom:'من', aEarlier:'إعلانات سابقة', aLink:'فتح الرابط', aUntil:'يُعرض حتى',
+  stEmpty:'لم تُضف الاستراتيجية بعد.', stPath:'المسار: ثلاث مراحل', stNow:'نحن هنا', stPlay:'أين نلعب', stWin:'كيف نفوز', stAreas:'ما نقيسه', stAreasSub:'أربعة مجالات، ووزن كل مجال من بطاقة الشركة.', stValues:'قيمنا', stToScore:'افتح بطاقات الأداء', stMeasure:'ما نقيسه',
+  scCompany:(y)=>`بطاقة الشركة ${y}`, scDepts:'بطاقات الإدارات', scNone:(y)=>`لا بطاقات لسنة ${y} بعد.`, scNoDept:'لا مقاييس لهذه الإدارة في هذه السنة.',
+  scMeasure:'المقياس', scArea:'المجال', scW:'الوزن', scBase:'البداية', scTarget:'المستهدف', scActual:'الفعلي', scStatus:'الحالة', scPath:'مسار الشهر', scOwner:'المسؤول', scSrc:'المصدر', scReadings:'القراءات الشهرية',
+  scOn:'على المسار', scWatch:'مراقبة', scBehind:'متأخر', scNo:'لا بيانات', scTbd:'يُحدَّد', scEnter:'أدخل الفعلي', scMonth:'الشهر', scValue:'القيمة الفعلية', scSaved:'حُفظت القراءة.', scBadNum:'أدخل شهرًا من سنة البطاقة ورقمًا صحيحًا.',
+  scHintLevel:'أدخل قراءة هذا الشهر.', scHintSum:'أدخل ما تحقق في هذا الشهر وحده؛ المجموع يُحسب.', scClear:'أفرغ القيمة لحذف قراءة الشهر.',
+  scRule:'الحالة تُقرأ على مسار الشهر: ضمن 5% من المسار «على المسار»، وضمن 10% «مراقبة»، وما زاد «متأخر».', scTotal:(n)=>`مجموع الأوزان ${n}%`, scOverall:'الحالة العامة', scPrevY:'السنة السابقة', scNextY:'السنة التالية', scLine:'كل مقياس في بطاقة الإدارة يخدم مجالًا من بطاقة الشركة.', scFrom:(d)=>`من بطاقة ${d}`, scCode:'رمز المقياس'
+});
+Object.assign(CO_T.en, {
+  p_ann:'Company announcements', p_strat:'Strategy', p_score:'Scorecards',
+  s_ann:'Every company announcement in one place, newest first.', s_strat:'Where Marn is heading from 2026 to 2028, in plain words.', s_score:'How the strategy comes down to the company scorecard, then to each department, and where we stand.',
+  newAnn:'+ New announcement', propAnn:'Propose an announcement', newStrat:'+ New block', newScore:'+ New measure',
+  propNoteAnn:'Your proposal stays a draft that only you and the people who post announcements see, until it is confirmed.',
+  aAll:'All', aNone:'No announcements yet.', aNoneHint:'Post the first one with "New announcement".', aNoneProp:'You may propose one with "Propose an announcement".', aNoneCat:'No announcements in this category.', aPin:'Pinned', aNew:'New', aFrom:'From', aEarlier:'Earlier announcements', aLink:'Open the link', aUntil:'Shown until',
+  stEmpty:'The strategy has not been added yet.', stPath:'The path: three stages', stNow:'We are here', stPlay:'Where we play', stWin:'How we win', stAreas:'What we measure', stAreasSub:'Four areas, and the weight of each on the company scorecard.', stValues:'Our values', stToScore:'Open the scorecards', stMeasure:'What we measure',
+  scCompany:(y)=>`Company scorecard ${y}`, scDepts:'Department scorecards', scNone:(y)=>`No scorecards for ${y} yet.`, scNoDept:'No measures for this department in this year.',
+  scMeasure:'Measure', scArea:'Area', scW:'Weight', scBase:'Start', scTarget:'Target', scActual:'Actual', scStatus:'Status', scPath:"Month's path", scOwner:'Owner', scSrc:'Source', scReadings:'Monthly readings',
+  scOn:'On track', scWatch:'Watch', scBehind:'Behind', scNo:'No data', scTbd:'To be set', scEnter:'Enter the actual', scMonth:'Month', scValue:'Actual value', scSaved:'The reading was saved.', scBadNum:'Enter a month of the card year and a valid number.',
+  scHintLevel:'Enter the reading of this month.', scHintSum:'Enter what was achieved in this month alone; the total is worked out.', scClear:'Leave the value empty to remove the month.',
+  scRule:"Status is read against the month's path: within 5% of the path is On track, within 10% is Watch, beyond that is Behind.", scTotal:(n)=>`Weights total ${n}%`, scOverall:'Overall', scPrevY:'Previous year', scNextY:'Next year', scLine:'Every measure on a department card serves one area of the company card.', scFrom:(d)=>`from the ${d} card`, scCode:'Measure code'
+});
+
+/* ----- shared ----- */
+const co3Ord=(a,b)=> (Number(a.ord)||0)-(Number(b.ord)||0) || coTx(a,'t').localeCompare(coTx(b,'t'), L());
+const co3Draft=(r)=> r.draft? coTag('draft', cot('draftTag')) : '';
+// a saved record of the three pages: numbers as numbers, the sender of an announcement kept to the two that post, the day it was first shown to everyone
+function co3Prep(rec, prev){
+  const num=(k)=>{ const v=String(rec[k]??'').trim().replace(/,/g,'').replace(/%$/,''); if(v==='' || isNaN(Number(v))) delete rec[k]; else rec[k]=Number(v); };
+  if(rec.page==='ann'){ if(!CO_ANN_FROM.includes(rec.dept)) rec.dept='human-capital'; if(prev && prev.pubAt) rec.pubAt=prev.pubAt; else if(!rec.draft && coCanEditRec(rec)) rec.pubAt=new Date().toISOString(); if(rec.link && !/^https?:\/\//i.test(String(rec.link).trim())) delete rec.link; }
+  if(rec.page==='strat'){ rec.dept='ceo-office'; num('ord'); }
+  if(rec.page==='score'){ num('ord'); num('w'); num('base'); num('target'); rec.year=String(rec.year||'').trim(); if(prev && prev.act) rec.act=prev.act; }
+}
+function co3ViewHTML(r, upd, row, blk){
+  if(r.page==='ann'){ const l=String(r.link||'').trim();
+    return `<div class="co-view"><div class="tags">${coTag('', coOpt(CO3_CAT, r.cat||'gen'))}${coTag('', deptName(r.dept)||'')}${r.date? coTag('', fmtDate(r.date)) : ''}${r.pin? coTag('hi', cot('aPin')) : ''}${co3Draft(r)}${coPropTag(r)}</div><h3 id="co-h">${coBi(coTx(r,'t'))}</h3>${coTx(r,'b')? `<div class="vb"><p dir="auto">${esc(coTx(r,'b'))}</p></div>` : ''}${/^https?:\/\//i.test(l)? `<p class="an-link"><a href="${esc(l)}" target="_blank" rel="noopener noreferrer">${esc(cot('aLink'))}</a></p>` : ''}${row(cot('aUntil'), r.until? fmtDate(r.until) : '')}${upd}</div>`; }
+  if(r.page==='strat') return `<div class="co-view"><div class="tags">${coTag('', coOpt(CO3_KIND, r.kind||'note'))}${r.tag? coTag('', String(r.tag)) : ''}${co3Draft(r)}</div><h3 id="co-h">${coBi(coTx(r,'t'))}</h3>${blk(cot('stMeasure'), coTx(r,'m'))}${coTx(r,'b')? `<div class="vb"><p dir="auto">${esc(coTx(r,'b'))}</p></div>` : ''}${upd}</div>`;
+  const s=co3Stand(r), u=r.unit||'pct', T=coVal(r.target), B=coVal(r.base), act=co3Acts(r).act, ms=Object.keys(act).filter(k=> /^\d{4}-\d{2}$/.test(k) && coVal(act[k])!==null).sort();
+  return `<div class="co-view"><div class="tags">${coTag('', deptName(r.dept)||'')}${coTag('', coOpt(CO3_AREA, r.area||'fin'))}${coTag('', String(r.year||''))}${co3St(s)}${co3Draft(r)}</div><h3 id="co-h">${coBi(coTx(r,'t'))}</h3><div class="sc-figs"><div><span>${esc(cot('scTarget'))}</span><b class="num">${T===null? esc(cot('scTbd')) : esc(co3N(T,u))}</b></div><div><span>${esc(cot('scActual'))}${s.m? ' · '+esc(coMonS(s.m)) : ''}</span><b class="num">${s.v===null? '·' : esc(co3N(s.v,u))}</b></div>${s.path===null? '' : `<div><span>${esc(cot('scPath'))}</span><b class="num">${esc(co3N(s.path,u))}</b></div>`}</div><div class="vg">${row(cot('scW'), coVal(r.w)===null? '' : coVal(r.w)+'%')}${row(cot('scBase'), B===null? '' : co3N(B,u))}${row(optL(CO_FORM.score.find(f=>f.k==='dir').label), coOpt(CO3_DIR, r.dir||'up'))}${row(optL(CO_FORM.score.find(f=>f.k==='kind').label), coOpt(CO3_SK, r.kind||'level'))}${row(cot('scOwner'), coTx(r,'o'))}${row(cot('scSrc'), coTx(r,'s'))}${row(cot('scCode'), r.code)}</div>${ms.length? `<div class="vb"><span>${esc(cot('scReadings'))}${s.from? ' · '+esc(cot('scFrom')(deptName(s.from.dept))) : ''}</span><div class="sc-ms">${ms.map(k=>`<span><i>${esc(coMonS(k))}</i><b class="num">${esc(co3N(Number(act[k]),u))}</b></span>`).join('')}</div></div>` : ''}${co3CanAct(r)? `<p class="sc-act"><button type="button" class="btn" data-action="co3-act" data-id="${esc(r.id)}">${esc(cot('scEnter'))}</button></p>` : ''}${upd}</div>`;
+}
+function co3Door(p){
+  if(p==='ann'){ const n=co3Unread(); return n || coList('ann').filter(r=> !coIsDraft(r) && !co3AnnPast(r)).length; }
+  if(p==='strat'){ const y=todayISO().slice(0,4), s=coList('strat').find(r=> r.kind==='stage' && String(r.tag)===y && !coIsDraft(r)); return s? coTx(s,'t') : '·'; }
+  if(p==='score'){ const y=co3Year(), l=coList('score').filter(r=> String(r.year)===y && r.dept==='ceo-office' && !coIsDraft(r)); if(!l.length) return '·'; const c=co3Card(l); return c.st==='no'? y : cot(c.st==='on'? 'scOn' : c.st==='watch'? 'scWatch' : 'scBehind'); }
+  return '·';
+}
+
+/* ----- announcements ----- */
+const co3AnnPast=(r)=> !!r.until && String(r.until)<todayISO();
+const co3AnnStamp=(r)=> String(r.pubAt||r.createdAt||'');
+const co3SeenKey=()=> 'marn-ann-seen:'+myMail();
+function co3Seen(){ try{ return localStorage.getItem(co3SeenKey())||''; }catch(e){ return ''; } }
+// what the reader has not opened the page for yet; kept in this browser only
+function co3Unread(){ if(!coCanRead() || !S.coLoaded) return 0; const s=co3Seen(); return coList('ann').filter(r=> !coIsDraft(r) && !co3AnnPast(r) && co3AnnStamp(r)>s).length; }
+function co3AnnEnter(){
+  const U=S.coUI; if(!S.coLoaded) return; if(!U.annOn){ U.annOn=true; U.annPrev=co3Seen(); }
+  if(co3Unread()){ try{ localStorage.setItem(co3SeenKey(), new Date().toISOString()); }catch(e){} setTimeout(()=>{ try{ renderRail(); }catch(e){} }, 0); }
+}
+const co3AnnList=()=> coList('ann').sort((a,b)=> String(b.date||'').localeCompare(String(a.date||'')) || co3AnnStamp(b).localeCompare(co3AnnStamp(a)));
+function co3AnnCard(r){
+  const d=String(r.date||''), ok=/^\d{4}-\d{2}-\d{2}$/.test(d), body=coTx(r,'b'), pin= !!r.pin && !co3AnnPast(r), fresh= !coIsDraft(r) && !co3AnnPast(r) && co3AnnStamp(r)>(S.coUI.annPrev||'');
+  return `<article class="an ${pin?'pin':''} ${coIsDraft(r)?'draft':''}" data-action="co-open" data-id="${esc(r.id)}" tabindex="0" role="button"><div class="when">${ok? `<b class="num">${Number(d.slice(8))}</b><span>${esc(coMonS(d.slice(0,7)))}</span><span class="num y">${esc(d.slice(0,4))}</span>` : ''}</div><div class="tx"><div class="hd">${coTag('', coOpt(CO3_CAT, r.cat||'gen'))}<span class="from">${esc(cot('aFrom'))} ${esc(deptName(r.dept)||'')}</span>${pin? coTag('hi', cot('aPin')) : ''}${fresh? `<span class="an-new">${esc(cot('aNew'))}</span>` : ''}${co3Draft(r)}${coPropTag(r)}${askTag('co', r)}</div><h3>${coBi(coTx(r,'t'))}</h3>${body? `<p class="b" dir="auto">${esc(body)}</p>` : ''}</div></article>`;
+}
+function co3AnnHTML(){
+  const U=S.coUI, all=co3AnnList(), cat=U.acat||'';
+  if(!all.length) return `<div class="empty"><b>${esc(cot('aNone'))}</b>${coCanAdd('ann')? esc(cot('aNoneHint')) : coCanPropose('ann')? esc(cot('aNoneProp')) : ''}</div>`;
+  const cats=CO3_CAT.filter(c=> all.some(r=> (r.cat||'gen')===c[0])), f=(l)=> cat? l.filter(r=> (r.cat||'gen')===cat) : l;
+  const cur=f(all.filter(r=> !co3AnnPast(r))).sort((a,b)=> (b.pin?1:0)-(a.pin?1:0)), past=f(all.filter(co3AnnPast));
+  let h= cats.length>1? `<div class="co-chips">${coChip('co3-cat', '', cot('aAll'), !cat, all.length)}${cats.map(c=> coChip('co3-cat', c[0], optL(c[1]), cat===c[0], all.filter(r=> (r.cat||'gen')===c[0]).length)).join('')}</div>` : '';
+  if(!cur.length && !past.length) return h+`<div class="empty"><b>${esc(cot('aNoneCat'))}</b></div>`;
+  if(cur.length) h+=`<div class="an-list">${cur.map(co3AnnCard).join('')}</div>`;
+  if(past.length) h+=`<section class="an-past"><h3>${esc(cot('aEarlier'))} <span class="num muted">${past.length}</span></h3><div class="an-list">${past.map(co3AnnCard).join('')}</div></section>`;
+  return h;
+}
+
+/* ----- the strategy, in blocks ----- */
+// the lines of an area block, "label: value", as a small table
+const co3KV=(b)=>{ const ls=String(b||'').split('\n').map(s=>s.trim()).filter(Boolean); return ls.length? `<dl class="st-kv">${ls.map(l=>{ const i=l.indexOf(':'); return i>0? `<div><dt>${esc(l.slice(0,i).trim())}</dt><dd><bdi>${esc(l.slice(i+1).trim())}</bdi></dd></div>` : `<div class="one"><dd>${esc(l)}</dd></div>`; }).join('')}</dl>` : ''; };
+function co3StratHTML(){
+  const all=coList('strat').sort(co3Ord), of=(k)=> all.filter(r=> (r.kind||'note')===k), y=todayISO().slice(0,4);
+  if(!all.length) return `<div class="empty"><b>${esc(cot('stEmpty'))}</b></div>`;
+  const ed=(r)=> coCanEditRec(r)? ` data-action="co-open" data-id="${esc(r.id)}" tabindex="0" role="button"` : '';   // a block opens for the people who keep the strategy; everyone else reads it in place
+  const tx=(r)=> coTx(r,'b')? `<p dir="auto">${esc(coTx(r,'b'))}</p>` : '';
+  const vi=of('vision'), mi=of('mission'), sg=of('stage'), pl=of('play'), wi=of('win'), ar=of('area'), va=of('value'), no=of('note');
+  let h='';
+  if(vi.length || mi.length) h+=`<section class="st-hero">${vi.map(r=>`<div class="st-v"${ed(r)}><span class="k">${coBi(coTx(r,'t'))}${co3Draft(r)}</span><p class="big" dir="auto">${esc(coTx(r,'b'))}</p></div>`).join('')}${mi.map(r=>`<div class="st-m"${ed(r)}><span class="k">${coBi(coTx(r,'t'))}${co3Draft(r)}</span>${tx(r)}</div>`).join('')}</section>`;
+  if(sg.length) h+=`<section class="st-sec"><h2>${esc(cot('stPath'))}</h2><div class="st-path">${sg.map(r=>{ const g=String(r.tag||''), now= g===y; return `<div class="st-stage ${g && g<y? 'past' : now? 'now' : 'future'}"${ed(r)}><header><span class="num yr">${esc(g)}</span>${now? `<em>${esc(cot('stNow'))}</em>` : ''}${co3Draft(r)}</header><b>${coBi(coTx(r,'t'))}</b>${tx(r)}</div>`; }).join('')}</div></section>`;
+  if(pl.length || wi.length) h+=`<div class="st-two">${[['stPlay',pl],['stWin',wi]].filter(x=>x[1].length).map(x=>`<section class="st-sec"><h2>${esc(cot(x[0]))}</h2><ul class="st-list">${x[1].map(r=>`<li${ed(r)}><b>${coBi(coTx(r,'t'))}</b>${co3Draft(r)}${tx(r)}</li>`).join('')}</ul></section>`).join('')}</div>`;
+  if(ar.length){ const tot=ar.reduce((s,r)=> s+(Number(r.tag)||0), 0);
+    h+=`<section class="st-sec"><h2>${esc(cot('stAreas'))}</h2><p class="st-sub">${esc(cot('stAreasSub'))}</p>${tot? `<div class="st-wbar" aria-hidden="true">${ar.map((r,i)=>`<span class="w${i%4}" style="flex:${Number(r.tag)||1} 1 0"><b class="num">${esc(String(r.tag||''))}%</b></span>`).join('')}</div>` : ''}<div class="st-areas">${ar.map((r,i)=>`<div class="st-area w${i%4}"${ed(r)}><header><b>${coBi(coTx(r,'t'))}</b>${r.tag? `<span class="num wt">${esc(String(r.tag))}%</span>` : ''}${co3Draft(r)}</header>${coTx(r,'m')? `<p class="m">${coBi(coTx(r,'m'))}</p>` : ''}${co3KV(coTx(r,'b'))}</div>`).join('')}</div></section>`; }
+  if(no.length) h+=`<section class="st-notes">${no.map(r=>`<div class="st-note"${ed(r)}><div><b>${coBi(coTx(r,'t'))}</b>${co3Draft(r)}${tx(r)}</div><button type="button" class="btn" data-action="nav" data-nav="co:score">${esc(cot('stToScore'))}</button></div>`).join('')}</section>`;
+  if(va.length) h+=`<section class="st-sec"><h2>${esc(cot('stValues'))}</h2><div class="st-vals">${va.map(r=>`<div class="st-val"${ed(r)}><b>${coBi(coTx(r,'t'))}</b>${co3Draft(r)}${tx(r)}</div>`).join('')}</div></section>`;
+  return h;
+}
+
+/* ----- scorecards ----- */
+const co3CanAct=(r)=> !!r && r.page==='score' && canWrite() && (coTop() || coEdits(r.dept));
+function co3Year(){
+  const U=S.coUI; if(/^\d{4}$/.test(String(U.syear||''))) return String(U.syear);
+  const ys=[...new Set(coList('score').map(r=> String(r.year||'')).filter(v=> /^\d{4}$/.test(v)))].sort(), cur=todayISO().slice(0,4);
+  return ys.includes(cur)? cur : ys.length? (ys.find(v=> v>cur) || ys[ys.length-1]) : cur;   // the cards of the current year when there are any; otherwise the nearest year that has cards
+}
+const co3N=(v, unit)=>{
+  if(v===null || v===undefined || isNaN(v)) return ''; const ar=L()==='ar', r1=(x)=> (Math.round(x*10)/10).toLocaleString('en-US');
+  if(unit==='pct') return r1(v)+'%';
+  if(unit==='sar'){ if(Math.abs(v)>=1e6){ const m=(Math.round(v/1e4)/100).toLocaleString('en-US'); return ar? m+' مليون ريال' : 'SAR '+m+'M'; } const n=Math.round(v).toLocaleString('en-US'); return ar? n+' ريال' : 'SAR '+n; }
+  if(unit==='days') return r1(v)+(ar? ' يوم' : ' days');
+  return r1(v);
+};
+// The readings a measure is read on: its own when it has any for the year; otherwise those of another measure of the same year that carries the same code.
+// So a figure typed once on a department card (renewal, sales, turnover) also shows on the company card and on the other cards that share it.
+function co3Acts(r){
+  const y=String(r.year), has=(a)=> Object.keys(a||{}).some(k=> k.slice(0,4)===y && coVal(a[k])!==null), own=r.act||{};
+  if(has(own) || !r.code) return {act:own, from:null};
+  const o=coList('score').filter(x=> x.id!==r.id && x.code===r.code && String(x.year)===y && has(x.act)).sort((a,b)=> (a.dept==='ceo-office'?1:0)-(b.dept==='ceo-office'?1:0) || String(b.updatedAt||'').localeCompare(String(a.updatedAt||'')))[0];
+  return o? {act:o.act, from:o} : {act:own, from:null};
+}
+// how a measure stands: the latest month that has an actual, read against that month's path (the rule of the CEO card: within 5 percent of the path on track, within 10 watch, beyond that behind)
+function co3Stand(r){
+  const A=co3Acts(r), act=A.act, ms=Object.keys(act).filter(k=> /^\d{4}-\d{2}$/.test(k) && k.slice(0,4)===String(r.year) && coVal(act[k])!==null).sort(), T=coVal(r.target), B=coVal(r.base);
+  if(!ms.length) return {st:'no', m:'', v:null, path:null, from:null};
+  const m=ms[ms.length-1], n=Number(m.slice(5)), sum= r.kind==='sum', v= sum? ms.reduce((s,k)=> s+Number(act[k]), 0) : Number(act[m]);
+  if(T===null) return {st:'no', m, v, path:null, from:A.from};
+  const path= sum? T*n/12 : (B===null? T : B+(T-B)*n/12);
+  const gap= r.dir==='down'? (path===0? (v>0? 1 : 0) : (v-path)/Math.abs(path)) : (path===0? 0 : (path-v)/Math.abs(path));   // how far on the wrong side of the path, as a share of it
+  return {st: gap<=0.05? 'on' : gap<=0.10? 'watch' : 'behind', m, v, path, from:A.from};
+}
+// a whole card: on track counts the full weight, watch 80 percent, behind 50; measures without data are left out
+function co3Card(list){ let got=0, pts=0, w=0; for(const r of list){ const x=coVal(r.w)||0; w+=x; const s=co3Stand(r); if(s.st==='no') continue; got+=x; pts+= x*(s.st==='on'? 1 : s.st==='watch'? .8 : .5); } const pct= got? Math.round(pts/got*100) : null; return {w, pct, st: pct===null? 'no' : pct>=90? 'on' : pct>=75? 'watch' : 'behind'}; }
+const co3StL=(st)=> cot(st==='on'? 'scOn' : st==='watch'? 'scWatch' : st==='behind'? 'scBehind' : 'scNo');
+const co3St=(s)=> `<span class="sc-st ${s.st}">${esc(co3StL(s.st))}</span>`;
+function co3ScoreHTML(){
+  const U=S.coUI, y=co3Year(), ar=L()==='ar', all=coList('score').filter(r=> String(r.year)===y), of=(d)=> all.filter(r=> r.dept===d).sort(co3Ord);
+  const bar=`<div class="co-bar"><button type="button" class="btn sm" data-action="co3-year" data-n="-1" aria-label="${esc(cot('scPrevY'))}" title="${esc(cot('scPrevY'))}">${ar?'›':'‹'}</button><b class="num">${esc(y)}</b><button type="button" class="btn sm" data-action="co3-year" data-n="1" aria-label="${esc(cot('scNextY'))}" title="${esc(cot('scNextY'))}">${ar?'‹':'›'}</button></div>`;
+  if(!all.length) return bar+`<div class="empty"><b>${esc(cot('scNone')(y))}</b></div>`;
+  const comp=of('ceo-office'), depts=OX_DEPTS.map(d=>d[0]).filter(d=> d!=='ceo-office' && of(d).length);
+  let h=bar;
+  if(comp.length){ const c=co3Card(comp);
+    h+=`<section class="sc-co"><header><h2>${esc(cot('scCompany')(y))}</h2><span class="sc-all">${esc(cot('scOverall'))} ${co3St(c)}</span></header><div class="sc-tiles">${comp.map(r=>{ const s=co3Stand(r), u=r.unit||'pct', T=coVal(r.target); return `<article class="sc-tile a-${esc(r.area||'fin')}" data-action="co-open" data-id="${esc(r.id)}" tabindex="0" role="button"><header><span class="ar">${esc(coOpt(CO3_AREA, r.area||'fin'))}</span><span class="num wt">${coVal(r.w)===null? '' : coVal(r.w)+'%'}</span></header><b class="t">${coBi(coTx(r,'t'))}</b><div class="fig"><span>${esc(cot('scTarget'))}</span><b class="num">${T===null? esc(cot('scTbd')) : esc(co3N(T,u))}</b></div><div class="fig"><span>${esc(cot('scActual'))}${s.m? ' · '+esc(coMonS(s.m)) : ''}</span><b class="num">${s.v===null? '·' : esc(co3N(s.v,u))}</b></div><footer>${co3St(s)}${s.from? `<small class="muted">${esc(cot('scFrom')(deptName(s.from.dept)))}</small>` : ''}${co3Draft(r)}</footer></article>`; }).join('')}</div></section>`; }
+  if(!depts.length) return h;
+  let sel=U.sdept; if(!depts.includes(sel)) sel=(S.mine||[]).find(d=> depts.includes(d)) || (S.coDepts||[]).find(d=> depts.includes(d)) || (S.myLeads||[]).find(d=> depts.includes(d)) || depts[0];   // the reader's own department first
+  const list=of(sel), c=co3Card(list), mx=Math.max(1, ...list.map(r=> coVal(r.w)||0));   // the weight bars are drawn against the heaviest measure of the card
+  h+=`<section class="sc-dp"><header><h2>${esc(cot('scDepts'))}</h2><span class="muted">${esc(cot('scLine'))}</span></header><div class="co-chips">${depts.map(d=> coChip('co3-sd', d, deptName(d), d===sel)).join('')}</div>`;
+  h+=`<div class="sc-card"><div class="sc-hd"><b>${esc(deptName(sel))}</b><span class="sc-all">${esc(cot('scOverall'))} ${co3St(c)}</span><span class="sp"></span><span class="muted num ${c.w===100?'':'warn'}">${esc(cot('scTotal')(c.w))}</span></div><div class="sc-rows" role="table"><div class="sc-row hd" role="row"><span role="columnheader">${esc(cot('scMeasure'))}</span><span role="columnheader">${esc(cot('scW'))}</span><span role="columnheader">${esc(cot('scBase'))}</span><span role="columnheader">${esc(cot('scTarget'))}</span><span role="columnheader">${esc(cot('scActual'))}</span><span role="columnheader">${esc(cot('scStatus'))}</span></div>${list.map(r=>{ const s=co3Stand(r), u=r.unit||'pct', T=coVal(r.target), B=coVal(r.base), w=coVal(r.w);
+    return `<div class="sc-row" role="row" data-action="co-open" data-id="${esc(r.id)}" tabindex="0"><span class="m" role="cell"><i class="ar a-${esc(r.area||'fin')}">${esc(coOpt(CO3_AREA, r.area||'fin'))}</i><b>${coBi(coTx(r,'t'))}</b>${r.dir==='down'? `<small>${esc(coOpt(CO3_DIR,'down'))}</small>` : ''}${co3Draft(r)}</span><span class="w" role="cell" data-l="${esc(cot('scW'))}"><b class="num">${w===null? '·' : w+'%'}</b><i class="wb" aria-hidden="true"><i style="width:${Math.round(Math.max(0, Math.min(1, (w||0)/mx))*100)}%"></i></i></span><span class="num" role="cell" data-l="${esc(cot('scBase'))}">${B===null? '·' : esc(co3N(B,u))}</span><span class="num tg" role="cell" data-l="${esc(cot('scTarget'))}">${T===null? `<em>${esc(cot('scTbd'))}</em>` : esc(co3N(T,u))}</span><span class="num" role="cell" data-l="${esc(cot('scActual'))}">${s.v===null? '·' : esc(co3N(s.v,u))+`<small>${esc(coMonS(s.m))}${s.from? ' · '+esc(cot('scFrom')(deptName(s.from.dept))) : ''}</small>`}</span><span class="st" role="cell">${co3St(s)}${co3CanAct(r)? `<button type="button" class="btn sm sc-in" data-action="co3-act" data-id="${esc(r.id)}">${esc(cot('scEnter'))}</button>` : ''}</span></div>`; }).join('')}</div></div><p class="onb-law">${esc(cot('scRule'))}</p></section>`;
+  return h;
+}
+// the small dialog where a department's editor types the actual of a month
+function co3AOpen(id){
+  const r=S.co.get(id); if(!r || !co3CanAct(r)) return; const y=String(r.year), now=todayISO().slice(0,7);
+  let m= now.slice(0,4)===y? coYmShift(now, -1) : (now<y+'-01'? y+'-01' : y+'-12'); if(m.slice(0,4)!==y) m=y+'-01';
+  const v=(r.act||{})[m]; S.coUI.adlg={id, m, v:(v===undefined || v===null)? '' : String(v), bad:false}; co3ADlg();
+  setTimeout(()=>{ const el=document.querySelector('#a3-v'); if(el) try{ el.focus(); }catch(e){} }, 30);
+}
+function co3ADlg(){
+  let host=$('#cohost3'); const D=S.coUI.adlg, r= D? S.co.get(D.id) : null;
+  if(!D || !r){ S.coUI.adlg=null; if(host) host.innerHTML=''; return; }
+  if(!host){ host=document.createElement('div'); host.id='cohost3'; } document.getElementById('app').appendChild(host);   // always last, so it sits above the record that may be open under it
+  const y=String(r.year);
+  host.innerHTML=`<div class="onb-ov"><div class="onb-dlg co-dlg sc-adlg" role="dialog" aria-modal="true" aria-labelledby="co3-h"><h3 id="co3-h">${esc(cot('scEnter'))}</h3><p class="co-pnote">${coBi(coTx(r,'t'))} · ${esc(deptName(r.dept)||'')} · <span class="num">${esc(y)}</span></p><div class="fgrid"><div class="field"><label for="a3-m">${esc(cot('scMonth'))}</label><input id="a3-m" type="month" data-af="m" value="${esc(D.m)}" min="${esc(y)}-01" max="${esc(y)}-12"></div><div class="field"><label for="a3-v">${esc(cot('scValue'))} (${esc(coOpt(CO3_UNIT, r.unit||'pct'))})</label><input id="a3-v" type="text" inputmode="decimal" dir="ltr" data-af="v" value="${esc(D.v)}" autocomplete="off" class="${D.bad?'bad':''}"></div></div><p class="muted sc-hint">${esc(cot(r.kind==='sum'? 'scHintSum' : 'scHintLevel'))} ${esc(cot('scClear'))}</p>${D.bad? `<p class="co-err" role="alert">${esc(cot('scBadNum'))}</p>` : ''}<div class="onb-acts"><button type="button" class="btn primary" data-action="co3-asave">${esc(cot('save'))}</button><button type="button" class="btn" data-action="co3-acancel">${esc(cot('cancel'))}</button></div></div></div>`;
+}
+async function co3ASave(){
+  const U=S.coUI, D=U.adlg; if(!D) return false; const r=S.co.get(D.id); if(!r || !co3CanAct(r)){ toast(cot('noEdit'), true); return false; }
+  const m=String(D.m||''), raw=String(D.v??'').trim().replace(/[٠-٩]/g, (d)=> String('٠١٢٣٤٥٦٧٨٩'.indexOf(d))).replace(/٫/g,'.').replace(/[,٬\s]/g,'').replace(/%$/,'');
+  if(!/^\d{4}-\d{2}$/.test(m) || m.slice(0,4)!==String(r.year) || (raw!=='' && isNaN(Number(raw)))){ D.bad=true; co3ADlg(); const el=$('#a3-v'); if(el) el.focus(); return false; }
+  const act={...(r.act||{})}; if(raw==='') delete act[m]; else act[m]=Number(raw);
+  const out={...r}; delete out.id; out.act=act; out.updatedAt=new Date().toISOString(); out.updatedByEmail=myMail(); out.updatedBy=myName()||'';
+  try{ await S.db.collection('co').doc(r.id).set(out); }catch(e){ console.warn('co', e); toast(t('saveFail'), true); return false; }
+  S.co.set(r.id, {...out, id:r.id}); U.adlg=null; co3ADlg(); if(U.dlg && U.dlg.id===r.id && U.dlg.mode==='view'){ U.dlg.draft=JSON.parse(JSON.stringify(S.co.get(r.id))); coDlg(); } coTouch(); toast(cot('scSaved')); return true;
+}
+document.addEventListener('click', async (ev)=>{
+  const el=ev.target.closest('[data-action]'); if(!el) return; const a=el.dataset.action, U=S.coUI;
+  if(a==='co3-cat'){ U.acat=el.dataset.v||''; coBump(); }
+  else if(a==='co3-sd'){ U.sdept=el.dataset.v||''; coBump(); }
+  else if(a==='co3-year'){ U.syear=String(Number(co3Year())+(+el.dataset.n||0)); coBump(); const b=document.querySelector(`#main [data-action="co3-year"][data-n="${el.dataset.n}"]`); if(b) try{ b.focus({preventScroll:true}); }catch(e){} }
+  else if(a==='co3-act'){ co3AOpen(el.dataset.id); }
+  else if(a==='co3-acancel'){ U.adlg=null; co3ADlg(); }
+  else if(a==='co3-asave'){ el.disabled=true; if(!(await co3ASave())){ const b=document.querySelector('#cohost3 [data-action="co3-asave"]'); if(b) b.disabled=false; } }
+});
+document.addEventListener('input', (ev)=>{
+  const el=ev.target, D=S.coUI.adlg; if(!el || !el.dataset || !el.dataset.af || !D) return;
+  if(el.dataset.af==='m'){ D.m=el.value; const r=S.co.get(D.id), v= r? (r.act||{})[D.m] : undefined; D.v=(v===undefined || v===null)? '' : String(v); const i=$('#a3-v'); if(i){ i.value=D.v; i.classList.remove('bad'); } }
+  else { D.v=el.value; el.classList.remove('bad'); }
+  if(D.bad){ D.bad=false; const e=document.querySelector('#cohost3 .co-err'); if(e) e.remove(); }
+});
+document.addEventListener('keydown', (ev)=>{
+  const U=S.coUI; if(!U.adlg) return;
+  if(ev.key==='Escape'){ ev.stopImmediatePropagation(); U.adlg=null; co3ADlg(); }
+  else if(ev.key==='Enter' && ev.target && ev.target.dataset && ev.target.dataset.af){ ev.preventDefault(); const b=document.querySelector('#cohost3 [data-action="co3-asave"]'); if(b) b.click(); }
+}, true);
 
 /* ---------- Ask for an update (14 December 2026) ----------
    A call to action on a task or a company item: whoever follows it asks the person responsible to update it.
