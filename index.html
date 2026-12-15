@@ -1506,7 +1506,7 @@ svg.fish .more{fill:var(--g5);font-size:12px;font-weight:700}
 .co-vf .t{margin-inline-end:4px;font-size:15.5px;font-weight:700;line-height:1.4}
 .co-vf .meta{margin-top:2px;font-size:12.5px;color:var(--g5)}
 .co-vf .vp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 22px;margin-top:10px;padding-top:10px;border-top:1px solid var(--g2)}
-.co-vf .vp>div:only-child{grid-column:1/-1}
+.co-vf .vp>div:only-child,.co-vf .vp.one>div,.co-vf .vp .dt{grid-column:1/-1}.co-vf .vp .dt p{white-space:pre-line;overflow-wrap:anywhere}
 .co-vf .vp span{display:block;margin-bottom:2px;font-size:11.5px;color:var(--g5)}
 .co-vf .vp p{margin:0;font-size:13.5px;line-height:1.6}
 .co-vf.s-live{border-inline-start:3px solid var(--accent)}
@@ -6217,8 +6217,8 @@ document.addEventListener('keydown', (ev)=>{ if(ev.key==='Escape' && S.mxUI.dlg)
      sales  sales against target: year to date, month to date, what is left (HubSpot figures, corrected by Sales)
    Records of ach, jz and road are documents of the "co" collection (field "page"); sales is one document a year in
    "cosales". Nothing here is encrypted. Any reader may propose an achievement, a Jahez item or a roadmap feature.
-   A draft ("to confirm", which every proposal is) shows only to its proposer and to the people who can edit it.
-   This keeps unchecked drafts out of the general view; it is a display rule, the database rules do not hide drafts.
+   A draft ("to confirm", which every proposal is) shows only to its proposer and to the people who can edit it, except
+   on the roadmap, where nothing is hidden (15 December 2026). A display rule: the database rules do not hide drafts.
    Who edits: the administrators and the CEO everything; a department's manager (coDepts on the membership record,
    or the lead of a portal department) that department's achievements and Jahez items; Technology the roadmap;
    Sales the sales figures. The database rules say the same. */
@@ -6245,7 +6245,7 @@ const CO_T={
   homeT:'صفحات الشركة', homeS:'يقرؤها كل من له صلاحية على البوابة، وله أن يقترح بندًا.', enter:'فتح', loading:'جارٍ التحميل…', loadErr:'تعذّر تحميل بيانات الصفحة. حدّث الصفحة، وإن تكرر فأبلغ رأس المال البشري.',
   newAch:'+ إنجاز جديد', newJz:'+ بند جديد', newRoad:'+ ميزة جديدة', pdf:'تصدير PDF', edit:'تعديل', close:'إغلاق', save:'حفظ', cancel:'إلغاء', del:'حذف', delAsk:'تأكيد الحذف', all:'الكل', prevY:'العام السابق', nextY:'العام التالي',
   need:'أكمل الحقول المطلوبة.', noEdit:'ليست لديك صلاحية التعديل هنا.',
-  propAch:'اقترح إنجازًا', propJz:'اقترح بندًا', propRoad:'اقترح ميزة', propTag:'مقترح', propMine:'مقترحك', propByL:'مقترح من', propSent:(d)=>`أُرسل الاقتراح إلى «${d}» للتأكيد.`, propSaved:'حُفظ اقتراحك.', propNote:'اقتراحك يبقى مسودة لا يراها غيرك وغير مدير الإدارة، حتى يؤكدها المدير.',
+  propAch:'اقترح إنجازًا', propJz:'اقترح بندًا', propRoad:'اقترح ميزة', propTag:'مقترح', propMine:'مقترحك', propByL:'مقترح من', propSent:(d)=>`أُرسل الاقتراح إلى «${d}» للتأكيد.`, propSaved:'حُفظ اقتراحك.', propNote:'اقتراحك يبقى مسودة لا يراها غيرك وغير مدير الإدارة، حتى يؤكدها المدير.', propNoteRoad:'يظهر اقتراحك في خارطة المنتج فورًا لكل من له صلاحية، باسمك وعليه علامة «للتأكيد»، حتى تؤكده إدارة التقنية.',
   achHero:(y)=>`الإنجازات المسجلة في ${y}`, achOk:(n)=>`مؤكدة: ${n}`, achDraft:(n)=>`للتأكيد: ${n}`, achNone:'لا إنجازات مسجلة لهذا العام بعد.', achNoneF:'لا إنجازات بهذا التصفية.', hiTag:'من أبرز الإنجازات', noShare:'لا يُشارك مع المجموعة',
   ytdTitle:(y)=>`إنجازات مرن ${y}`, ytdAsOf:(d)=>`حتى ${d}`, ytdOnly:'تعرض هذه الصفحة الإنجازات المؤكدة فقط.', ytdWait:(n)=>`بنود بانتظار التأكيد لا تظهر هنا: ${n}.`, ytdGo:'عرض البنود التي تنتظر التأكيد', ytdTotal:'إنجازات مؤكدة', ytdDepts:'إدارات مشاركة', ytdHi:'أبرز الإنجازات', ytdNone:'لا إنجازات مؤكدة لهذا العام بعد.', ytdByDept:'الإنجازات حسب الإدارة', cDept:'الإدارة', cCount:'العدد', cAch:'الإنجاز', cImpact:'الأثر', cWhen:'التاريخ',
   jOpen:'بنود مفتوحة', jAvg:'متوسط العمر (يوم)', jOld:'أقدم من 30 يومًا', jEsc:'مُصعّدة إلى الإدارة التنفيذية أو أعلى', jLate:'تجاوزت موعدها',
@@ -6262,7 +6262,7 @@ const CO_T={
   homeT:'Company pages', homeS:'Read by everyone with access to the portal; each may propose an item.', enter:'Open', loading:'Loading…', loadErr:'The page data could not be loaded. Reload the page; if it happens again, tell Human Capital.',
   newAch:'+ New achievement', newJz:'+ New item', newRoad:'+ New feature', pdf:'Export PDF', edit:'Edit', close:'Close', save:'Save', cancel:'Cancel', del:'Delete', delAsk:'Confirm delete', all:'All', prevY:'Previous year', nextY:'Next year',
   need:'Fill in the required fields.', noEdit:'You cannot edit here.',
-  propAch:'Propose an achievement', propJz:'Propose an item', propRoad:'Propose a feature', propTag:'Proposed', propMine:'Your proposal', propByL:'Proposed by', propSent:(d)=>`The proposal was sent to ${d} for confirmation.`, propSaved:'Your proposal was saved.', propNote:'Your proposal stays a draft that only you and the department manager see, until the manager confirms it.',
+  propAch:'Propose an achievement', propJz:'Propose an item', propRoad:'Propose a feature', propTag:'Proposed', propMine:'Your proposal', propByL:'Proposed by', propSent:(d)=>`The proposal was sent to ${d} for confirmation.`, propSaved:'Your proposal was saved.', propNote:'Your proposal stays a draft that only you and the department manager see, until the manager confirms it.', propNoteRoad:'Your proposal shows on the roadmap right away to everyone with access, under your name and marked "To confirm", until Technology confirms it.',
   achHero:(y)=>`Achievements recorded in ${y}`, achOk:(n)=>`confirmed: ${n}`, achDraft:(n)=>`to confirm: ${n}`, achNone:'No achievements recorded for this year yet.', achNoneF:'No achievements match this filter.', hiTag:'A top achievement', noShare:'Not shared with the Group',
   ytdTitle:(y)=>`Marn achievements ${y}`, ytdAsOf:(d)=>`up to ${d}`, ytdOnly:'This page shows confirmed achievements only.', ytdWait:(n)=>`Waiting for confirmation, not shown here: ${n}.`, ytdGo:'Show the items waiting for confirmation', ytdTotal:'Confirmed achievements', ytdDepts:'Departments taking part', ytdHi:'Top achievements', ytdNone:'No confirmed achievements for this year yet.', ytdByDept:'Achievements by department', cDept:'Department', cCount:'Count', cAch:'Achievement', cImpact:'Impact', cWhen:'Date',
   jOpen:'Open items', jAvg:'Average age (days)', jOld:'Older than 30 days', jEsc:'Escalated to executive management or above', jLate:'Past the date needed',
@@ -6305,7 +6305,7 @@ function coSubscribe(){
   ];
 }
 const coIsDraft=(r)=> r.page==='ach'? r.st!=='ok' : !!r.draft;
-const coSees=(r)=> !!r && (!coIsDraft(r) || coCanEditRec(r) || coMine(r));
+const coSees=(r)=> !!r && (!coIsDraft(r) || r.page==='road' || coCanEditRec(r) || coMine(r));   // on the roadmap every reader sees everything, drafts and proposals included, marked "to confirm" (decision of 15 Dec 2026); elsewhere a draft shows to its proposer and its editors
 const coList=(p)=> [...S.co.values()].filter(r=>r.page===p && coSees(r));
 const coTx=(r, k)=>{ const a=String(r[k+'Ar']||'').trim(), e=String(r[k+'En']||'').trim(); return L()==='ar'? (a||e) : (e||a); };
 const coNum=(n)=> (n===null || n===undefined || isNaN(n))? '' : Math.round(n).toLocaleString('en-US');
@@ -6434,7 +6434,7 @@ function coJzHTML(){
 const coRoadM=(r)=> (r.st==='live' && /^\d{4}-\d{2}/.test(String(r.rel||'')))? String(r.rel).slice(0,7) : (/^\d{4}-\d{2}$/.test(String(r.eta||''))? r.eta : '');
 const coUpcoming=()=> coList('road').map(r=>({r, m:coRoadM(r)})).filter(o=> o.m && o.r.st!=='live' && o.m>=todayISO().slice(0,7)).sort((a,b)=> a.m.localeCompare(b.m) || coTx(a.r,'t').localeCompare(coTx(b.r,'t'), L()));
 const coFt=(r)=> `<button type="button" class="co-ft s-${esc(r.st||'plan')}" data-action="co-open" data-id="${esc(r.id)}" title="${esc(coTx(r,'t')+' · '+coOpt(CO_RST, r.st||'plan'))}"><span>${coBi(coTx(r,'t'))}</span>${r.draft? `<i class="q">${L()==='ar'?'؟':'?'}</i>` : ''}</button>`;
-const coVf=(r)=>{ const v=coTx(r,'v'), p=coTx(r,'p'), st=r.st||'plan'; return `<article class="co-vf s-${esc(st)}" data-action="co-open" data-id="${esc(r.id)}" tabindex="0" role="button"><div class="hd"><div class="t">${coBi(coTx(r,'t'))}</div><span class="co-ft s-${esc(st)} demo"><span>${esc(coOpt(CO_RST, st))}</span></span>${r.draft? coTag('draft', cot('draftTag')) : ''}${coPropTag(r)}${askTag('co', r)}</div><div class="meta">${coBi(coOpt(CO_PROD, r.prod||'other'))}${r.who? ` · ${esc(cot('vWho'))}: <bdi>${esc(r.who)}</bdi>` : ''}</div>${(v||p)? `<div class="vp">${v? `<div><span>${esc(cot('vValue'))}</span><p>${esc(v)}</p></div>` : ''}${p? `<div><span>${esc(cot('vProblem'))}</span><p>${esc(p)}</p></div>` : ''}</div>` : ''}</article>`; };
+const coVf=(r)=>{ const v=coTx(r,'v'), p=coTx(r,'p'), d=String(r.details||'').trim(), o=String(r.owner||'').trim(), st=r.st||'plan'; return `<article class="co-vf s-${esc(st)}" data-action="co-open" data-id="${esc(r.id)}" tabindex="0" role="button"><div class="hd"><div class="t">${coBi(coTx(r,'t'))}</div><span class="co-ft s-${esc(st)} demo"><span>${esc(coOpt(CO_RST, st))}</span></span>${r.draft? coTag('draft', cot('draftTag')) : ''}${coPropTag(r)}${askTag('co', r)}</div><div class="meta">${coBi(coOpt(CO_PROD, r.prod||'other'))}${r.who? ` · ${esc(cot('vWho'))}: <bdi>${esc(r.who)}</bdi>` : ''}${o? ` · ${esc(cot('vOwner'))}: <bdi>${esc(o)}</bdi>` : ''}</div>${(v||p||d)? `<div class="vp${(v&&p)? '' : ' one'}">${v? `<div><span>${esc(cot('vValue'))}</span><p>${esc(v)}</p></div>` : ''}${p? `<div><span>${esc(cot('vProblem'))}</span><p>${esc(p)}</p></div>` : ''}${d? `<div class="dt"><span>${esc(cot('vDetails'))}</span><p dir="auto">${esc(d)}</p></div>` : ''}</div>` : ''}</article>`; };
 function coRoadLine(){
   const U=S.coUI, now=todayISO().slice(0,7), placed=coList('road').map(r=>({r, m:coRoadM(r)})), byName=(a,b)=> coTx(a.r,'t').localeCompare(coTx(b.r,'t'), L());
   const dated=placed.filter(o=>o.m).sort((a,b)=> a.m.localeCompare(b.m) || byName(a,b)), none=placed.filter(o=>!o.m).sort(byName), from=coYmShift(now, -3), old=dated.filter(o=>o.m<from), show= U.rpast? dated : dated.filter(o=>o.m>=from);
@@ -6528,7 +6528,7 @@ function coFieldHTML(f, x, bad){
 }
 function coViewHTML(D){
   const r=D.draft, p=D.page, row=(l, v)=> String(v??'').trim()? `<div class="vr"><span>${esc(l)}</span><div><bdi>${esc(String(v))}</bdi></div></div>` : '', blk=(l, v)=> String(v??'').trim()? `<div class="vb"><span>${esc(l)}</span><p><bdi>${esc(String(v))}</bdi></p></div>` : '';
-  const pby= (r.prop && (coCanEditRec(r) || coMine(r)))? `<p class="co-upd co-pby muted">${esc(cot('propByL'))} <bdi>${esc(r.prop.by||r.prop.byEmail||'')}</bdi> · <span class="num">${esc(fmtDate(String(r.prop.at||'').slice(0,10)))}</span></p>` : '';
+  const pby= (r.prop && (coCanEditRec(r) || coMine(r) || (r.page==='road' && coIsDraft(r))))? `<p class="co-upd co-pby muted">${esc(cot('propByL'))} <bdi>${esc(r.prop.by||r.prop.byEmail||'')}</bdi> · <span class="num">${esc(fmtDate(String(r.prop.at||'').slice(0,10)))}</span></p>` : '';
   const upd= pby+(r.updatedAt? `<p class="co-upd muted">${esc(cot('vUpdL'))} <span class="num">${esc(fmtDate(String(r.updatedAt).slice(0,10)))}</span> · <bdi>${esc(r.updatedBy||r.updatedByEmail||'')}</bdi></p>` : '');
   if(p==='ach') return `<div class="co-view"><div class="tags">${coTag('', deptName(r.dept)||'')}${r.date? coTag('', fmtDate(r.date)) : ''}${r.st==='ok'? coTag('ok', coOpt(CO_ACH_ST,'ok')) : coTag('draft', cot('draftTag'))}${coPropTag(r)}${r.hi? coTag('hi', cot('hiTag')) : ''}${r.share===false? coTag('', cot('noShare')) : ''}</div>${coTx(r,'m')? `<div class="co-m big num"><bdi>${esc(coTx(r,'m'))}</bdi></div>` : ''}<h3 id="co-h">${coBi(coTx(r,'t'))}</h3>${blk(cot('cImpact'), coTx(r,'i'))}${row(cot('vSrc'), r.src)}${upd}</div>`;
   if(p==='jz'){ const a=coJzAge(r), log=Array.isArray(r.log)? r.log : [];
@@ -6544,7 +6544,7 @@ function coDlg(){
   const prop= D.id? !coCanEditRec(cur) : !coCanAdd(D.page);   // the form of a proposer: no status, no flags
   if(D.mode==='view'){ host.innerHTML=`<div class="onb-ov" data-action="co-ov"><div class="onb-dlg co-dlg" role="dialog" aria-modal="true" aria-labelledby="co-h">${D.id? askBoxHTML('co', D.id) : ''}${coViewHTML(D)}<div class="onb-acts">${can? `<button type="button" class="btn primary" data-action="co-edit">${esc(cot('edit'))}</button>` : ''}<button type="button" class="btn" data-action="co-cancel">${esc(cot('close'))}</button><span class="sp"></span>${D.id? askBtnHTML('co', D.id) : ''}</div></div></div>`; return; }
   const title= D.id? cot('edit') : cot(prop? (D.page==='ach'? 'propAch' : D.page==='jz'? 'propJz' : 'propRoad') : (D.page==='ach'? 'newAch' : D.page==='jz'? 'newJz' : 'newRoad')).replace(/^\+\s*/, '');
-  host.innerHTML=`<div class="onb-ov" data-action="co-ov"><div class="onb-dlg co-dlg" role="dialog" aria-modal="true" aria-labelledby="co-h"><h3 id="co-h">${esc(title)}</h3>${prop? `<p class="co-pnote">${esc(cot('propNote'))}</p>` : ''}<div class="fgrid">${CO_FORM[D.page].filter(f=> !(prop && CO_PROP_HIDE[D.page].includes(f.k))).map(f=>coFieldHTML(f, D.draft, D.bad)).join('')}</div>${D.bad.length? `<p class="co-err" role="alert">${esc(cot('need'))}</p>` : ''}<div class="onb-acts"><button type="button" class="btn primary" data-action="co-save">${esc(cot('save'))}</button><button type="button" class="btn" data-action="co-cancel">${esc(cot('cancel'))}</button><span class="sp"></span>${D.id && can? `<button type="button" class="btn${D.confirm?' primary':''}" data-action="co-del">${esc(cot(D.confirm?'delAsk':'del'))}</button>` : ''}</div></div></div>`;
+  host.innerHTML=`<div class="onb-ov" data-action="co-ov"><div class="onb-dlg co-dlg" role="dialog" aria-modal="true" aria-labelledby="co-h"><h3 id="co-h">${esc(title)}</h3>${prop? `<p class="co-pnote">${esc(cot(D.page==='road'? 'propNoteRoad' : 'propNote'))}</p>` : ''}<div class="fgrid">${CO_FORM[D.page].filter(f=> !(prop && CO_PROP_HIDE[D.page].includes(f.k))).map(f=>coFieldHTML(f, D.draft, D.bad)).join('')}</div>${D.bad.length? `<p class="co-err" role="alert">${esc(cot('need'))}</p>` : ''}<div class="onb-acts"><button type="button" class="btn primary" data-action="co-save">${esc(cot('save'))}</button><button type="button" class="btn" data-action="co-cancel">${esc(cot('cancel'))}</button><span class="sp"></span>${D.id && can? `<button type="button" class="btn${D.confirm?' primary':''}" data-action="co-del">${esc(cot(D.confirm?'delAsk':'del'))}</button>` : ''}</div></div></div>`;
 }
 async function coSaveDlg(){
   const U=S.coUI, D=U.dlg; if(!D || D.mode!=='edit') return false; const x=D.draft, p=D.page, prev= D.id? S.co.get(D.id) : null, bad=[];
