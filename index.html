@@ -1799,6 +1799,143 @@ svg.fish .more{fill:var(--g5);font-size:12px;font-weight:700}
   .sc-tile .t{min-height:0}
   .sc-figs{grid-template-columns:minmax(0,1fr)}
 }
+/* ===== Company pages, part three (version 11): the organization structure ===== */
+/* nine doors on the home page: three rows of three */
+@media (min-width:1101px){ .co-doors{grid-template-columns:repeat(3,minmax(0,1fr))} }
+
+.co-org{max-width:1280px}
+.og-draft{margin:-6px 0 14px;padding:8px 12px;border:1px dashed var(--g4);border-radius:var(--radius);font-size:13px;line-height:1.6;color:var(--g6)}
+.og-bar{align-items:center}
+.og-q{flex:0 1 290px;min-width:170px;height:34px;padding:0 14px;border:1px solid var(--g3);border-radius:999px;background:var(--surface);color:inherit;font:inherit;font-size:13.5px}
+.og-q::placeholder{color:var(--g5)}
+.og-q:focus-visible{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.og-all{height:30px;padding:0 12px;font-size:13px}
+
+/* the tree: the CEO on top, one line down, the units hanging from it; the open unit beside it */
+.og{display:grid;grid-template-columns:minmax(0,1fr);gap:0 22px;align-items:stretch}
+.og.two{grid-template-columns:minmax(240px,292px) minmax(0,1fr)}
+.og-m{min-width:0}
+@media (min-height:750px){ .og.two .og-m{position:sticky;top:14px;align-self:start} }   /* the list of units stays in view while a long unit is read */
+.og-root{position:relative;display:flex;flex-direction:column;gap:0;padding:10px 14px;border-radius:var(--radius);background:var(--fg);color:var(--bg);cursor:pointer}
+.og-root .nm{font-size:16px;line-height:1.45}
+.og-root .tt{font-size:12.5px;line-height:1.5;opacity:.8}
+.og-root .nt{font-size:11.5px;line-height:1.5;opacity:.62}
+.og-us{list-style:none;margin:0;padding:0;padding-inline-start:24px}
+.og-us>li{position:relative;padding-top:6px}
+.og-us>li::before{content:"";position:absolute;top:0;bottom:0;inset-inline-start:-13px;width:2px;background:var(--g4)}
+.og-us>li:last-child::before{bottom:auto;height:28px}
+.og-us>li::after{content:"";position:absolute;top:26px;inset-inline-start:-13px;width:13px;height:2px;background:var(--g4)}
+.og-u{position:relative;display:block;width:100%;padding:6px 12px;border:1px solid var(--g3);border-radius:var(--radius);background:var(--surface);color:inherit;font:inherit;text-align:start;cursor:pointer}
+.og-u:hover{border-color:var(--fg)}
+.og-u.on{border-color:var(--fg);box-shadow:inset 0 0 0 1px var(--fg)}
+.og-u .l1{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.og-u .l1>b:first-child{min-width:0;font-size:14px;line-height:1.5}
+.og-u .ct{flex:none;font-size:17px;line-height:1.2;font-weight:700}
+.og-u .hd{display:flex;flex-wrap:wrap;gap:3px 6px;align-items:center;margin-top:1px;font-size:12px;line-height:1.6;color:var(--g5)}
+.og-u .hn{min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.og-u .hd i{font-style:normal;font-size:10.5px;line-height:16px;padding:0 7px;border:1px dashed var(--g4);border-radius:999px;color:var(--g6);white-space:nowrap}
+.og-u .hd i.p{border-style:dotted;border-color:var(--g5)}
+.og.two .og-u.on::after{content:"";position:absolute;top:50%;inset-inline-end:-24px;width:23px;height:2px;margin-top:-1px;background:var(--fg)}
+.og-d{min-width:0;padding-inline-start:22px;border-inline-start:2px solid var(--fg)}
+.og-pick{margin:18px 0;font-size:14px}
+
+/* one unit: its head, then its teams side by side */
+.og-b{min-width:0;margin:0 0 30px}
+.og-b:last-child{margin-bottom:4px}
+.og.one .og-b{margin:12px 0 10px}
+.og-bh{display:flex;flex-wrap:wrap;gap:2px 14px;align-items:baseline;margin-bottom:10px}
+.og-bh h2{margin:0;font-size:20px;line-height:1.4;font-weight:700}
+.og.one .og-bh h2{font-size:16px}
+.og-bh p{margin:0;font-size:12.5px;color:var(--g5)}
+.og-bh .og-dot{flex-basis:100%;margin-top:4px;padding-inline-start:10px;border-inline-start:2px dotted var(--fg);color:var(--g6)}
+.og-nohead{margin:0;font-size:13px;color:var(--g5)}
+.og-head{position:relative;max-width:440px}
+.og-head.has{padding-bottom:18px}
+.og-head.has::after{content:"";position:absolute;bottom:0;inset-inline-start:26px;width:2px;height:18px;background:var(--fg)}
+.og-head .og-n{margin-top:0}
+.og-head .og-c{padding:11px 14px;border-color:var(--fg);box-shadow:var(--shadow-1)}
+.og-head .og-c .nm{font-size:16.5px}
+.og-head .og-c .tt{font-size:13px}
+.og-lanes{display:grid;grid-template-columns:repeat(auto-fill,minmax(212px,1fr));gap:22px 16px;align-items:start}
+.og-nohead+.og-lanes{margin-top:12px}
+.og-lane{min-width:0;padding-top:8px;border-top:2px solid var(--fg)}
+.og-lane>h3{display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin:0 0 2px;font-size:13px;line-height:1.55;font-weight:700}
+.og-lane>h3 b{flex:none;font-size:12px;font-weight:500;color:var(--g5)}
+
+/* one box */
+.og-n{min-width:0;margin-top:6px}
+.og-row{display:flex;gap:4px;align-items:stretch}
+.og-c{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;padding:7px 10px;border:1px solid var(--g3);border-radius:8px;background:var(--surface);cursor:pointer}
+.og-c:hover,.og-r:hover,.og-go:hover{border-color:var(--fg)}
+.og-c:focus-visible,.og-root:focus-visible,.og-u:focus-visible,.og-x:focus-visible,.og-r:focus-visible,.og-go:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.og-c .nm{font-size:13.5px;line-height:1.5;font-weight:700;overflow-wrap:anywhere}
+.og-c .tt{font-size:12px;line-height:1.5;color:var(--g5)}
+.og-c .nt{font-size:11.5px;line-height:1.5;color:var(--g5)}
+.og-c .tg,.og-r .tg{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}
+.og-n.lead>.og-row>.og-c{border-inline-start:3px solid var(--fg)}
+.og-n.vac>.og-row>.og-c{border-style:dashed;background:transparent}
+.og-n.vac>.og-row>.og-c .nm,.og-n.plan>.og-row>.og-c .nm{font-weight:500;color:var(--g6)}
+.og-n.plan>.og-row>.og-c{border-style:dotted;border-color:var(--g4);background:var(--g1)}
+.og-n.hit>.og-row>.og-c,.og-root.hit{outline:2px solid var(--accent);outline-offset:2px}
+.og-x{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:32px;padding:0;border:1px solid var(--g3);border-radius:8px;background:var(--surface);color:inherit;font:inherit;cursor:pointer}
+.og-x:hover{border-color:var(--fg)}
+.og-x b{font-size:12px;line-height:1}
+.og-x i{display:block;width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin-top:-3px}
+.og-x[aria-expanded="false"] i{transform:rotate(-45deg);margin-top:0}
+html[dir="rtl"] .og-x[aria-expanded="false"] i{transform:rotate(135deg)}
+.og-k{margin-inline-start:11px;padding-inline-start:9px;border-inline-start:1px solid var(--g4)}
+.og-t{display:inline-block;padding:0 7px;border:1px solid var(--g3);border-radius:999px;font-size:10.5px;font-weight:500;line-height:17px;white-space:nowrap;color:var(--g6);background:var(--surface)}
+.og-t.act{border-color:var(--fg);color:var(--fg)}
+.og-t.pl{border-style:dotted;border-color:var(--g5)}
+.og-t.dr{border-style:dashed;color:var(--g5)}
+.og-root .tg{display:flex;margin-top:4px}
+.og-t.n{background:var(--fg);border-color:var(--fg);color:var(--bg)}
+
+/* results of a search or a filter */
+.og-rc{margin:0 0 12px;font-size:13px;color:var(--g5)}
+.og-list section{margin:0 0 18px}
+.og-list h3{margin:0 0 8px;font-size:14.5px;line-height:1.4}
+.og-list h3 .num{margin-inline-start:8px;font-size:12px;font-weight:500;color:var(--g5)}
+.og-res{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.og-r{display:flex;flex-direction:column;gap:1px;min-width:0;padding:8px 11px;border:1px solid var(--g3);border-radius:8px;background:var(--surface);color:inherit;font:inherit;text-align:start;cursor:pointer}
+.og-r b{font-size:13.5px;line-height:1.5;overflow-wrap:anywhere}
+.og-r>span{font-size:12px;line-height:1.5;color:var(--g5)}
+.og-r small{font-size:11.5px;line-height:1.5;color:var(--g5)}
+.og-r.vac{border-style:dashed;background:transparent}
+.og-r.plan{border-style:dotted;border-color:var(--g4);background:var(--g1)}
+.og-r.vac b,.og-r.plan b{font-weight:500;color:var(--g6)}
+
+/* the key under the tree */
+.og-leg{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:20px 0 0;font-size:12px;color:var(--g5)}
+.og-lg{display:inline-block;padding:1px 10px;border:1px solid var(--g3);border-radius:6px;background:var(--surface);color:var(--g6);line-height:20px}
+.og-lg.vac{border-style:dashed;background:transparent}
+.og-lg.plan{border-style:dotted;border-color:var(--g4);background:var(--g1)}
+.og-lg.lead{border-inline-start:3px solid var(--fg)}
+
+/* the record of one box */
+.og-view .og-who{margin:-8px 0 10px;font-size:17px;line-height:1.5;font-weight:700}
+.og-view .og-vn{margin:-6px 0 10px;font-size:13px;color:var(--g5)}
+.og-chain{list-style:none;margin:0;padding:0}
+.og-chain li{margin-top:4px}
+.og-chain li:first-child{margin-top:0}
+.og-go{display:inline-flex;flex-direction:column;align-items:flex-start;max-width:100%;padding:5px 10px;border:1px solid var(--g3);border-radius:8px;background:var(--surface);color:inherit;font:inherit;text-align:start;cursor:pointer}
+.og-go b{font-size:13px;line-height:1.5}
+.og-go>span{font-size:11.5px;line-height:1.5;color:var(--g5)}
+.og-go.vac{border-style:dashed}
+.og-go.plan{border-style:dotted;background:var(--g1)}
+.og-go.vac b,.og-go.plan b{font-weight:500;color:var(--g6)}
+.og-chain .me .og-go{border-color:var(--fg);box-shadow:inset 0 0 0 1px var(--fg);cursor:default}
+.og-kids{display:flex;flex-wrap:wrap;gap:6px}
+
+@media (max-width:640px){
+  .og-q{flex:1 1 100%}
+  .og-us{padding-inline-start:18px}
+  .og-us>li::before,.og-us>li::after{inset-inline-start:-10px}
+  .og-us>li::after{width:10px}
+  .og-lanes{grid-template-columns:minmax(0,1fr);gap:16px}
+  .og-head{max-width:none}
+  .og-res{grid-template-columns:minmax(0,1fr)}
+}
 
 /* ---------- ask for an update (14 Dec 2026): one accent, used for the action asked of a person ---------- */
 .ask-tag{display:inline-flex;align-items:center;gap:5px;margin-inline-start:6px;border:1px solid var(--accent);border-radius:999px;padding:0 9px;font-size:11.5px;font-weight:600;line-height:20px;white-space:nowrap;color:var(--accent);background:var(--accent-soft);vertical-align:middle}
@@ -6449,8 +6586,9 @@ const coEdits=(d)=> coMyDepts().includes(d);
 // Version 10 (15 Dec 2026): announcements are posted by Human Capital and the CEO Office, everyone else proposes; the strategy and the scorecard definitions are kept by the administrators and the CEO, and a department's editors enter its monthly actuals
 const coTop=()=> canWrite() && (isAdmin() || isCEO());
 const CO_ANN_FROM=['human-capital','ceo-office'];
-const coCanAdd=(p)=> p==='road'? coEdits('technology') : p==='sales'? coEdits('sales') : p==='ann'? CO_ANN_FROM.some(d=>coEdits(d)) : (p==='strat' || p==='score')? coTop() : coMyDepts().length>0;
-const coCanEditRec=(r)=> !!r && (r.page==='road'? coEdits('technology') : r.page==='ann'? (CO_ANN_FROM.includes(r.dept) && coEdits(r.dept)) : (r.page==='strat' || r.page==='score')? coTop() : coEdits(r.dept));
+// Version 11 (15 Dec 2026): the organization structure is kept by those who edit Human Capital on the company pages, whatever the unit of the box
+const coCanAdd=(p)=> p==='road'? coEdits('technology') : p==='sales'? coEdits('sales') : p==='ann'? CO_ANN_FROM.some(d=>coEdits(d)) : p==='org'? coEdits('human-capital') : (p==='strat' || p==='score')? coTop() : coMyDepts().length>0;
+const coCanEditRec=(r)=> !!r && (r.page==='road'? coEdits('technology') : r.page==='ann'? (CO_ANN_FROM.includes(r.dept) && coEdits(r.dept)) : r.page==='org'? coEdits('human-capital') : (r.page==='strat' || r.page==='score')? coTop() : coEdits(r.dept));
 // proposals: anyone who reads the pages may propose an item. It stays a draft, seen by its proposer and by whoever edits that department, until one of them confirms it.
 const CO_PROP_HIDE={ach:['st','hi','share'], jz:['draft'], road:['draft','st','rel'], ann:['draft','pin','until']};
 const coCanPropose=(p)=> canWrite() && coCanRead() && !!CO_PROP_HIDE[p];
@@ -6502,7 +6640,7 @@ function coRailHTML(sep){
 function coHomeHTML(){
   if(!coCanRead()) return ''; const y=todayISO().slice(0,4), ach=coList('ach').filter(r=>String(r.date||'').slice(0,4)===y), S2=coSalesCalc(y), nx=coUpcoming()[0];
   const num={ ach:ach.length, ytd:ach.filter(r=>r.st==='ok' && r.share!==false).length, jz:coOpenJz().length, road: nx? coMonS(nx.m) : '·', sales: S2.ytdPct===null? '·' : S2.ytdPct+'%' };
-  return `<div class="ov-sec"><h2>${esc(cot('homeT'))}</h2><p>${esc(cot('homeS'))}</p></div><div class="co-doors">${CO_PAGES.map(p=>`<a href="#co/${p}" class="co-door" data-action="nav" data-nav="co:${p}"><span class="ibox">${CO_IC[p]}</span><span class="tx"><b>${esc(cot('p_'+p))}</b><span class="num">${esc(String(num[p]??co3Door(p)))}</span></span></a>`).join('')}</div>`;
+  return `<div class="ov-sec"><h2>${esc(cot('homeT'))}</h2><p>${esc(cot('homeS'))}</p></div><div class="co-doors">${CO_PAGES.map(p=>`<a href="#co/${p}" class="co-door" data-action="nav" data-nav="co:${p}"><span class="ibox">${CO_IC[p]}</span><span class="tx"><b>${esc(cot('p_'+p))}</b><span class="num">${esc(String(num[p]??(p==='org'? co4Door() : co3Door(p))))}</span></span></a>`).join('')}</div>`;
 }
 function coRenderMain(main, force){
   if(!coCanRead()){ S.view='home'; setHash(); return false; }
@@ -6515,7 +6653,7 @@ function coRenderMain(main, force){
 const coBump=()=>{ S.coUI.rev++; renderMain(); };
 function coMainHTML(){
   const p=S.coPage, U=S.coUI, acts=[];
-  if(p==='ytd' || p==='jz') acts.push(`<button class="btn" data-action="co-pdf" data-p="${p}" type="button">${esc(cot('pdf'))}</button>`);
+  if(p==='ytd' || p==='jz' || (p==='org' && S.coLoaded && coList('org').length)) acts.push(`<button class="btn" data-action="co-pdf" data-p="${p}" type="button">${esc(cot('pdf'))}</button>`);
   if(p==='sales' && coCanAdd('sales')) acts.push(`<button class="btn" data-action="co-sdlg" data-m="" type="button">${esc(cot('sSetAnnual'))}</button>`);
   const add=(pg, kNew, kProp)=>{ const k= coCanAdd(pg)? kNew : coCanPropose(pg)? kProp : ''; if(k) acts.push(`<button class="btn primary" data-action="co-new" data-p="${pg}" type="button">${esc(cot(k))}</button>`); };
   if(p==='ach' || p==='ytd') add('ach', 'newAch', 'propAch');
@@ -6524,10 +6662,11 @@ function coMainHTML(){
   if(p==='ann') add('ann', 'newAnn', 'propAnn');
   if(p==='strat') add('strat', 'newStrat', '');
   if(p==='score') add('score', 'newScore', '');
+  if(p==='org') add('org', 'newOrg', '');
   let h=`<div class="vhead"><h1>${esc(cot('p_'+p))}</h1><div class="actions">${acts.join('')}</div></div><p class="co-sub">${esc(cot('s_'+p))}</p>`;
   if(S.coErr) return h+`<div class="empty"><b>${esc(cot('loadErr'))}</b></div>`;
   if(!S.coLoaded) return h+`<div class="empty"><b>${esc(cot('loading'))}</b></div>`;
-  return h+`<div class="co co-${p}">${p==='ach'? coAchHTML() : p==='ytd'? coYtdHTML() : p==='jz'? coJzHTML() : p==='road'? coRoadHTML() : p==='ann'? co3AnnHTML() : p==='strat'? co3StratHTML() : p==='score'? co3ScoreHTML() : coSalesHTML()}</div>`;
+  return h+`<div class="co co-${p}">${p==='ach'? coAchHTML() : p==='ytd'? coYtdHTML() : p==='jz'? coJzHTML() : p==='road'? coRoadHTML() : p==='ann'? co3AnnHTML() : p==='strat'? co3StratHTML() : p==='score'? co3ScoreHTML() : p==='org'? co4OrgHTML() : coSalesHTML()}</div>`;
 }
 const coYearBar=()=>{ const y=coY(); return `<div class="co-bar"><button type="button" class="btn sm" data-action="co-year" data-n="-1" aria-label="${esc(cot('prevY'))}" title="${esc(cot('prevY'))}">${L()==='ar'?'›':'‹'}</button><b class="num">${esc(y)}</b><button type="button" class="btn sm" data-action="co-year" data-n="1" aria-label="${esc(cot('nextY'))}" title="${esc(cot('nextY'))}">${L()==='ar'?'‹':'›'}</button>`; };
 const coChip=(act, val, label, on, n)=> `<button type="button" class="co-chip ${on?'on':''}" data-action="${act}" data-v="${esc(val)}" aria-pressed="${on}">${esc(label)}${n===undefined?'':` <span class="num">${n}</span>`}</button>`;
@@ -6703,7 +6842,7 @@ const CO_FORM={
   jz:[CF('title','text','Item','البند',{req:1, max:200, full:1}), CF('detail','area','What is needed from Jahez','المطلوب من جاهز',{max:800, full:1}), CF('dept','dept','Marn department','إدارة مرن',{req:1}), CF('owner','text','Owner at Marn','المسؤول في مرن',{max:100}), CF('jdept','sel','Jahez function','الجهة في جاهز',{opts:CO_JD, def:'other'}), CF('jwho','text','Position at Jahez','المنصب المعني في جاهز',{max:120}), CF('asked','date','First asked on','تاريخ أول طلب',{req:1}), CF('need','date','Needed by','مطلوب قبل'), CF('pr','sel','Priority','الأولوية',{opts:CO_PR, def:'med'}), CF('lvl','sel','Escalation level','مستوى التصعيد',{opts:CO_LVL, def:'0'}), CF('st','sel','Status','الحالة',{opts:CO_JST, def:'open'}), CF('ref','text','Reference (email subject and date)','المرجع (عنوان الرسالة وتاريخها)',{max:200}), CF('impact','area','Impact if delayed','الأثر إن تأخر',{max:600, full:1}), CF('next','text','Next step','الخطوة التالية',{max:240, full:1}), CF('note','area','Follow-up note (added to the log)','ملاحظة متابعة (تُضاف إلى السجل)',{max:600, full:1, virtual:1}), CF('draft','check','To confirm','للتأكيد')],
   road:[CF('tAr','text','Feature (Arabic)','الميزة (بالعربية)',{max:120}), CF('tEn','text','Feature (English)','الميزة (بالإنجليزية)',{max:120, ltr:1}), CF('prod','sel','Product','المنتج',{opts:CO_PROD, def:'other'}), CF('st','sel','Status','الحالة',{opts:CO_RST, def:'plan'}), CF('eta','month','Target month','الشهر المستهدف'), CF('rel','date','Released on','تاريخ الإطلاق'), CF('vAr','area','The value it adds (Arabic)','ما تضيفه من قيمة (بالعربية)',{max:500}), CF('vEn','area','The value it adds (English)','ما تضيفه من قيمة (بالإنجليزية)',{max:500, ltr:1}), CF('pAr','area','The problem it solves (Arabic)','المشكلة التي تحلها (بالعربية)',{max:500}), CF('pEn','area','The problem it solves (English)','المشكلة التي تحلها (بالإنجليزية)',{max:500, ltr:1}), CF('who','text','Who benefits','المستفيد',{max:200}), CF('owner','text','Owner','المسؤول',{max:100}), CF('details','area','Details','التفاصيل',{max:1200, full:1}), CF('draft','check','To confirm','للتأكيد')]
 };
-function coBlank(p){ const x={page:p}; for(const f of CO_FORM[p]) if(f.def!==undefined) x[f.k]=f.def; if(p!=='road' && !coMyDepts().length){ const home=(S.mine||[]).filter(d=>coAllDepts().includes(d)); if(home.length===1) x.dept=home[0]; } if(p==='ach'){ x.date=todayISO(); const md=coMyDepts(); if(md.length===1) x.dept=md[0]; else if(S.coUI.dept && md.includes(S.coUI.dept)) x.dept=S.coUI.dept; } if(p==='jz'){ x.asked=todayISO(); const md=coMyDepts(); if(md.length===1) x.dept=md[0]; x.owner=myName()||''; } if(p==='ann'){ x.date=todayISO(); x.dept=CO_ANN_FROM.find(d=>coEdits(d)) || 'human-capital'; } if(p==='strat') x.dept='ceo-office'; if(p==='score'){ x.dept=S.coUI.sdept||'ceo-office'; x.year=co3Year(); } return x; }
+function coBlank(p){ const x={page:p}; for(const f of CO_FORM[p]) if(f.def!==undefined) x[f.k]=f.def; if(p!=='road' && !coMyDepts().length){ const home=(S.mine||[]).filter(d=>coAllDepts().includes(d)); if(home.length===1) x.dept=home[0]; } if(p==='ach'){ x.date=todayISO(); const md=coMyDepts(); if(md.length===1) x.dept=md[0]; else if(S.coUI.dept && md.includes(S.coUI.dept)) x.dept=S.coUI.dept; } if(p==='jz'){ x.asked=todayISO(); const md=coMyDepts(); if(md.length===1) x.dept=md[0]; x.owner=myName()||''; } if(p==='ann'){ x.date=todayISO(); x.dept=CO_ANN_FROM.find(d=>coEdits(d)) || 'human-capital'; } if(p==='strat') x.dept='ceo-office'; if(p==='score'){ x.dept=S.coUI.sdept||'ceo-office'; x.year=co3Year(); } if(p==='org') co4Blank(x); return x; }
 function coOpenDlg(id, page){
   const r= id? S.co.get(id) : null, p= r? r.page : page; if(!CO_FORM[p] || (id && !coSees(r)) || (!r && !coCanAdd(p) && !coCanPropose(p))) return;
   S.coUI.dlg={id: r? r.id : '', page:p, mode: r? 'view' : 'edit', draft: r? JSON.parse(JSON.stringify(r)) : coBlank(p), confirm:false, bad:[]}; if(r && p==='ach' && r.share===undefined) S.coUI.dlg.draft.share=true; coDlg();
@@ -6716,6 +6855,7 @@ function coFieldHTML(f, x, bad){
   if(f.type==='area') inner=`<textarea id="${id}" data-cf="${f.k}" rows="3" ${dir} maxlength="${f.max||600}" class="${cls}">${esc(v||'')}</textarea>`;
   else if(f.type==='sel') inner=`<select id="${id}" data-cf="${f.k}">${f.opts.map(o=>`<option value="${o[0]}" ${String(v??f.def??'')===o[0]?'selected':''}>${esc(optL(o[1]))}</option>`).join('')}</select>`;
   else if(f.type==='dept'){ const mine=coMyDepts(), opts= mine.length? OX_DEPTS.filter(d=> mine.includes(d[0]) || d[0]===v) : OX_DEPTS; inner=`<select id="${id}" data-cf="${f.k}" class="${cls}"><option value=""></option>${opts.map(d=>`<option value="${d[0]}" ${v===d[0]?'selected':''}>${esc(optL(d[1]))}</option>`).join('')}</select>`; }
+  else if(f.type==='seat') inner=co4UpSel(id, f, x);
   else inner=`<input id="${id}" data-cf="${f.k}" type="${f.type==='date'?'date':f.type==='month'?'month':'text'}" ${f.type==='text'? dir+` maxlength="${f.max||200}"` : ''} value="${esc(v||'')}" autocomplete="off" class="${cls}">`;
   return `<div class="field ${f.full || f.type==='area' && !/(Ar|En)$/.test(f.k)?'full':''}" id="w-${id}"><label for="${id}">${esc(lab)}</label>${inner}</div>`;
 }
@@ -6724,6 +6864,7 @@ function coViewHTML(D){
   const pby= (r.prop && (coCanEditRec(r) || coMine(r) || (r.page==='road' && coIsDraft(r))))? `<p class="co-upd co-pby muted">${esc(cot('propByL'))} <bdi>${esc(r.prop.by||r.prop.byEmail||'')}</bdi> · <span class="num">${esc(fmtDate(String(r.prop.at||'').slice(0,10)))}</span></p>` : '';
   const upd= pby+(r.updatedAt? `<p class="co-upd muted">${esc(cot('vUpdL'))} <span class="num">${esc(fmtDate(String(r.updatedAt).slice(0,10)))}</span> · <bdi>${esc(r.updatedBy||r.updatedByEmail||'')}</bdi></p>` : '');
   if(p==='ann' || p==='strat' || p==='score') return co3ViewHTML(r, upd, row, blk);
+  if(p==='org') return co4ViewHTML(r, upd, row, blk);
   if(p==='ach') return `<div class="co-view"><div class="tags">${coTag('', deptName(r.dept)||'')}${r.date? coTag('', fmtDate(r.date)) : ''}${r.st==='ok'? coTag('ok', coOpt(CO_ACH_ST,'ok')) : coTag('draft', cot('draftTag'))}${coPropTag(r)}${r.hi? coTag('hi', cot('hiTag')) : ''}${r.share===false? coTag('', cot('noShare')) : ''}</div>${coTx(r,'m')? `<div class="co-m big num"><bdi>${esc(coTx(r,'m'))}</bdi></div>` : ''}<h3 id="co-h">${coBi(coTx(r,'t'))}</h3>${blk(cot('cImpact'), coTx(r,'i'))}${row(cot('vSrc'), r.src)}${upd}</div>`;
   if(p==='jz'){ const a=coJzAge(r), log=Array.isArray(r.log)? r.log : [];
     return `<div class="co-view"><div class="tags">${coJstHTML(r)}${coLvlHTML(r)}${r.draft? coTag('draft', cot('draftTag')) : ''}${coPropTag(r)}</div><h3 id="co-h">${coBi(r.title||'')}</h3>${blk(cot('vDetail'), r.detail)}<div class="vg">${row(cot('cMarn'), deptName(r.dept))}${row(cot('vOwner'), r.owner)}${row(cot('cJahez'), coOpt(CO_JD, r.jdept||'other')+(r.jwho? ' · '+r.jwho : ''))}${row(cot('cLvl'), coOpt(CO_LVL, coLvl(r)))}${row(cot('cAsked'), r.asked? fmtDate(r.asked) : '')}${row(coJzOpen(r)? cot('cAge') : cot('cAgeClosed'), a===null? '' : a)}${row(cot('cNeed'), r.need? fmtDate(r.need) : '')}${row(optL(CO_FORM.jz.find(f=>f.k==='pr').label), coOpt(CO_PR, r.pr||'med'))}${row(cot('vRef'), r.ref)}</div>${blk(cot('vImpact'), r.impact)}${blk(cot('cNext'), r.next)}<div class="vb"><span>${esc(cot('jLog'))}</span>${log.length? `<ul class="co-log">${log.slice().reverse().map(e=>`<li><span class="num">${esc(fmtDate(String(e.at||'').slice(0,10)))}</span><div><bdi>${esc(e.text||'')}</bdi><small>${esc(e.by||'')}</small></div></li>`).join('')}</ul>` : `<p class="muted">${esc(cot('jLogNone'))}</p>`}</div>${upd}</div>`; }
@@ -6737,15 +6878,15 @@ function coDlg(){
   if(!host){ host=document.createElement('div'); host.id='cohost'; document.getElementById('app').appendChild(host); }
   const cur= D.id? (S.co.get(D.id)||D.draft) : null, can= D.id? coCanChange(cur) : (coCanAdd(D.page) || coCanPropose(D.page));
   const prop= D.id? !coCanEditRec(cur) : !coCanAdd(D.page);   // the form of a proposer: no status, no flags
-  if(D.mode==='view'){ host.innerHTML=`<div class="onb-ov" data-action="co-ov"><div class="onb-dlg co-dlg" role="dialog" aria-modal="true" aria-labelledby="co-h">${D.id? askBoxHTML('co', D.id) : ''}${coViewHTML(D)}<div class="onb-acts">${can? `<button type="button" class="btn primary" data-action="co-edit">${esc(cot('edit'))}</button>` : ''}<button type="button" class="btn" data-action="co-cancel">${esc(cot('close'))}</button><span class="sp"></span>${D.id && D.page!=='strat' && D.page!=='score'? askBtnHTML('co', D.id) : ''}</div></div></div>`; return; }
+  if(D.mode==='view'){ host.innerHTML=`<div class="onb-ov" data-action="co-ov"><div class="onb-dlg co-dlg" role="dialog" aria-modal="true" aria-labelledby="co-h">${D.id? askBoxHTML('co', D.id) : ''}${coViewHTML(D)}<div class="onb-acts">${can? `<button type="button" class="btn primary" data-action="co-edit">${esc(cot('edit'))}</button>` : ''}<button type="button" class="btn" data-action="co-cancel">${esc(cot('close'))}</button><span class="sp"></span>${D.id && !['strat','score','org'].includes(D.page)? askBtnHTML('co', D.id) : ''}</div></div></div>`; return; }
   const title= D.id? cot('edit') : cot((CO_NEWK[D.page]||['edit','edit'])[prop?1:0]).replace(/^\+\s*/, '');
   host.innerHTML=`<div class="onb-ov" data-action="co-ov"><div class="onb-dlg co-dlg" role="dialog" aria-modal="true" aria-labelledby="co-h"><h3 id="co-h">${esc(title)}</h3>${prop? `<p class="co-pnote">${esc(cot(D.page==='road'? 'propNoteRoad' : D.page==='ann'? 'propNoteAnn' : 'propNote'))}</p>` : ''}<div class="fgrid">${CO_FORM[D.page].filter(f=> !(prop && CO_PROP_HIDE[D.page].includes(f.k))).map(f=>coFieldHTML(f, D.draft, D.bad)).join('')}</div>${D.bad.length? `<p class="co-err" role="alert">${esc(cot('need'))}</p>` : ''}<div class="onb-acts"><button type="button" class="btn primary" data-action="co-save">${esc(cot('save'))}</button><button type="button" class="btn" data-action="co-cancel">${esc(cot('cancel'))}</button><span class="sp"></span>${D.id && can? `<button type="button" class="btn${D.confirm?' primary':''}" data-action="co-del">${esc(cot(D.confirm?'delAsk':'del'))}</button>` : ''}</div></div></div>`;
 }
 async function coSaveDlg(){
   const U=S.coUI, D=U.dlg; if(!D || D.mode!=='edit') return false; const x=D.draft, p=D.page, prev= D.id? S.co.get(D.id) : null, bad=[];
   for(const f of CO_FORM[p]) if(f.req && !String(x[f.k]??'').trim()) bad.push(f.k);
-  if(['ach','road','ann','strat','score'].includes(p) && !String(x.tAr||'').trim() && !String(x.tEn||'').trim()) bad.push('tAr','tEn');
-  if(!['road','ann','strat','score'].includes(p) && x.dept && !coEdits(x.dept) && coMyDepts().length) bad.push('dept');   // someone who edits a department keeps to it; someone who edits none proposes
+  if(['ach','road','ann','strat','score','org'].includes(p) && !String(x.tAr||'').trim() && !String(x.tEn||'').trim()) bad.push('tAr','tEn');
+  if(!['road','ann','strat','score','org'].includes(p) && x.dept && !coEdits(x.dept) && coMyDepts().length) bad.push('dept');   // someone who edits a department keeps to it; someone who edits none proposes
   if(bad.length){ D.bad=bad; coDlg(); const el=$('#cf-'+bad[0]); if(el) el.focus(); return false; }
   const rec={...x, id:D.id||undefined, page:p};
   if(p==='jz'){ const log=Array.isArray(prev && prev.log)? prev.log.slice() : [], now=new Date().toISOString(), by=myName()||myMail(), add=(tx)=> log.push({at:now, by, text:tx});
@@ -6755,6 +6896,7 @@ async function coSaveDlg(){
     rec.log=log.slice(-30); delete rec.note; rec.closed= coJzOpen(rec)? '' : ((prev && !coJzOpen(prev) && prev.closed) || todayISO()); }
   if(p==='road' && rec.st==='live' && !rec.rel) rec.rel=todayISO();
   if(p==='ann' || p==='strat' || p==='score') co3Prep(rec, prev);
+  if(p==='org') co4Prep(rec, prev);
   const wasProp=!coCanEditRec(rec), fresh=!D.id;
   const id=await coSave(rec); if(!id) return false; U.dlg=null; coDlg();
   if(wasProp) toast(fresh? cot('propSent')(deptName(p==='road'? 'technology' : rec.dept)) : cot('propSaved'));
@@ -6787,6 +6929,7 @@ async function coSSave(){
 /* ----- PDF: the year's achievements, and the escalation list ----- */
 function coPrintHTML(what){
   const e=(v)=> (v==null || v==='')? '' : coBi(v), logo=`<div class="pf-logo">${L()==='ar'? LOGO_AR : LOGO_EN}</div>`; let n=0; const h2=(x)=>`<h2>${++n}. ${esc(x)}</h2>`;
+  if(what==='org') return co4PrintHTML(e, logo, h2);
   if(what==='ytd'){ const y=coY(), D=coYtdData(y), cur= y===todayISO().slice(0,4);
     let h=`<header class="pf-h">${logo}<div><h1>${esc(cot('ytdTitle')(y))}</h1><p>${esc(cur? cot('ytdAsOf')(fmtDate(todayISO())) : y)}</p></div></header>`;
     h+=h2(cot('ytdByDept'))+`<table class="mex-kv"><tr><th>${esc(cot('cDept'))}</th><th class="w18">${esc(cot('cCount'))}</th></tr>${D.depts.map(d=>`<tr><td>${esc(deptName(d))}</td><td><b>${D.ok.filter(r=>r.dept===d).length}</b></td></tr>`).join('')}<tr><th>${esc(cot('ytdTotal'))}</th><th>${D.ok.length}</th></tr></table>`;
@@ -6806,7 +6949,7 @@ function coPrint(what){
   let host=document.getElementById('onbprint'); if(!host){ host=document.createElement('div'); host.id='onbprint'; document.body.appendChild(host); }
   host.dir= L()==='ar'? 'rtl' : 'ltr'; host.lang=L(); host.className='mexp'; host.innerHTML=coPrintHTML(what);
   const root=document.documentElement, old=document.title, off=()=>{ root.classList.remove('onb-printing'); host.innerHTML=''; host.className=''; document.title=old; window.removeEventListener('afterprint', off); };
-  document.title= what==='ytd'? `Marn_Achievements_${coY()}` : `Marn_Pending_with_Jahez_${todayISO()}`; root.classList.add('onb-printing'); window.addEventListener('afterprint', off); setTimeout(()=>{ try{ window.print(); }catch(e){ off(); } }, 60);
+  document.title= what==='ytd'? `Marn_Achievements_${coY()}` : what==='org'? `Marn_Organization_Structure_${todayISO()}` : `Marn_Pending_with_Jahez_${todayISO()}`; root.classList.add('onb-printing'); window.addEventListener('afterprint', off); setTimeout(()=>{ try{ window.print(); }catch(e){ off(); } }, 60);
 }
 
 /* ----- access page: the departments a manager edits on the company pages ----- */
@@ -6823,7 +6966,7 @@ const coAccRowHTML=(e)=>{ const g=coAccDraft()[e]||[]; return `<div class="oxp-c
 window.__marnCo={
   list:(p)=> coCanRead()? coList(p).map(r=>({...r})) : [],
   sales:(y)=>{ if(!coCanRead()) return null; const C=coSalesCalc(y||coY()); const r=(v)=> v===null? null : Math.round(v); return {annual:C.annual, ytd:C.ytd, ytdT:r(C.ytdT), ytdPct:C.ytdPct, left:C.left, need:r(C.need), monthsLeft:C.monthsLeft, daysLeft:C.daysLeft, cur: C.cur? {m:C.cur.k, act:C.cur.act, t:r(C.cur.t)} : null, hsAt:C.hsAt}; },
-  html:(what)=> coCanRead()? coPrintHTML(what==='jz'? 'jz' : 'ytd') : '',
+  html:(what)=> coCanRead()? coPrintHTML(['jz','org'].includes(what)? what : 'ytd') : '',
   // records with a key ("k") get a fixed id, so a second run updates instead of adding
   import: async(list)=>{ if(!isAdmin()) return 'administrators only'; let ok=0, bad=0; for(const x of (list||[])){ if(!x || !CO_KEYS[x.page]){ bad++; continue; } const id= x.k? 'seed_'+String(x.k).replace(/[^\w\-]+/g,'_') : undefined; const r=await coSave({...x, id}); if(r) ok++; else bad++; } return 'saved '+ok+', failed '+bad; },
   remove: async(ids)=>{ if(!isAdmin()) return 'administrators only'; let n=0; for(const id of (ids||[])) if(S.co.has(id) && await coRemove(id)) n++; return 'removed '+n; },
@@ -6850,7 +6993,7 @@ document.addEventListener('click', async (ev)=>{
   else if(a==='co-rv'){ U.rv= el.dataset.v==='prod'? 'prod' : 'time'; coBump(); }
   else if(a==='co-rpast'){ U.rpast=true; coBump(); }
   else if(a==='co-rgo'){ if(el.getAttribute('aria-disabled')!=='true') coRoadGo(+el.dataset.n||0); }
-  else if(a==='co-pdf'){ coPrint(el.dataset.p==='jz'? 'jz' : 'ytd'); }
+  else if(a==='co-pdf'){ coPrint(['jz','org'].includes(el.dataset.p)? el.dataset.p : 'ytd'); }
   else if(a==='co-sdlg'){ coSOpen(el.dataset.m||''); }
   else if(a==='co-sov'){ /* the figures dialog closes with its buttons only */ }
   else if(a==='co-scancel'){ U.sdlg=null; coSDlg(); }
@@ -7096,6 +7239,206 @@ document.addEventListener('keydown', (ev)=>{
   if(ev.key==='Escape'){ ev.stopImmediatePropagation(); U.adlg=null; co3ADlg(); }
   else if(ev.key==='Enter' && ev.target && ev.target.dataset && ev.target.dataset.af){ ev.preventDefault(); const b=document.querySelector('#cohost3 [data-action="co3-asave"]'); if(b) b.click(); }
 }, true);
+
+/* ===== Company pages, part three (version 11, 15 Dec 2026): the organization structure =====
+   One more page in the "Company" group: who reports to whom. A record of the co collection (page "org") is one box of the structure:
+   a position (t), its holder (n), its unit (dept), its team (g) and the box it reports to (up). A box is filled, vacant or planned (st).
+   A planned box may stand for several positions (n) and carries its first month (from). The holder of a filled box may be acting; a
+   month on an acting box is the planned appointment to that seat. The functional (dotted) line of a unit is written on the box that
+   heads it (dot). The box with nothing above it in the CEO Office is the top of the structure.
+   Read by the same people as the other company pages. Kept by those who edit Human Capital on the company pages, the administrators and
+   the CEO; the database rule says the same. None of the structure's content is in this file. */
+CO_PAGES.splice(CO_PAGES.indexOf('strat')+1, 0, 'org');
+CO_IC.org=IC('<rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/>');
+const CO4_ST=[['on',O('Filled','مشغول')],['vac',O('Vacant','شاغر')],['plan',O('Planned','مخطط')]];
+CO_KEYS.org=['dept','tAr','tEn','nAr','nEn','gAr','gEn','up','ord','st','acting','head','from','n','noteAr','noteEn','dotAr','dotEn','draft'];
+CO_FORM.org=[CF('tAr','text','Position (Arabic)','المنصب (بالعربية)',{max:120}), CF('tEn','text','Position (English)','المنصب (بالإنجليزية)',{max:120, ltr:1}), CF('st','sel','State of the position','حالة المنصب',{opts:CO4_ST, def:'on'}), CF('dept','sel','Unit','الوحدة',{opts:OX_DEPTS, def:'human-capital'}), CF('nAr','text','Holder (Arabic)','شاغل المنصب (بالعربية)',{max:120}), CF('nEn','text','Holder (English)','شاغل المنصب (بالإنجليزية)',{max:120, ltr:1}), CF('up','seat','Reports to','يتبع'), CF('ord','text','Order among the boxes beside it','الترتيب بين الخانات المجاورة',{max:5, ltr:1}), CF('gAr','text','Team (Arabic)','الفريق (بالعربية)',{max:80}), CF('gEn','text','Team (English)','الفريق (بالإنجليزية)',{max:80, ltr:1}), CF('from','month','Planned month','الشهر المخطط'), CF('n','text','Positions this box stands for','عدد المناصب في هذه الخانة',{max:3, ltr:1}), CF('noteAr','text','Note (Arabic)','ملاحظة (بالعربية)',{max:160}), CF('noteEn','text','Note (English)','ملاحظة (بالإنجليزية)',{max:160, ltr:1}), CF('dotAr','text','Functional (dotted) line to (Arabic)','خط وظيفي منقّط إلى (بالعربية)',{max:120}), CF('dotEn','text','Functional (dotted) line to (English)','خط وظيفي منقّط إلى (بالإنجليزية)',{max:120, ltr:1}), CF('acting','check','The holder is acting in this position','شاغله مكلّف بالمنصب'), CF('head','check','This position heads its unit','هذا المنصب يرأس وحدته'), CF('draft','check','To confirm','للتأكيد')];
+CO_NEWK.org=['newOrg','newOrg'];
+Object.assign(CO_T.ar, {
+  p_org:'الهيكل التنظيمي', s_org:'من يتبع من في مرن: الرئيس التنفيذي، ثم الوحدات، ثم الفرق والمناصب.', newOrg:'+ منصب جديد',
+  oEmpty:'لم يُضف الهيكل التنظيمي بعد.', oEmptyHint:'أضف أول منصب من زر «منصب جديد».',
+  oPos:'المناصب', oOn:'المشغولة', oVac:'الشاغرة', oPlan:'المخططة', oFAct:'بالتكليف',
+  oPlanFoot:(a,b)=>`المخططة: مناصب جديدة ${a}، وتعيينات على مقاعد يشغلها مكلّفون ${b}.`, oAsOf:(d)=>`آخر تحديث للهيكل: ${d}`,
+  oDrafts:(n)=>`خانات بانتظار التأكيد: ${n}. لا يراها الموظفون حتى تُؤكَّد.`,
+  oSearch:'ابحث باسم أو منصب أو فريق', oOpenAll:'افتح كل الوحدات', oCloseAll:'اطوِ الوحدات', oPick:'اختر وحدة من القائمة لعرض فرقها ومناصبها.',
+  oNoHead:'بلا رئيس: تتبع الرئيس التنفيذي مباشرة', oVacant:'شاغر', oPlanned:'مخطط', oActing:'مكلّف', oHire:(m)=>`تعيين مخطط: ${m}`, oFromM:(m)=>`من ${m}`,
+  oNoTeam:'يتبعون رئيس الوحدة مباشرة', oUnder1:(t)=>`يتبع ${t} مباشرة`, oNoUp:'بلا خط تبعية محدد',
+  oReports:(n)=>`يتبعه مباشرة: ${n}`, oShow:'إظهار من يتبعونه', oHide:'إخفاء من يتبعونه', oChain:'خط التبعية، من الأعلى', oUnder:'المناصب تحته في كل المستويات', oDot:'خط وظيفي (منقّط)',
+  oPlanM:'يبدأ في', oHireL:'التعيين المخطط', oTeam:'الفريق', oUnit:'الوحدة', oUp:'يتبع', oTop:'لا أحد: رأس الهيكل',
+  oRes:(b,p)=> b===p? `النتائج: ${b}` : `الخانات: ${b} · المناصب: ${p}`, oNoRes:'لا نتائج.', oMore:(n)=>`تُعرض أول ${n} نتيجة. ضيّق البحث لرؤية البقية.`,
+  oLegDot:'الخط الوظيفي المنقّط: ارتباط الوحدة بوظيفة في مجموعة جاهز.', oLegLead:'الحد الغامق: منصب يتبعه آخرون.',
+  oPdfT:'الهيكل التنظيمي لمرن', oUnits:'الوحدات', oHeadC:'رئيس الوحدة', cPos:'المنصب', cHolder:'شاغله', cTeam:'الفريق', cUp:'يتبع', oTotal:'الإجمالي'
+});
+Object.assign(CO_T.en, {
+  p_org:'Organization structure', s_org:'Who reports to whom at Marn: the Chief Executive Officer, the units, then the teams and positions.', newOrg:'+ New position',
+  oEmpty:'The organization structure has not been added yet.', oEmptyHint:'Add the first position with "New position".',
+  oPos:'Positions', oOn:'Filled', oVac:'Vacant', oPlan:'Planned', oFAct:'Acting',
+  oPlanFoot:(a,b)=>`Planned: ${a} new positions, and ${b} appointments to seats held in an acting capacity.`, oAsOf:(d)=>`Structure last updated: ${d}`,
+  oDrafts:(n)=>`Boxes waiting for confirmation: ${n}. Staff do not see them until they are confirmed.`,
+  oSearch:'Search a name, a position or a team', oOpenAll:'Open all units', oCloseAll:'Close the units', oPick:'Pick a unit from the list to see its teams and positions.',
+  oNoHead:'No head: reports to the CEO directly', oVacant:'Vacant', oPlanned:'Planned', oActing:'Acting', oHire:(m)=>`Appointment planned: ${m}`, oFromM:(m)=>`from ${m}`,
+  oNoTeam:'Report to the unit head directly', oUnder1:(t)=>`Reports to the ${t} directly`, oNoUp:'No reporting line set',
+  oReports:(n)=>`Direct reports: ${n}`, oShow:'Show the positions under it', oHide:'Hide the positions under it', oChain:'Line of reporting, from the top', oUnder:'Positions under it, all levels', oDot:'Functional line (dotted)',
+  oPlanM:'Starts in', oHireL:'Planned appointment', oTeam:'Team', oUnit:'Unit', oUp:'Reports to', oTop:'No one: the top of the structure',
+  oRes:(b,p)=> b===p? `Results: ${b}` : `Boxes: ${b} · positions: ${p}`, oNoRes:'No results.', oMore:(n)=>`The first ${n} results are shown. Narrow the search to see the rest.`,
+  oLegDot:'The functional (dotted) line links the unit to a function of the Jahez Group.', oLegLead:'The heavy edge marks a position that others report to.',
+  oPdfT:'Marn organization structure', oUnits:'Units', oHeadC:'Head of the unit', cPos:'Position', cHolder:'Holder', cTeam:'Team', cUp:'Reports to', oTotal:'Total'
+});
+
+/* ----- the structure, read once per draw ----- */
+const co4N=(r)=> Math.max(1, Math.round(Number(r.n)||1));
+const co4S=(r)=> (r.st==='vac' || r.st==='plan')? r.st : 'on';
+const co4Ord=(a,b)=> (Number(a.ord)||0)-(Number(b.ord)||0) || coTx(a,'t').localeCompare(coTx(b,'t'), L());
+const co4UI=(d)=> d==='ceo-office'? -1 : OX_DEPTS.findIndex(o=>o[0]===d);
+const co4Wide=()=>{ try{ return window.matchMedia('(min-width:1000px)').matches; }catch(e){ return true; } };
+const co4Mon=(ym)=> /^\d{4}-\d{2}$/.test(String(ym||''))? coMonS(String(ym))+' '+String(ym).slice(0,4) : '';
+const co4Fold=(s)=> String(s||'').toLowerCase().replace(/[ً-ْـ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/\s+/g,' ').trim();
+const co4Hire=(r)=> co4S(r)==='on' && !!r.acting && !!co4Mon(r.from);   // a seat held in an acting capacity with a planned appointment
+function co4M(){
+  const all=coList('org'), by=new Map(all.map(r=>[r.id, r])), par=new Map(), kids=new Map([['', []]]);
+  for(const r of all) par.set(r.id, (r.up && r.up!==r.id && by.has(r.up))? r.up : '');
+  for(const r of all){ let x=par.get(r.id), n=0; while(x && x!==r.id && n++<all.length) x=par.get(x); if(x===r.id) par.set(r.id, ''); }   // a loop of reporting lines is cut, so every box still shows
+  for(const r of all){ const u=par.get(r.id); if(!kids.has(u)) kids.set(u, []); kids.get(u).push(r); }
+  for(const l of kids.values()) l.sort(co4Ord);
+  const tops=kids.get(''), root=tops.find(r=> r.head && r.dept==='ceo-office') || tops.find(r=> r.head) || null;
+  const K=(id)=> kids.get(id)||[], P=(r)=> by.get(par.get(r.id))||null;
+  const chain=(r)=>{ const l=[]; let p=P(r), n=0; while(p && n++<all.length){ l.unshift(p); p=P(p); } return l; };
+  const sub=(r)=>{ const l=[], go=(x, d)=>{ if(d>60) return; for(const c of K(x.id)){ l.push(c); go(c, d+1); } }; go(r, 0); return l; };
+  const cnt=(list)=>{ const c={pos:0, on:0, vac:0, plan:0, appt:0, box:list.length}; for(const r of list){ const s=co4S(r), n=co4N(r); if(s==='plan') c.plan+=n; else { c.pos+=n; c[s]+=n; if(co4Hire(r)) c.appt++; } } return c; };
+  const inU=(d)=> all.filter(r=> r.dept===d && r!==root);
+  const units=OX_DEPTS.map(o=>o[0]).filter(d=> inU(d).length);
+  const U=(d)=>{ const seats=inU(d), top=seats.filter(r=>{ const p=P(r); return !p || p===root || p.dept!==d; }).sort(co4Ord), head=top.find(r=> r.head)||null; return {d, seats, top, head, cnt:cnt(seats)}; };
+  return {all, by, root, K, P, chain, sub, cnt, units, U, allD: all.length>0 && all.every(coIsDraft)};
+}
+const co4Door=()=>{ const M=co4M(), c=M.cnt(M.all.filter(r=> r!==M.root)); return c.pos || '·'; };
+const co4Who=(r)=>{ const s=co4S(r); return s==='on'? coBi(coTx(r,'n')||'·') : esc(cot(s==='vac'? 'oVacant' : 'oPlanned')); };
+function co4Tags(r, M){
+  const s=co4S(r), n=co4N(r), m=co4Mon(r.from); let h='';
+  if(n>1) h+=`<span class="og-t n num">×${n}</span>`;
+  if(s==='plan' && m) h+=`<span class="og-t pl">${esc(cot('oFromM')(m))}</span>`;
+  if(s==='on' && r.acting) h+=`<span class="og-t act">${esc(cot('oActing'))}</span>`;
+  if(co4Hire(r)) h+=`<span class="og-t pl">${esc(cot('oHire')(m))}</span>`;
+  if(M && !M.allD && coIsDraft(r)) h+=`<span class="og-t dr">${esc(cot('draftTag'))}</span>`;
+  return h;
+}
+const co4Line=(c)=> `${cot('oPos')} ${c.pos} · ${cot('oOn')} ${c.on}`+(c.vac? ` · ${cot('oVac')} ${c.vac}` : '')+((c.plan+c.appt)? ` · ${cot('oPlan')} ${c.plan+c.appt}` : '');
+
+/* ----- one box, with the boxes under it ----- */
+function co4Node(r, M, depth, solo){
+  const U=S.coUI, s=co4S(r), ks= (solo || depth>14)? [] : M.K(r.id).filter(c=> c.dept===r.dept), shut=!!(U.ocol||{})[r.id], note=coTx(r,'note'), tags=co4Tags(r, M), n=ks.reduce((a,c)=> a+co4N(c), 0);
+  return `<div class="og-n ${s}${ks.length?' lead':''}${U.ohit===r.id?' hit':''}" data-oid="${esc(r.id)}"><div class="og-row"><div class="og-c" data-action="co-open" data-id="${esc(r.id)}" tabindex="0" role="button"><b class="nm">${co4Who(r)}</b><span class="tt">${coBi(coTx(r,'t'))}</span>${note? `<span class="nt">${coBi(note)}</span>` : ''}${tags? `<span class="tg">${tags}</span>` : ''}</div>${ks.length? `<button type="button" class="og-x" data-action="co4-x" data-id="${esc(r.id)}" aria-expanded="${!shut}" aria-label="${esc(cot(shut? 'oShow' : 'oHide'))}" title="${esc(cot('oReports')(n))}"><b class="num">${n}</b><i aria-hidden="true"></i></button>` : ''}</div>${(ks.length && !shut)? `<div class="og-k">${ks.map(c=> co4Node(c, M, depth+1)).join('')}</div>` : ''}</div>`;
+}
+/* ----- one unit: its head, then its teams side by side ----- */
+function co4Branch(d, M){
+  const X=M.U(d), h=X.head, dot= h? coTx(h,'dot') : '', lanes=[];
+  const lane=(key, label)=>{ let l=lanes.find(x=> x.key===key); if(!l){ l={key, label, items:[]}; lanes.push(l); } return l; };
+  if(h) for(const r of M.K(h.id).filter(c=> c.dept===d)){ const g=coTx(r,'g'); lane('h|'+g, g || cot('oNoTeam')).items.push(r); }
+  for(const r of X.top) if(r!==h){ const g=coTx(r,'g'), p=M.P(r), line= p? cot('oUnder1')(coTx(p,'t')) : cot('oNoUp'); lane('t|'+g+'|'+(p? p.id : ''), g? g+' · '+line : line).items.push(r); }   // boxes of the unit that report outside it, each group under the line it follows
+  const size=(l)=> l.items.reduce((a,r)=> a+co4N(r)+M.sub(r).filter(c=> c.dept===d).reduce((b,c)=> b+co4N(c), 0), 0);
+  return `<section class="og-b" id="og-b-${d}" aria-label="${esc(deptName(d))}"><header class="og-bh"><h2>${esc(deptName(d))}</h2><p class="num">${esc(co4Line(X.cnt))}</p>${dot? `<p class="og-dot">${esc(cot('oDot'))}: ${coBi(dot)}</p>` : ''}</header>${h? `<div class="og-head${lanes.length?' has':''}">${co4Node(h, M, 0, true)}</div>` : `<p class="og-nohead">${esc(cot('oNoHead'))}</p>`}<div class="og-lanes">${lanes.map(l=>`<div class="og-lane" role="group" aria-label="${esc(l.label)}"><h3><span>${coBi(l.label)}</span><b class="num">${size(l)}</b></h3>${l.items.map(r=> co4Node(r, M, 1)).join('')}</div>`).join('')}</div></section>`;
+}
+/* ----- the top of the tree: the CEO, then the units hanging from one line ----- */
+function co4Master(M, wide){
+  const U=S.coUI, r=M.root, open=(d)=> !!U.oall || U.ou===d;
+  const top= r? `<div class="og-root${U.ohit===r.id?' hit':''}" data-oid="${esc(r.id)}" data-action="co-open" data-id="${esc(r.id)}" tabindex="0" role="button"><b class="nm">${co4Who(r)}</b><span class="tt">${coBi(coTx(r,'t'))}</span>${coTx(r,'note')? `<span class="nt">${coBi(coTx(r,'note'))}</span>` : ''}${(!M.allD && coIsDraft(r))? `<span class="tg"><span class="og-t dr">${esc(cot('draftTag'))}</span></span>` : ''}</div>` : '';
+  return `<nav class="og-m" aria-label="${esc(cot('oUnits'))}">${top}<ul class="og-us">${M.units.map(d=>{ const X=M.U(d), c=X.cnt, h=X.head, on=open(d);
+    return `<li><button type="button" class="og-u${on?' on':''}" data-action="co4-u" data-v="${d}" aria-expanded="${on}" aria-controls="og-b-${d}"><span class="l1"><b>${esc(deptName(d))}</b><b class="ct num" title="${esc(cot('oPos'))}">${c.pos}</b></span><span class="hd"><span class="hn">${h? co4Who(h) : esc(cot('oNoHead'))}</span>${(h && co4S(h)==='on' && h.acting)? `<span class="og-t act">${esc(cot('oActing'))}</span>` : ''}${c.vac? `<i>${esc(cot('oVac'))} <span class="num">${c.vac}</span></i>` : ''}${(c.plan+c.appt)? `<i class="p">${esc(cot('oPlan'))} <span class="num">${c.plan+c.appt}</span></i>` : ''}</span></button>${(!wide && on)? co4Branch(d, M) : ''}</li>`; }).join('')}</ul></nav>`;
+}
+/* ----- a search or a filter: the matching boxes as a list, by unit ----- */
+function co4ListHTML(M, q, f){
+  const toks= q? q.split(' ') : [], MAX=60, hay=(r)=>{ const o=OX_DEPTS.find(x=> x[0]===r.dept); return co4Fold([r.nAr, r.nEn, r.tAr, r.tEn, r.gAr, r.gEn, r.noteAr, r.noteEn, o? o[1].ar : '', o? o[1].en : ''].join(' ')); };
+  const pass=(r)=>{ const s=co4S(r); return !f || (f==='vac'? s==='vac' : f==='plan'? (s==='plan' || co4Hire(r)) : (s==='on' && !!r.acting)); };
+  const hit=M.all.filter(r=>{ if(!pass(r)) return false; if(!toks.length) return true; const h=hay(r); return toks.every(t=> h.includes(t)); }).sort((a,b)=> co4UI(a.dept)-co4UI(b.dept) || co4Ord(a,b));
+  if(!hit.length) return `<div class="empty"><b>${esc(cot('oNoRes'))}</b></div>`;
+  const show=hit.slice(0, MAX), pos=hit.reduce((a,r)=> a+((f==='plan' && co4Hire(r))? 1 : co4N(r)), 0), ds=[...new Set(show.map(r=> r.dept))];
+  const row=(r)=>{ const p=M.P(r), g=coTx(r,'g'), tags=co4Tags(r, M); return `<button type="button" class="og-r ${co4S(r)}" data-action="co4-go" data-id="${esc(r.id)}"><b>${co4Who(r)}</b><span>${coBi(coTx(r,'t'))}</span><small>${g? coBi(g) : ''}${(g && p)? ' · ' : ''}${p? esc(cot('oUp'))+' '+coBi(coTx(p,'t')) : ''}</small>${tags? `<span class="tg">${tags}</span>` : ''}</button>`; };
+  return `<div class="og-list"><p class="og-rc num" role="status">${esc(cot('oRes')(hit.length, pos))}${hit.length>MAX? ' '+esc(cot('oMore')(MAX)) : ''}</p>${ds.map(d=>{ const l=show.filter(r=> r.dept===d); return `<section><h3>${esc(deptName(d)||'')}<span class="num">${l.length}</span></h3><div class="og-res">${l.map(row).join('')}</div></section>`; }).join('')}</div>`;
+}
+function co4Body(M){
+  const U=S.coUI, q=co4Fold(U.oq), f=U.of||'';
+  if(q || f) return co4ListHTML(M, q, f);
+  const wide=co4Wide(), open=M.units.filter(d=> !!U.oall || U.ou===d);
+  return `<div class="og ${wide?'two':'one'}">${co4Master(M, wide)}${wide? `<div class="og-d">${open.length? open.map(d=> co4Branch(d, M)).join('') : `<p class="og-pick muted">${esc(cot('oPick'))}</p>`}</div>` : ''}</div>`;
+}
+function co4OrgHTML(){
+  const M=co4M(), U=S.coUI;
+  if(!M.all.length) return `<div class="empty"><b>${esc(cot('oEmpty'))}</b>${coCanAdd('org')? esc(cot('oEmptyHint')) : ''}</div>`;
+  if(U.ou===undefined || (U.ou && !M.units.includes(U.ou))){ const mine=[...(S.mine||[]), ...(S.coDepts||[]), ...(S.myLeads||[])].find(d=> M.units.includes(d)); U.ou= co4Wide()? (mine || M.units[0] || '') : ''; }   // in a wide window the reader's own unit opens first; in a narrow one the list of units comes first
+  const c=M.cnt(M.all.filter(r=> r!==M.root)), nd=M.all.filter(coIsDraft).length, last=M.all.map(r=> String(r.updatedAt||'')).sort().pop()||'', f=U.of||'', nAct=M.all.filter(r=> co4S(r)==='on' && r.acting).length;
+  const tile=(v, l)=> `<div class="k"><b class="num">${v}</b><span>${esc(l)}</span></div>`;
+  let h=`<div class="co-kg four">${tile(c.pos, cot('oPos'))}${tile(c.on, cot('oOn'))}${tile(c.vac, cot('oVac'))}${tile(c.plan+c.appt, cot('oPlan'))}</div>`;
+  if(nd) h+=`<p class="og-draft">${esc(cot('oDrafts')(nd))}</p>`;
+  h+=`<div class="co-chips og-bar"><input id="og-q" class="og-q" type="search" data-oq="1" value="${esc(U.oq||'')}" placeholder="${esc(cot('oSearch'))}" aria-label="${esc(cot('oSearch'))}" autocomplete="off" dir="auto" maxlength="60">${coChip('co4-f', '', cot('all'), !f)}${c.vac? coChip('co4-f', 'vac', cot('oVac'), f==='vac', c.vac) : ''}${(c.plan+c.appt)? coChip('co4-f', 'plan', cot('oPlan'), f==='plan', c.plan+c.appt) : ''}${nAct? coChip('co4-f', 'act', cot('oFAct'), f==='act', nAct) : ''}<span class="sp"></span><button type="button" class="btn og-all" data-action="co4-all" aria-pressed="${!!U.oall}">${esc(cot(U.oall? 'oCloseAll' : 'oOpenAll'))}</button></div>`;
+  h+=`<div id="og-body">${co4Body(M)}</div>`;
+  h+=`<div class="og-leg"><span class="og-lg">${esc(optL(CO4_ST[0][1]))}</span><span class="og-lg vac">${esc(optL(CO4_ST[1][1]))}</span><span class="og-lg plan">${esc(optL(CO4_ST[2][1]))}</span><span class="og-t act">${esc(cot('oActing'))}</span><span class="og-lg lead">${esc(cot('oLegLead'))}</span></div>`;
+  h+=`<p class="onb-law">${(c.plan+c.appt)? esc(cot('oPlanFoot')(c.plan, c.appt))+' ' : ''}${esc(cot('oLegDot'))}${last? ' '+esc(cot('oAsOf')(fmtDate(last.slice(0,10)))) : ''}</p>`;
+  return h;
+}
+
+/* ----- the record of one box: where it sits, who it reports to, who reports to it ----- */
+function co4ViewHTML(r, upd, row, blk){
+  const M=co4M(), cur=M.by.get(r.id)||null, s=co4S(r), ch= cur? M.chain(cur) : [], ks= cur? M.K(cur.id) : [], sub= cur? M.cnt(M.sub(cur)) : null, m=co4Mon(r.from), g=coTx(r,'g'), note=coTx(r,'note'), n=ks.reduce((a,c)=> a+co4N(c), 0);
+  const btn=(x)=> `<button type="button" class="og-go ${co4S(x)}" data-action="co-open" data-id="${esc(x.id)}"><b>${co4Who(x)}</b><span>${coBi(coTx(x,'t'))}</span></button>`;
+  return `<div class="co-view og-view"><div class="tags">${coTag('', deptName(r.dept)||'')}${g? coTag('', g) : ''}${s!=='on'? coTag(s==='vac'? 'draft' : '', coOpt(CO4_ST, s)) : ''}${(s==='on' && r.acting)? coTag('', cot('oActing')) : ''}${co4N(r)>1? coTag('', '×'+co4N(r)) : ''}${coIsDraft(r)? coTag('draft', cot('draftTag')) : ''}</div><h3 id="co-h">${coBi(coTx(r,'t'))}</h3><p class="og-who">${co4Who(r)}</p>${note? `<p class="og-vn">${coBi(note)}</p>` : ''}<div class="vg">${row(cot('oUnit'), deptName(r.dept))}${row(cot('oTeam'), g)}${row(cot(s==='plan'? 'oPlanM' : 'oHireL'), (s==='plan' || co4Hire(r))? m : '')}${row(cot('oDot'), coTx(r,'dot'))}${(sub && sub.box)? row(cot('oUnder'), sub.pos+(sub.plan? ' + '+sub.plan+' '+cot('oPlanned') : '')) : ''}</div>${ch.length? `<div class="vb"><span>${esc(cot('oChain'))}</span><ol class="og-chain">${ch.map((x,i)=>`<li style="margin-inline-start:${i*14}px">${btn(x)}</li>`).join('')}<li class="me" style="margin-inline-start:${ch.length*14}px"><span class="og-go ${s}"><b>${co4Who(r)}</b><span>${coBi(coTx(r,'t'))}</span></span></li></ol></div>` : ''}${ks.length? `<div class="vb"><span>${esc(cot('oReports')(n))}</span><div class="og-kids">${ks.map(btn).join('')}</div></div>` : ''}${upd}</div>`;
+}
+// the "reports to" field of the form: every box except this one and the boxes under it
+function co4UpSel(id, f, x){
+  const M=co4M(), me=x.id||'', bad=new Set((me && M.by.has(me))? [me, ...M.sub(M.by.get(me)).map(r=> r.id)] : []);
+  const opts=M.all.filter(r=> !bad.has(r.id)).sort((a,b)=> co4UI(a.dept)-co4UI(b.dept) || co4Ord(a,b));
+  return `<select id="${id}" data-cf="${f.k}"><option value="">${esc(cot('oTop'))}</option>${opts.map(r=>`<option value="${esc(r.id)}" ${x.up===r.id?'selected':''}>${esc((deptName(r.dept)||'')+' · '+coTx(r,'t')+((co4S(r)==='on' && coTx(r,'n'))? ' · '+coTx(r,'n') : ''))}</option>`).join('')}</select>`;
+}
+// a saved box: numbers as numbers, no holder on a vacant or planned box, and never a reporting line to itself or to a box under it
+function co4Prep(rec, prev){
+  const num=(k, min)=>{ const v=String(rec[k]??'').trim().replace(/[٠-٩]/g, (d)=> String('٠١٢٣٤٥٦٧٨٩'.indexOf(d))); if(v==='' || isNaN(Number(v))) delete rec[k]; else rec[k]=Math.max(min, Math.round(Number(v))); };
+  num('ord', 0); num('n', 1); if(rec.n===1) delete rec.n;
+  if(!CO4_ST.some(o=> o[0]===rec.st)) rec.st='on';
+  if(rec.st!=='on'){ delete rec.nAr; delete rec.nEn; delete rec.acting; }
+  if(!/^\d{4}-\d{2}$/.test(String(rec.from||''))) delete rec.from;
+  for(const k of ['acting','head']) if(!rec[k]) delete rec[k];
+  if(!OX_DEPTS.some(o=> o[0]===rec.dept)) rec.dept='human-capital';
+  const M=co4M(), id=rec.id||''; if(rec.up && (rec.up===id || !M.by.has(rec.up) || (id && M.by.has(id) && M.sub(M.by.get(id)).some(x=> x.id===rec.up)))) delete rec.up;
+}
+const co4Blank=(x)=>{ const M=co4M(), d=(S.coUI.ou && M.units.includes(S.coUI.ou))? S.coUI.ou : 'human-capital', h=M.U(d).head; x.dept=d; if(h) x.up=h.id; else if(M.root) x.up=M.root.id; };
+
+/* ----- PDF: the units, then every unit with its positions in the order of the reporting lines ----- */
+function co4PrintHTML(e, logo, h2){
+  const M=co4M(), T=M.cnt(M.all.filter(r=> r!==M.root)), who=(r)=>{ const s=co4S(r), m=co4Mon(r.from), n=co4N(r); return s==='on'? e(coTx(r,'n'))+(r.acting? ` (${esc(cot('oActing'))})` : '') : esc(cot(s==='vac'? 'oVacant' : 'oPlanned'))+(n>1? ' ×'+n : '')+((s==='plan' && m)? `<br><small>${esc(cot('oFromM')(m))}</small>` : ''); };
+  let h=`<header class="pf-h">${logo}<div><h1>${esc(cot('oPdfT'))}</h1><p>${esc(cot('ytdAsOf')(fmtDate(todayISO())))}${M.root? ' · '+e(coTx(M.root,'t'))+': '+e(coTx(M.root,'n')) : ''}</p></div></header>`;
+  h+=h2(cot('oUnits'))+`<table><thead><tr><th>${esc(cot('oUnit'))}</th><th>${esc(cot('oHeadC'))}</th><th class="w12">${esc(cot('oPos'))}</th><th class="w12">${esc(cot('oOn'))}</th><th class="w12">${esc(cot('oVac'))}</th><th class="w12">${esc(cot('oPlan'))}</th></tr></thead><tbody>${M.units.map(d=>{ const X=M.U(d), c=X.cnt; return `<tr><td><b>${esc(deptName(d))}</b></td><td>${X.head? who(X.head) : esc(cot('oNoHead'))}</td><td>${c.pos}</td><td>${c.on}</td><td>${c.vac}</td><td>${c.plan+c.appt}</td></tr>`; }).join('')}<tr><th colspan="2">${esc(cot('oTotal'))}</th><th>${T.pos}</th><th>${T.on}</th><th>${T.vac}</th><th>${T.plan+T.appt}</th></tr></tbody></table>`;
+  for(const d of M.units){ const X=M.U(d), rows=[], go=(r, depth)=>{ if(depth>14) return; rows.push([r, depth]); for(const c of M.K(r.id).filter(c=> c.dept===d)) go(c, depth+1); };
+    for(const r of [...X.top].sort((a,b)=> (b===X.head)-(a===X.head) || co4Ord(a,b))) go(r, 0);
+    h+=h2(`${deptName(d)} (${X.cnt.pos})`)+`<table><thead><tr><th>${esc(cot('cPos'))}</th><th style="width:27%">${esc(cot('cHolder'))}</th><th style="width:19%">${esc(cot('cTeam'))}</th><th style="width:22%">${esc(cot('cUp'))}</th></tr></thead><tbody>${rows.map(([r, depth])=>{ const p=M.P(r); return `<tr><td style="padding-inline-start:${7+depth*12}px">${depth? '' : '<b>'}${e(coTx(r,'t'))}${depth? '' : '</b>'}${coTx(r,'note')? `<br><small>${e(coTx(r,'note'))}</small>` : ''}</td><td>${who(r)}</td><td>${e(coTx(r,'g'))}</td><td>${p? e(coTx(p,'t')) : ''}</td></tr>`; }).join('')}</tbody></table>`; }
+  return `<section class="pf">${h}</section>`;
+}
+
+/* ----- moving around the structure ----- */
+const co4Focus=(sel)=>{ const el=document.querySelector('#main '+sel); if(el) try{ el.focus({preventScroll:true}); }catch(e){} };
+let co4HitT=0;
+// from a result to its place in the tree: its unit opens, the boxes above it open, and the box is marked for a moment
+function co4Go(id){
+  const M=co4M(), r=M.by.get(id), U=S.coUI; if(!r) return;
+  U.oq=''; U.of=''; U.oall=false; if(r!==M.root) U.ou=r.dept; U.ocol=U.ocol||{}; for(const a of M.chain(r)) delete U.ocol[a.id]; U.ohit=id; coBump();
+  setTimeout(()=>{ const el=[...document.querySelectorAll('#main [data-oid]')].find(x=> x.dataset.oid===id); if(!el) return; try{ el.scrollIntoView({block:'center'}); }catch(e){} const c=el.querySelector('.og-c')||el; try{ c.focus({preventScroll:true}); }catch(e){} }, 40);
+  clearTimeout(co4HitT); co4HitT=setTimeout(()=>{ U.ohit=''; document.querySelectorAll('#main .hit').forEach(x=> x.classList.remove('hit')); }, 2600);
+}
+document.addEventListener('click', (ev)=>{
+  const el=ev.target.closest('[data-action]'); if(!el) return; const a=el.dataset.action, U=S.coUI;
+  if(a==='co4-u'){ const d=el.dataset.v||''; if(U.oall){ U.oall=false; U.ou=d; } else U.ou= U.ou===d? '' : d; coBump(); co4Focus(`[data-action="co4-u"][data-v="${d}"]`); }
+  else if(a==='co4-x'){ const id=el.dataset.id||''; U.ocol=U.ocol||{}; if(U.ocol[id]) delete U.ocol[id]; else U.ocol[id]=1; coBump(); const b=[...document.querySelectorAll('#main [data-action="co4-x"]')].find(x=> x.dataset.id===id); if(b) try{ b.focus({preventScroll:true}); }catch(e){} }
+  else if(a==='co4-all'){ U.oall=!U.oall; coBump(); co4Focus('[data-action="co4-all"]'); }
+  else if(a==='co4-f'){ const v=el.dataset.v||''; U.of=v; coBump(); co4Focus(`[data-action="co4-f"][data-v="${v}"]`); }
+  else if(a==='co4-go'){ co4Go(el.dataset.id||''); }
+});
+// typing in the search box redraws the results only, so the box keeps the cursor
+document.addEventListener('input', (ev)=>{
+  const el=ev.target; if(!el || !el.dataset || !el.dataset.oq) return; S.coUI.oq=el.value;
+  const b=document.getElementById('og-body'); if(b) b.innerHTML=co4Body(co4M());
+});
+document.addEventListener('keydown', (ev)=>{
+  const el=ev.target; if(ev.key!=='Escape' || !el || !el.dataset || !el.dataset.oq || !el.value || S.coUI.dlg) return;
+  el.value=''; S.coUI.oq=''; const b=document.getElementById('og-body'); if(b) b.innerHTML=co4Body(co4M());
+});
+try{ window.matchMedia('(min-width:1000px)').addEventListener('change', ()=>{ if(S.view==='co' && S.coPage==='org') coBump(); }); }catch(e){}
 
 /* ---------- Ask for an update (14 December 2026) ----------
    A call to action on a task or a company item: whoever follows it asks the person responsible to update it.
