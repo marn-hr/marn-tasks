@@ -1937,6 +1937,8 @@ html[dir="rtl"] .og-x[aria-expanded="false"] i{transform:rotate(135deg)}
   .og-res{grid-template-columns:minmax(0,1fr)}
 }
 .co-kg.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.og-ct{display:flex;flex-wrap:wrap;gap:6px 18px;margin:2px 0 12px}
+.og-ct a{color:var(--accent);text-decoration:underline;text-underline-offset:3px;font-size:14px;unicode-bidi:isolate}
 
 /* ---------- ask for an update (14 Dec 2026): one accent, used for the action asked of a person ---------- */
 .ask-tag{display:inline-flex;align-items:center;gap:5px;margin-inline-start:6px;border:1px solid var(--accent);border-radius:999px;padding:0 9px;font-size:11.5px;font-weight:600;line-height:20px;white-space:nowrap;color:var(--accent);background:var(--accent-soft);vertical-align:middle}
@@ -2341,6 +2343,12 @@ const BOARDS = [
   {id:'customer-experience', en:'Customer Experience', ar:'تجربة العملاء', locked:true},
   {id:'grc-legal',           en:'GRC and Legal',       ar:'الحوكمة والمخاطر والالتزام والشؤون القانونية', locked:true},
   {id:'operational-excellence', en:'Operational Excellence', ar:'التميز التشغيلي', locked:true},
+  {id:'marketing',  en:'Marketing', ar:'التسويق', locked:true},
+  {id:'sales',      en:'Sales', ar:'المبيعات', locked:true},
+  {id:'commercial', en:'Commercial and Partnerships', ar:'التجاري والشراكات', locked:true},
+  {id:'technology', en:'Technology', ar:'التقنية', locked:true},
+  {id:'finance',    en:'Finance', ar:'المالية', locked:true},
+  {id:'ceo-office', en:'CEO Office', ar:'مكتب الرئيس التنفيذي', locked:true},
 ];
 const COMMITTEE = 'committee';
 const LOCKED = BOARDS.filter(b=>b.locked).map(b=>b.id);
@@ -3471,6 +3479,12 @@ const DEPT_DESC = {
   'customer-experience':{en:'Customer support, success and quality', ar:'دعم العملاء ونجاحهم والجودة'},
   'grc-legal':          {en:'Policies, risk, contracts and regulatory compliance', ar:'السياسات والمخاطر والعقود والالتزام التنظيمي'},
   'operational-excellence':{en:'Projects, meetings follow-up, HubSpot and continuous improvement', ar:'المشاريع ومتابعة الاجتماعات وHubSpot والتحسين المستمر'},
+  'marketing':  {en:'Brand, campaigns, content and market development', ar:'العلامة والحملات والمحتوى وتطوير السوق'},
+  'sales':      {en:'New sales, renewals and the regions', ar:'المبيعات الجديدة والتجديد والمناطق'},
+  'commercial': {en:'Business development and partnerships', ar:'تطوير الأعمال والشراكات'},
+  'technology': {en:'Engineering, product, quality and delivery', ar:'الهندسة والمنتج والجودة والتسليم'},
+  'finance':    {en:'Accounting, collection and reporting', ar:'المحاسبة والتحصيل والتقارير'},
+  'ceo-office': {en:'Follow-up of the CEO Office', ar:'متابعات مكتب الرئيس التنفيذي'},
 };
 const CHEV_SVG = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
 const BACK_SVG = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>';
@@ -4167,7 +4181,7 @@ window.addEventListener('beforeunload', (ev)=>{ if(S.report && S.report.dirty &&
    time, in three sentences), an Ishikawa (fishbone) analysis and a solution box that follows the bones, then a check
    that the cause did not return. Everything is encrypted with the department password, like the tasks. */
 const DEPT_FEATURES = { 'customer-experience': ['faq','process','issue'] };
-const DEPT_CODE = { 'human-capital':'HC', 'customer-experience':'CX', 'grc-legal':'GRC', 'operational-excellence':'OPX' };
+const DEPT_CODE = { 'human-capital':'HC', 'customer-experience':'CX', 'grc-legal':'GRC', 'operational-excellence':'OPX', 'marketing':'MKT', 'sales':'SAL', 'commercial':'COM', 'technology':'TEC', 'finance':'FIN', 'ceo-office':'CEO' };
 const KB_SECTIONS = ['faq','process','issue'];
 const feat = (b,f)=> (DEPT_FEATURES[b]||[]).includes(f);
 function sectionsFor(b){ const l=SECTIONS.filter(s=> !KB_SECTIONS.includes(s) || feat(b,s)); if(hasCal(b)) l.splice(l.indexOf('tasks')+1, 0, 'cal', 'onb', 'hcm'); return l; }
@@ -6973,6 +6987,24 @@ const coAccChanges=(D)=>{ const a=coAccOut(D), b=coAccBase(); return [...new Set
 const coAccRowHTML=(e)=>{ const g=coAccDraft()[e]||[]; return `<div class="oxp-chips co-acc"><span class="co-accl">${esc(cot('accRow'))}</span>${OX_DEPTS.map(d=>`<button class="leadtg ${g.includes(d[0])?'on':''}" data-action="co-acc" data-e="${esc(e)}" data-d="${d[0]}" type="button" aria-pressed="${g.includes(d[0])}">${esc(optL(d[1]))}</button>`).join('')}<span class="co-accl">${esc(cot('accHint'))}</span></div>`; };
 
 /* ----- console: first load and checks (administrators) ----- */
+// six more department pages (16 Dec 2026): their icons, and a way for the administrator to put people on the department lists without the form
+Object.assign(ICONS, {
+  marketing: IC('<path d="M4 10v4a1 1 0 0 0 1 1h2l6 4V5L7 9H5a1 1 0 0 0-1 1z"/><path d="M17 9a4 4 0 0 1 0 6"/>'),
+  sales: IC('<path d="M4 19h16"/><path d="M5 15l4-4 3 3 6-7"/><path d="M15 7h3v3"/>'),
+  commercial: IC('<rect x="3" y="7" width="18" height="12" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/><path d="M3 12h18"/>'),
+  technology: IC('<path d="M8 8l-4 4 4 4"/><path d="M16 8l4 4-4 4"/><path d="M13.5 5l-3 14"/>'),
+  finance: IC('<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6.5 9.5v5M17.5 9.5v5"/>'),
+  'ceo-office': IC('<path d="M4 20V6l8-3 8 3v14"/><path d="M4 20h16"/><path d="M9 20v-5h6v5"/><path d="M9 9h.01M15 9h.01M9 12h.01M15 12h.01"/>')
+});
+window.__marnAcc={
+  // list of {dept, email, lead}: adds each address to its department list (and to its leads when asked); nothing is ever removed
+  grant: async(list)=>{ if(!isAdmin()) return 'administrators only'; if(!S.accessDoc || !S.access) return 'the lists are not loaded yet';
+    const D=accLists(S.access), LD=accLeads(S.access); let n=0, bad=0;
+    for(const x of (list||[])){ const b=x && x.dept, e=lc(x && x.email); if(!DEPT_IDS.includes(b) || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){ bad++; continue; } if(!D[b].includes(e)){ D[b].push(e); n++; } if(x.lead && !LD[b].includes(e)){ LD[b].push(e); n++; } }
+    if(!n) return 'nothing to change'+(bad? ', skipped '+bad : '');
+    S.accDraft=D; S.accLeadsDraft=LD; S.accOxpDraft=null; await accSave(); return (S.accDraft? 'not saved' : 'saved')+', changes '+n+(bad? ', skipped '+bad : ''); },
+  lists: ()=> isAdmin() && S.access? Object.fromEntries(DEPT_IDS.map(b=>[b, {members:(accLists(S.access)[b]||[]).length, leads:(accLeads(S.access)[b]||[]).length}])) : null
+};
 window.__marnCo={
   list:(p)=> coCanRead()? coList(p).map(r=>({...r})) : [],
   sales:(y)=>{ if(!coCanRead()) return null; const C=coSalesCalc(y||coY()); const r=(v)=> v===null? null : Math.round(v); return {annual:C.annual, ytd:C.ytd, ytdT:r(C.ytdT), ytdPct:C.ytdPct, left:C.left, need:r(C.need), monthsLeft:C.monthsLeft, daysLeft:C.daysLeft, cur: C.cur? {m:C.cur.k, act:C.cur.act, t:r(C.cur.t)} : null, hsAt:C.hsAt}; },
@@ -7261,8 +7293,8 @@ document.addEventListener('keydown', (ev)=>{
 CO_PAGES.splice(CO_PAGES.indexOf('strat')+1, 0, 'org');
 CO_IC.org=IC('<rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/>');
 const CO4_ST=[['on',O('Filled','مشغول')],['vac',O('Vacant','شاغر')],['plan',O('Planned','مخطط')]];
-CO_KEYS.org=['dept','tAr','tEn','nAr','nEn','gAr','gEn','up','ord','st','acting','head','from','n','noteAr','noteEn','dotAr','dotEn','draft'];
-CO_FORM.org=[CF('tAr','text','Position (Arabic)','المنصب (بالعربية)',{max:120}), CF('tEn','text','Position (English)','المنصب (بالإنجليزية)',{max:120, ltr:1}), CF('st','sel','State of the position','حالة المنصب',{opts:CO4_ST, def:'on'}), CF('dept','sel','Unit','الوحدة',{opts:OX_DEPTS, def:'human-capital'}), CF('nAr','text','Holder (Arabic)','شاغل المنصب (بالعربية)',{max:120}), CF('nEn','text','Holder (English)','شاغل المنصب (بالإنجليزية)',{max:120, ltr:1}), CF('up','seat','Reports to','يتبع'), CF('ord','text','Order among the boxes beside it','الترتيب بين الخانات المجاورة',{max:5, ltr:1}), CF('gAr','text','Team (Arabic)','الفريق (بالعربية)',{max:80}), CF('gEn','text','Team (English)','الفريق (بالإنجليزية)',{max:80, ltr:1}), CF('from','month','Planned month','الشهر المخطط'), CF('n','text','Positions this box stands for','عدد المناصب في هذه الخانة',{max:3, ltr:1}), CF('noteAr','text','Note (Arabic)','ملاحظة (بالعربية)',{max:160}), CF('noteEn','text','Note (English)','ملاحظة (بالإنجليزية)',{max:160, ltr:1}), CF('dotAr','text','Functional (dotted) line to (Arabic)','خط وظيفي منقّط إلى (بالعربية)',{max:120}), CF('dotEn','text','Functional (dotted) line to (English)','خط وظيفي منقّط إلى (بالإنجليزية)',{max:120, ltr:1}), CF('acting','check','The holder is acting in this position','شاغله مكلّف بالمنصب'), CF('head','check','This position heads its unit','هذا المنصب يرأس وحدته'), CF('draft','check','To confirm','للتأكيد')];
+CO_KEYS.org=['dept','tAr','tEn','nAr','nEn','em','ph','gAr','gEn','up','ord','st','acting','head','from','n','noteAr','noteEn','dotAr','dotEn','draft'];
+CO_FORM.org=[CF('tAr','text','Position (Arabic)','المنصب (بالعربية)',{max:120}), CF('tEn','text','Position (English)','المنصب (بالإنجليزية)',{max:120, ltr:1}), CF('st','sel','State of the position','حالة المنصب',{opts:CO4_ST, def:'on'}), CF('dept','sel','Unit','الوحدة',{opts:OX_DEPTS, def:'human-capital'}), CF('nAr','text','Holder (Arabic)','شاغل المنصب (بالعربية)',{max:120}), CF('nEn','text','Holder (English)','شاغل المنصب (بالإنجليزية)',{max:120, ltr:1}), CF('em','text','Work email','بريد العمل',{max:120, ltr:1}), CF('ph','text','Work mobile','جوال العمل',{max:24, ltr:1}), CF('up','seat','Reports to','يتبع'), CF('ord','text','Order among the boxes beside it','الترتيب بين الخانات المجاورة',{max:5, ltr:1}), CF('gAr','text','Team (Arabic)','الفريق (بالعربية)',{max:80}), CF('gEn','text','Team (English)','الفريق (بالإنجليزية)',{max:80, ltr:1}), CF('from','month','Planned month','الشهر المخطط'), CF('n','text','Positions this box stands for','عدد المناصب في هذه الخانة',{max:3, ltr:1}), CF('noteAr','text','Note (Arabic)','ملاحظة (بالعربية)',{max:160}), CF('noteEn','text','Note (English)','ملاحظة (بالإنجليزية)',{max:160, ltr:1}), CF('dotAr','text','Functional (dotted) line to (Arabic)','خط وظيفي منقّط إلى (بالعربية)',{max:120}), CF('dotEn','text','Functional (dotted) line to (English)','خط وظيفي منقّط إلى (بالإنجليزية)',{max:120, ltr:1}), CF('acting','check','The holder is acting in this position','شاغله مكلّف بالمنصب'), CF('head','check','This position heads its unit','هذا المنصب يرأس وحدته'), CF('draft','check','To confirm','للتأكيد')];
 CO_NEWK.org=['newOrg','newOrg'];
 Object.assign(CO_T.ar, {
   p_org:'الهيكل التنظيمي', s_org:'من يتبع من في مرن: الرئيس التنفيذي، ثم الوحدات، ثم الفرق والمناصب.', newOrg:'+ منصب جديد',
@@ -7356,7 +7388,7 @@ function co4Master(M, wide){
 }
 /* ----- a search or a filter: the matching boxes as a list, by unit ----- */
 function co4ListHTML(M, q, f){
-  const toks= q? q.split(' ') : [], MAX=60, hay=(r)=>{ const o=OX_DEPTS.find(x=> x[0]===r.dept); return co4Fold([r.nAr, r.nEn, r.tAr, r.tEn, r.gAr, r.gEn, r.noteAr, r.noteEn, o? o[1].ar : '', o? o[1].en : ''].join(' ')); };
+  const toks= q? q.split(' ') : [], MAX=60, hay=(r)=>{ const o=OX_DEPTS.find(x=> x[0]===r.dept); return co4Fold([r.nAr, r.nEn, r.em, r.ph, String(r.ph||'').replace(/\D/g,''), r.tAr, r.tEn, r.gAr, r.gEn, r.noteAr, r.noteEn, o? o[1].ar : '', o? o[1].en : ''].join(' ')); };
   const pass=(r)=>{ const s=co4S(r); return !f || (f==='vac'? s==='vac' : f==='plan'? (s==='plan' || co4Hire(r)) : (s==='on' && !!r.acting)); };
   const hit=M.all.filter(r=>{ if(!pass(r)) return false; if(!toks.length) return true; const h=hay(r); return toks.every(t=> h.includes(t)); }).sort((a,b)=> co4UI(a.dept)-co4UI(b.dept) || co4Ord(a,b));
   if(!hit.length) return `<div class="empty"><b>${esc(cot('oNoRes'))}</b></div>`;
@@ -7389,7 +7421,7 @@ function co4OrgHTML(){
 function co4ViewHTML(r, upd, row, blk){
   const M=co4M(), cur=M.by.get(r.id)||null, s=co4S(r), ch= cur? M.chain(cur) : [], ks= cur? M.K(cur.id) : [], sub= cur? M.cnt(M.sub(cur)) : null, m=co4Mon(r.from), g=coTx(r,'g'), note=coTx(r,'note'), n=ks.reduce((a,c)=> a+co4N(c), 0);
   const btn=(x)=> `<button type="button" class="og-go ${co4S(x)}" data-action="co-open" data-id="${esc(x.id)}"><b>${co4Who(x)}</b><span>${coBi(coTx(x,'t'))}</span></button>`;
-  return `<div class="co-view og-view"><div class="tags">${coTag('', deptName(r.dept)||'')}${g? coTag('', g) : ''}${s!=='on'? coTag(s==='vac'? 'draft' : '', coOpt(CO4_ST, s)) : ''}${(s==='on' && r.acting)? coTag('', cot('oActing')) : ''}${co4N(r)>1? coTag('', '×'+co4N(r)) : ''}${coIsDraft(r)? coTag('draft', cot('draftTag')) : ''}</div><h3 id="co-h">${coBi(coTx(r,'t'))}</h3><p class="og-who">${co4Who(r)}</p>${note? `<p class="og-vn">${coBi(note)}</p>` : ''}<div class="vg">${row(cot('oUnit'), deptName(r.dept))}${row(cot('oTeam'), g)}${row(cot(s==='plan'? 'oPlanM' : 'oHireL'), (s==='plan' || co4Hire(r))? m : '')}${row(cot('oDot'), coTx(r,'dot'))}${(sub && sub.box)? row(cot('oUnder'), sub.pos+(sub.plan? ' + '+sub.plan+' '+cot('oPlanned') : '')) : ''}</div>${ch.length? `<div class="vb"><span>${esc(cot('oChain'))}</span><ol class="og-chain">${ch.map((x,i)=>`<li style="margin-inline-start:${i*14}px">${btn(x)}</li>`).join('')}<li class="me" style="margin-inline-start:${ch.length*14}px"><span class="og-go ${s}"><b>${co4Who(r)}</b><span>${coBi(coTx(r,'t'))}</span></span></li></ol></div>` : ''}${ks.length? `<div class="vb"><span>${esc(cot('oReports')(n))}</span><div class="og-kids">${ks.map(btn).join('')}</div></div>` : ''}${upd}</div>`;
+  return `<div class="co-view og-view"><div class="tags">${coTag('', deptName(r.dept)||'')}${g? coTag('', g) : ''}${s!=='on'? coTag(s==='vac'? 'draft' : '', coOpt(CO4_ST, s)) : ''}${(s==='on' && r.acting)? coTag('', cot('oActing')) : ''}${co4N(r)>1? coTag('', '×'+co4N(r)) : ''}${coIsDraft(r)? coTag('draft', cot('draftTag')) : ''}</div><h3 id="co-h">${coBi(coTx(r,'t'))}</h3><p class="og-who">${co4Who(r)}</p>${(s==='on' && (r.em || r.ph))? `<p class="og-ct">${r.em? `<a href="mailto:${esc(r.em)}" dir="ltr">${esc(r.em)}</a>` : ''}${r.ph? `<a href="tel:${esc(String(r.ph).replace(/[^\d+]/g,''))}" dir="ltr">${esc(r.ph)}</a>` : ''}</p>` : ''}${note? `<p class="og-vn">${coBi(note)}</p>` : ''}<div class="vg">${row(cot('oUnit'), deptName(r.dept))}${row(cot('oTeam'), g)}${row(cot(s==='plan'? 'oPlanM' : 'oHireL'), (s==='plan' || co4Hire(r))? m : '')}${row(cot('oDot'), coTx(r,'dot'))}${(sub && sub.box)? row(cot('oUnder'), sub.pos+(sub.plan? ' + '+sub.plan+' '+cot('oPlanned') : '')) : ''}</div>${ch.length? `<div class="vb"><span>${esc(cot('oChain'))}</span><ol class="og-chain">${ch.map((x,i)=>`<li style="margin-inline-start:${i*14}px">${btn(x)}</li>`).join('')}<li class="me" style="margin-inline-start:${ch.length*14}px"><span class="og-go ${s}"><b>${co4Who(r)}</b><span>${coBi(coTx(r,'t'))}</span></span></li></ol></div>` : ''}${ks.length? `<div class="vb"><span>${esc(cot('oReports')(n))}</span><div class="og-kids">${ks.map(btn).join('')}</div></div>` : ''}${upd}</div>`;
 }
 // the "reports to" field of the form: every box except this one and the boxes under it
 function co4UpSel(id, f, x){
@@ -7402,7 +7434,8 @@ function co4Prep(rec, prev){
   const num=(k, min)=>{ const v=String(rec[k]??'').trim().replace(/[٠-٩]/g, (d)=> String('٠١٢٣٤٥٦٧٨٩'.indexOf(d))); if(v==='' || isNaN(Number(v))) delete rec[k]; else rec[k]=Math.max(min, Math.round(Number(v))); };
   num('ord', 0); num('n', 1); if(rec.n===1) delete rec.n;
   if(!CO4_ST.some(o=> o[0]===rec.st)) rec.st='on';
-  if(rec.st!=='on'){ delete rec.nAr; delete rec.nEn; delete rec.acting; }
+  if(rec.st!=='on'){ delete rec.nAr; delete rec.nEn; delete rec.acting; delete rec.em; delete rec.ph; }
+  if(rec.em) rec.em=String(rec.em).trim().toLowerCase(); if(rec.ph) rec.ph=String(rec.ph).replace(/[٠-٩]/g, (d)=> String('٠١٢٣٤٥٦٧٨٩'.indexOf(d))).replace(/[^\d+ ]/g,'').trim();
   if(rec.st==='plan' && !coTop()) rec.st='vac';
   if(rec.st!=='plan' || !/^\d{4}-\d{2}$/.test(String(rec.from||''))) delete rec.from;   // a month belongs to a planned box only, and planned boxes are stored apart
   for(const k of ['acting','head']) if(!rec[k]) delete rec[k];
