@@ -1936,6 +1936,7 @@ html[dir="rtl"] .og-x[aria-expanded="false"] i{transform:rotate(135deg)}
   .og-head{max-width:none}
   .og-res{grid-template-columns:minmax(0,1fr)}
 }
+.co-kg.three{grid-template-columns:repeat(3,minmax(0,1fr))}
 
 /* ---------- ask for an update (14 Dec 2026): one accent, used for the action asked of a person ---------- */
 .ask-tag{display:inline-flex;align-items:center;gap:5px;margin-inline-start:6px;border:1px solid var(--accent);border-radius:999px;padding:0 9px;font-size:11.5px;font-weight:600;line-height:20px;white-space:nowrap;color:var(--accent);background:var(--accent-soft);vertical-align:middle}
@@ -6603,10 +6604,15 @@ function coSubscribe(){
   const db=S.db; if(!db || coSubs || !S.accessLoaded || !coCanRead()) return;
   const fail=(w)=>(err)=>{ console.warn(w, err); S.coErr=true; S.coLoaded=true; coTouch(); };
   coSubs=[
-    db.collection('co').onSnapshot(snap=>{ const m=new Map(); snap.docs.forEach(d=>{ if(d.exists) m.set(d.id, {...d.data(), id:d.id}); }); S.co=m; S.coLoaded=true; S.coErr=false; coTouch(); }, fail('co')),
+    db.collection('co').onSnapshot(snap=>{ const m=new Map(); snap.docs.forEach(d=>{ if(d.exists) m.set(d.id, {...d.data(), id:d.id}); }); coPubM=m; coMerge(); S.coLoaded=true; S.coErr=false; coTouch(); }, fail('co')),
     db.collection('cosales').onSnapshot(snap=>{ const m=new Map(); snap.docs.forEach(d=>{ if(d.exists) m.set(d.id, d.data()); }); S.coSales=m; coTouch(); }, fail('cosales'))
   ];
+  // records kept for the administrators and the CEO alone (the planned positions of the structure) live in their own collection, which nobody else can read
+  if(coTop()) coSubs.push(db.collection('cotop').onSnapshot(snap=>{ const m=new Map(); snap.docs.forEach(d=>{ if(d.exists) m.set(d.id, {...d.data(), id:d.id, _top:true}); }); coTopM=m; coMerge(); coTouch(); }, (err)=>{ console.warn('cotop', err); }));
 }
+let coPubM=new Map(), coTopM=new Map();
+function coMerge(){ const m=new Map(coPubM); for(const [k,v] of coTopM) m.set(k, v); S.co=m; }
+const coHid=(r)=> !!r && r.page==='org' && r.st==='plan';
 const coIsDraft=(r)=> r.page==='ach'? r.st!=='ok' : !!r.draft;
 const coSees=(r)=> !!r && (!coIsDraft(r) || r.page==='road' || coCanEditRec(r) || coMine(r) || (r.page==='score' && coEdits(r.dept)));   // on the roadmap every reader sees everything, drafts and proposals included, marked "to confirm" (decision of 15 Dec 2026); elsewhere a draft shows to its proposer and its editors
 const coList=(p)=> [...S.co.values()].filter(r=>r.page===p && coSees(r));
@@ -6627,10 +6633,13 @@ async function coSave(rec){
   else if(prev && prev.prop) out.prop=prev.prop;
   if(prev && prev.ask && lc(prev.ask.byEmail)===myMail()) out.ask=prev.ask;   // a request for an update ends when someone other than its requester saves the item
   out.createdAt=prev? (prev.createdAt||now) : now; out.createdByEmail=prev? (prev.createdByEmail||myMail()) : myMail(); out.createdBy=prev? (prev.createdBy||'') : (myName()||''); out.updatedAt=now; out.updatedByEmail=myMail(); out.updatedBy=myName()||'';
-  try{ await db.collection('co').doc(id).set(out); }catch(e){ console.warn('co', e); toast(t('saveFail'), true); return null; }
-  S.co.set(id, {...out, id}); coTouch(); return id;
+  const hid=coHid(out), col= hid? 'cotop' : 'co';
+  if(hid && !coTop()){ toast(cot('noEdit'), true); return null; }
+  try{ await db.collection(col).doc(id).set(out); }catch(e){ console.warn('co', e); toast(t('saveFail'), true); return null; }
+  if(prev && !!prev._top!==hid){ try{ await db.collection(hid? 'co' : 'cotop').doc(id).delete(); }catch(e){ console.warn('co', e); } (hid? coPubM : coTopM).delete(id); }   // a box that became planned, or stopped being planned, leaves the other collection
+  const kept= hid? {...out, id, _top:true} : {...out, id}; (hid? coTopM : coPubM).set(id, kept); S.co.set(id, kept); coTouch(); return id;
 }
-async function coRemove(id){ try{ await S.db.collection('co').doc(id).delete(); }catch(e){ console.warn('co', e); toast(t('saveFail'), true); return false; } S.co.delete(id); coTouch(); return true; }
+async function coRemove(id){ const top=!!(S.co.get(id)||{})._top; try{ await S.db.collection(top? 'cotop' : 'co').doc(id).delete(); }catch(e){ console.warn('co', e); toast(t('saveFail'), true); return false; } (top? coTopM : coPubM).delete(id); S.co.delete(id); coTouch(); return true; }
 
 /* ----- shell ----- */
 function coRailHTML(sep){
@@ -6849,6 +6858,7 @@ function coOpenDlg(id, page){
   setTimeout(()=>{ const el=document.querySelector('#cohost .onb-dlg input, #cohost .onb-dlg select, #cohost .onb-dlg button'); if(el) try{ el.focus({preventScroll:true}); }catch(e){} }, 30);
 }
 function coFieldHTML(f, x, bad){
+  if(typeof CO4_ST!=='undefined' && !coTop()){ if(f.opts===CO4_ST) f={...f, opts:CO4_ST.filter(o=> o[0]!=='plan')}; else if(f.type==='month' && f.k==='from' && CO_FORM.org.includes(f)) return ''; }   // planned positions are kept by the administrators and the CEO
   const id='cf-'+f.k, v=x[f.k], lab=optL(f.label)+(f.req?' *':''), cls=bad.includes(f.k)? 'bad' : '', dir= f.ltr? 'dir="ltr"' : 'dir="auto"';
   if(f.type==='check') return `<label class="co-ck full"><input type="checkbox" id="${id}" data-cf="${f.k}" ${v?'checked':''}><span>${esc(optL(f.label))}</span></label>`;
   let inner;
@@ -7258,7 +7268,7 @@ Object.assign(CO_T.ar, {
   p_org:'الهيكل التنظيمي', s_org:'من يتبع من في مرن: الرئيس التنفيذي، ثم الوحدات، ثم الفرق والمناصب.', newOrg:'+ منصب جديد',
   oEmpty:'لم يُضف الهيكل التنظيمي بعد.', oEmptyHint:'أضف أول منصب من زر «منصب جديد».',
   oPos:'المناصب', oOn:'المشغولة', oVac:'الشاغرة', oPlan:'المخططة', oFAct:'بالتكليف',
-  oPlanFoot:(a,b)=>`المخططة: مناصب جديدة ${a}، وتعيينات على مقاعد يشغلها مكلّفون ${b}.`, oAsOf:(d)=>`آخر تحديث للهيكل: ${d}`,
+  oPlanFoot:(a,b)=> b? `المخططة: مناصب جديدة ${a}، وتعيينات على مقاعد يشغلها مكلّفون ${b}.` : `المخططة: ${a}.`, oPlanTop:'المناصب المخططة يراها المشرفون والرئيس التنفيذي فقط.', oAsOf:(d)=>`آخر تحديث للهيكل: ${d}`,
   oDrafts:(n)=>`خانات بانتظار التأكيد: ${n}. لا يراها الموظفون حتى تُؤكَّد.`,
   oSearch:'ابحث باسم أو منصب أو فريق', oOpenAll:'افتح كل الوحدات', oCloseAll:'اطوِ الوحدات', oPick:'اختر وحدة من القائمة لعرض فرقها ومناصبها.',
   oNoHead:'بلا رئيس: تتبع الرئيس التنفيذي مباشرة', oVacant:'شاغر', oPlanned:'مخطط', oActing:'مكلّف', oHire:(m)=>`تعيين مخطط: ${m}`, oFromM:(m)=>`من ${m}`,
@@ -7273,7 +7283,7 @@ Object.assign(CO_T.en, {
   p_org:'Organization structure', s_org:'Who reports to whom at Marn: the Chief Executive Officer, the units, then the teams and positions.', newOrg:'+ New position',
   oEmpty:'The organization structure has not been added yet.', oEmptyHint:'Add the first position with "New position".',
   oPos:'Positions', oOn:'Filled', oVac:'Vacant', oPlan:'Planned', oFAct:'Acting',
-  oPlanFoot:(a,b)=>`Planned: ${a} new positions, and ${b} appointments to seats held in an acting capacity.`, oAsOf:(d)=>`Structure last updated: ${d}`,
+  oPlanFoot:(a,b)=> b? `Planned: ${a} new positions, and ${b} appointments to seats held in an acting capacity.` : `Planned: ${a}.`, oPlanTop:'Planned positions are seen by the administrators and the CEO only.', oAsOf:(d)=>`Structure last updated: ${d}`,
   oDrafts:(n)=>`Boxes waiting for confirmation: ${n}. Staff do not see them until they are confirmed.`,
   oSearch:'Search a name, a position or a team', oOpenAll:'Open all units', oCloseAll:'Close the units', oPick:'Pick a unit from the list to see its teams and positions.',
   oNoHead:'No head: reports to the CEO directly', oVacant:'Vacant', oPlanned:'Planned', oActing:'Acting', oHire:(m)=>`Appointment planned: ${m}`, oFromM:(m)=>`from ${m}`,
@@ -7366,12 +7376,12 @@ function co4OrgHTML(){
   if(U.ou===undefined || (U.ou && !M.units.includes(U.ou))){ const mine=[...(S.mine||[]), ...(S.coDepts||[]), ...(S.myLeads||[])].find(d=> M.units.includes(d)); U.ou= co4Wide()? (mine || M.units[0] || '') : ''; }   // in a wide window the reader's own unit opens first; in a narrow one the list of units comes first
   const c=M.cnt(M.all.filter(r=> r!==M.root)), nd=M.all.filter(coIsDraft).length, last=M.all.map(r=> String(r.updatedAt||'')).sort().pop()||'', f=U.of||'', nAct=M.all.filter(r=> co4S(r)==='on' && r.acting).length;
   const tile=(v, l)=> `<div class="k"><b class="num">${v}</b><span>${esc(l)}</span></div>`;
-  let h=`<div class="co-kg four">${tile(c.pos, cot('oPos'))}${tile(c.on, cot('oOn'))}${tile(c.vac, cot('oVac'))}${tile(c.plan+c.appt, cot('oPlan'))}</div>`;
+  let h=`<div class="co-kg four">${tile(c.pos, cot('oPos'))}${tile(c.on, cot('oOn'))}${tile(c.vac, cot('oVac'))}${coTop()? tile(c.plan+c.appt, cot('oPlan')) : ''}</div>`.replace('co-kg four', coTop()? 'co-kg four' : 'co-kg three');
   if(nd) h+=`<p class="og-draft">${esc(cot('oDrafts')(nd))}</p>`;
   h+=`<div class="co-chips og-bar"><input id="og-q" class="og-q" type="search" data-oq="1" value="${esc(U.oq||'')}" placeholder="${esc(cot('oSearch'))}" aria-label="${esc(cot('oSearch'))}" autocomplete="off" dir="auto" maxlength="60">${coChip('co4-f', '', cot('all'), !f)}${c.vac? coChip('co4-f', 'vac', cot('oVac'), f==='vac', c.vac) : ''}${(c.plan+c.appt)? coChip('co4-f', 'plan', cot('oPlan'), f==='plan', c.plan+c.appt) : ''}${nAct? coChip('co4-f', 'act', cot('oFAct'), f==='act', nAct) : ''}<span class="sp"></span><button type="button" class="btn og-all" data-action="co4-all" aria-pressed="${!!U.oall}">${esc(cot(U.oall? 'oCloseAll' : 'oOpenAll'))}</button></div>`;
   h+=`<div id="og-body">${co4Body(M)}</div>`;
-  h+=`<div class="og-leg"><span class="og-lg">${esc(optL(CO4_ST[0][1]))}</span><span class="og-lg vac">${esc(optL(CO4_ST[1][1]))}</span><span class="og-lg plan">${esc(optL(CO4_ST[2][1]))}</span><span class="og-t act">${esc(cot('oActing'))}</span><span class="og-lg lead">${esc(cot('oLegLead'))}</span></div>`;
-  h+=`<p class="onb-law">${(c.plan+c.appt)? esc(cot('oPlanFoot')(c.plan, c.appt))+' ' : ''}${esc(cot('oLegDot'))}${last? ' '+esc(cot('oAsOf')(fmtDate(last.slice(0,10)))) : ''}</p>`;
+  h+=`<div class="og-leg"><span class="og-lg">${esc(optL(CO4_ST[0][1]))}</span><span class="og-lg vac">${esc(optL(CO4_ST[1][1]))}</span>${coTop()? `<span class="og-lg plan">${esc(optL(CO4_ST[2][1]))}</span>` : ''}<span class="og-t act">${esc(cot('oActing'))}</span><span class="og-lg lead">${esc(cot('oLegLead'))}</span></div>`;
+  h+=`<p class="onb-law">${(coTop() && (c.plan+c.appt))? esc(cot('oPlanFoot')(c.plan, c.appt))+' '+esc(cot('oPlanTop'))+' ' : ''}${esc(cot('oLegDot'))}${last? ' '+esc(cot('oAsOf')(fmtDate(last.slice(0,10)))) : ''}</p>`;
   return h;
 }
 
@@ -7393,7 +7403,8 @@ function co4Prep(rec, prev){
   num('ord', 0); num('n', 1); if(rec.n===1) delete rec.n;
   if(!CO4_ST.some(o=> o[0]===rec.st)) rec.st='on';
   if(rec.st!=='on'){ delete rec.nAr; delete rec.nEn; delete rec.acting; }
-  if(!/^\d{4}-\d{2}$/.test(String(rec.from||''))) delete rec.from;
+  if(rec.st==='plan' && !coTop()) rec.st='vac';
+  if(rec.st!=='plan' || !/^\d{4}-\d{2}$/.test(String(rec.from||''))) delete rec.from;   // a month belongs to a planned box only, and planned boxes are stored apart
   for(const k of ['acting','head']) if(!rec[k]) delete rec[k];
   if(!OX_DEPTS.some(o=> o[0]===rec.dept)) rec.dept='human-capital';
   const M=co4M(), id=rec.id||''; if(rec.up && (rec.up===id || !M.by.has(rec.up) || (id && M.by.has(id) && M.sub(M.by.get(id)).some(x=> x.id===rec.up)))) delete rec.up;
