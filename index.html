@@ -2951,7 +2951,7 @@ function renderMain(force){
     main.innerHTML = `<div class="notice"><h2>${esc(t('signinTitle'))}</h2><p>${esc(t('signinText'))}</p></div>`; S.mainKey=''; return;
   }
   if(!S.accessLoaded){ main.innerHTML = `<div class="notice"><h2>${esc(t('connecting'))}…</h2></div>`; S.mainKey=''; return; }
-  if(!hasAnyAccess() && !isAdmin()){ if(!coCanRead()){ main.innerHTML = noAccessHTML(); S.mainKey=''; return; } if(S.view!=='co'){ S.view='co'; if(!coPage(S.coPage)) S.coPage='ach'; setHash(); } }
+  if(!hasAnyAccess() && !isAdmin()){ if(!coCanRead()){ main.innerHTML = noAccessHTML(); S.mainKey=''; return; } if(S.view!=='co'){ S.view='co'; if(!coPage(S.coPage) || !coReadsPage(S.coPage)) S.coPage=coLand(); setHash(); } }
   if(S.view==='board' && !canSee(S.board)){ S.view='home'; S.board=null; S.report=null; S.edit=null; }
   if(S.view==='board' && !sectionsFor(S.board).includes(S.section)){ S.section='tasks'; S.edit=null; }
   if(S.view==='ceo' && !isCEO()) S.view='home';
@@ -6605,7 +6605,14 @@ S.co=new Map(); S.coSales=new Map(); S.coDepts=[]; S.coUI={year:null, dept:'', s
 
 /* ----- who reads, who edits ----- */
 // read by the people who were given access to the portal (a department list, or the managers and leads list), not by every account of the company; kept equal to coReads() in the database rules
-const coCanRead=()=> !!S.me.email && (isAdmin() || isCEO() || (S.mine||[]).length>0 || !!S.oxPublic || (S.coDepts||[]).length>0 || (S.myLeads||[]).length>0);
+// Version 11.4 (16 Dec 2026): every signed-in marn.com account reads four company pages (announcements, strategy, organization structure, scorecards).
+// The other company pages, proposals and everything else stay with the people given access to the portal (coFull).
+const CO_OPEN=['ann','strat','org','score'];
+const coFull=()=> !!S.me.email && (isAdmin() || isCEO() || (S.mine||[]).length>0 || !!S.oxPublic || (S.coDepts||[]).length>0 || (S.myLeads||[]).length>0);
+const coStaff=()=> /@marn\.com$/.test(String(S.me.email||'').trim().toLowerCase());
+const coCanRead=()=> coFull() || coStaff();
+const coReadsPage=(p)=> coFull() || (coStaff() && CO_OPEN.includes(p));
+const coLand=()=> coFull()? 'ach' : CO_OPEN[0];
 const coAllDepts=()=> OX_DEPTS.map(d=>d[0]);
 const coMyDepts=()=> !canWrite()? [] : (isAdmin() || isCEO())? coAllDepts() : coAllDepts().filter(d=> (S.coDepts||[]).includes(d) || (S.myLeads||[]).includes(d));
 const coEdits=(d)=> coMyDepts().includes(d);
@@ -6617,7 +6624,7 @@ const coCanAdd=(p)=> p==='road'? coEdits('technology') : p==='sales'? coEdits('s
 const coCanEditRec=(r)=> !!r && (r.page==='road'? coEdits('technology') : r.page==='ann'? (CO_ANN_FROM.includes(r.dept) && coEdits(r.dept)) : r.page==='org'? coEdits('human-capital') : (r.page==='strat' || r.page==='score')? coTop() : coEdits(r.dept));
 // proposals: anyone who reads the pages may propose an item. It stays a draft, seen by its proposer and by whoever edits that department, until one of them confirms it.
 const CO_PROP_HIDE={ach:['st','hi','share'], jz:['draft'], road:['draft','st','rel'], ann:['draft','pin','until']};
-const coCanPropose=(p)=> canWrite() && coCanRead() && !!CO_PROP_HIDE[p];
+const coCanPropose=(p)=> canWrite() && coFull() && !!CO_PROP_HIDE[p];
 const coMine=(r)=> !!r && !!r.prop && lc(r.prop.byEmail)===myMail();
 const coCanChange=(r)=> coCanEditRec(r) || (canWrite() && coMine(r) && coIsDraft(r));
 const coPropTag=(r)=> (r.prop && coIsDraft(r))? ' '+coTag('draft', cot(coMine(r)? 'propMine' : 'propTag')) : '';
@@ -6628,10 +6635,17 @@ function coTouch(){ S.coRev=(S.coRev||0)+1; if(coSoonT) return; coSoonT=setTimeo
 function coSubscribe(){
   const db=S.db; if(!db || coSubs || !S.accessLoaded || !coCanRead()) return;
   const fail=(w)=>(err)=>{ console.warn(w, err); S.coErr=true; S.coLoaded=true; coTouch(); };
+  if(coFull()){
   coSubs=[
     db.collection('co').onSnapshot(snap=>{ const m=new Map(); snap.docs.forEach(d=>{ if(d.exists) m.set(d.id, {...d.data(), id:d.id}); }); coPubM=m; coMerge(); S.coLoaded=true; S.coErr=false; coTouch(); }, fail('co')),
     db.collection('cosales').onSnapshot(snap=>{ const m=new Map(); snap.docs.forEach(d=>{ if(d.exists) m.set(d.id, d.data()); }); S.coSales=m; coTouch(); }, fail('cosales'))
   ];
+  } else {
+    // a Marn account outside the portal lists: one listener per open page, because the access rule lets it read these four pages only
+    const part={};
+    const put=()=>{ const m=new Map(); for(const p of CO_OPEN) if(part[p]) for(const [k,v] of part[p]) m.set(k, v); coPubM=m; coMerge(); if(CO_OPEN.every(p=>part[p])){ S.coLoaded=true; S.coErr=false; } coTouch(); };
+    coSubs=CO_OPEN.map(p=> db.collection('co').where('page','==',p).onSnapshot(snap=>{ const m=new Map(); snap.docs.forEach(d=>{ if(d.exists) m.set(d.id, {...d.data(), id:d.id}); }); part[p]=m; put(); }, fail('co '+p)));
+  }
   // records kept for the administrators and the CEO alone (the planned positions of the structure) live in their own collection, which nobody else can read
   if(coTop()) coSubs.push(db.collection('cotop').onSnapshot(snap=>{ const m=new Map(); snap.docs.forEach(d=>{ if(d.exists) m.set(d.id, {...d.data(), id:d.id, _top:true}); }); coTopM=m; coMerge(); coTouch(); }, (err)=>{ console.warn('cotop', err); }));
 }
@@ -6668,17 +6682,17 @@ async function coRemove(id){ const top=!!(S.co.get(id)||{})._top; try{ await S.d
 
 /* ----- shell ----- */
 function coRailHTML(sep){
-  if(!coCanRead()) return ''; const n=coOpenJz().length; S.coRailN=n; if(!(S.view==='co' && S.coPage==='ann')) S.coUI.annOn=false;
-  return `${sep?'<span class="rsep"></span>':''}<h4>${esc(cot('grp'))}</h4>`+CO_PAGES.map(p=>`<button class="item ${S.view==='co'&&S.coPage===p?'on':''}" data-action="nav" data-nav="co:${p}" type="button" title="${esc(cot('p_'+p))}"><span class="ibox">${CO_IC[p]}</span><span class="lbl">${esc(cot('p_'+p))}</span>${p==='jz' && n? `<span class="cnt">${n}</span>` : (p==='ann' && co3Unread())? `<span class="cnt">${co3Unread()}</span>` : ''}</button>`).join('');
+  if(!coCanRead()) return ''; const n=coFull()? coOpenJz().length : 0; S.coRailN=n; if(!(S.view==='co' && S.coPage==='ann')) S.coUI.annOn=false;
+  return `${sep?'<span class="rsep"></span>':''}<h4>${esc(cot('grp'))}</h4>`+CO_PAGES.filter(coReadsPage).map(p=>`<button class="item ${S.view==='co'&&S.coPage===p?'on':''}" data-action="nav" data-nav="co:${p}" type="button" title="${esc(cot('p_'+p))}"><span class="ibox">${CO_IC[p]}</span><span class="lbl">${esc(cot('p_'+p))}</span>${p==='jz' && n? `<span class="cnt">${n}</span>` : (p==='ann' && co3Unread())? `<span class="cnt">${co3Unread()}</span>` : ''}</button>`).join('');
 }
 function coHomeHTML(){
   if(!coCanRead()) return ''; const y=todayISO().slice(0,4), ach=coList('ach').filter(r=>String(r.date||'').slice(0,4)===y), S2=coSalesCalc(y), nx=coUpcoming()[0];
   const num={ ach:ach.length, ytd:ach.filter(r=>r.st==='ok' && r.share!==false).length, jz:coOpenJz().length, road: nx? coMonS(nx.m) : '·', sales: S2.ytdPct===null? '·' : S2.ytdPct+'%' };
-  return `<div class="ov-sec"><h2>${esc(cot('homeT'))}</h2><p>${esc(cot('homeS'))}</p></div><div class="co-doors">${CO_PAGES.map(p=>`<a href="#co/${p}" class="co-door" data-action="nav" data-nav="co:${p}"><span class="ibox">${CO_IC[p]}</span><span class="tx"><b>${esc(cot('p_'+p))}</b><span class="num">${esc(String(num[p]??(p==='org'? co4Door() : co3Door(p))))}</span></span></a>`).join('')}</div>`;
+  return `<div class="ov-sec"><h2>${esc(cot('homeT'))}</h2><p>${esc(cot('homeS'))}</p></div><div class="co-doors">${CO_PAGES.filter(coReadsPage).map(p=>`<a href="#co/${p}" class="co-door" data-action="nav" data-nav="co:${p}"><span class="ibox">${CO_IC[p]}</span><span class="tx"><b>${esc(cot('p_'+p))}</b><span class="num">${esc(String(num[p]??(p==='org'? co4Door() : co3Door(p))))}</span></span></a>`).join('')}</div>`;
 }
 function coRenderMain(main, force){
   if(!coCanRead()){ S.view='home'; setHash(); return false; }
-  if(!coPage(S.coPage)) S.coPage='ach';
+  if(!coPage(S.coPage) || !coReadsPage(S.coPage)){ S.coPage=coLand(); setHash(); }
   const k=['co', S.coPage, S.lang, S.coRev||0, S.coUI.rev||0, S.me.canWrite, (S.coDepts||[]).join(','), (S.myLeads||[]).join(',')].join('|');
   if(S.coPage==='ann') co3AnnEnter();
   if(k!==S.mainKey || force){ S.mainKey=k; main.innerHTML=coMainHTML(); coRoadPlace(main); }
@@ -7019,7 +7033,7 @@ window.__marnAcc={
 window.__marnCo={
   list:(p)=> coCanRead()? coList(p).map(r=>({...r})) : [],
   sales:(y)=>{ if(!coCanRead()) return null; const C=coSalesCalc(y||coY()); const r=(v)=> v===null? null : Math.round(v); return {annual:C.annual, ytd:C.ytd, ytdT:r(C.ytdT), ytdPct:C.ytdPct, left:C.left, need:r(C.need), monthsLeft:C.monthsLeft, daysLeft:C.daysLeft, cur: C.cur? {m:C.cur.k, act:C.cur.act, t:r(C.cur.t)} : null, hsAt:C.hsAt}; },
-  html:(what)=> coCanRead()? coPrintHTML(['jz','org'].includes(what)? what : 'ytd') : '',
+  html:(what)=>{ const w=['jz','org'].includes(what)? what : 'ytd'; return coReadsPage(w)? coPrintHTML(w) : ''; },
   // records with a key ("k") get a fixed id, so a second run updates instead of adding
   import: async(list)=>{ if(!isAdmin()) return 'administrators only'; let ok=0, bad=0; for(const x of (list||[])){ if(!x || !CO_KEYS[x.page]){ bad++; continue; } const id= x.k? 'seed_'+String(x.k).replace(/[^\w\-]+/g,'_') : undefined; const r=await coSave({...x, id}); if(r) ok++; else bad++; } return 'saved '+ok+', failed '+bad; },
   remove: async(ids)=>{ if(!isAdmin()) return 'administrators only'; let n=0; for(const id of (ids||[])) if(S.co.has(id) && await coRemove(id)) n++; return 'removed '+n; },
