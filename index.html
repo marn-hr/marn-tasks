@@ -2397,6 +2397,28 @@ a.ovx-head:hover .go{color:var(--accent)}
 .cck-cx{margin-top:10px;font-size:13px}
 .cck-hbp label{gap:6px}
 .cck-hbp small{font-size:11.5px}
+/* Client check-ins, version 12.1 (21 Dec 2026): choosing clients and changing their CS Owner */
+.cck-cnt{flex-wrap:wrap}
+.cck-selbar{display:inline-flex;align-items:center;gap:8px 12px;flex-wrap:wrap}
+.cck-selbar b{font-weight:600;color:var(--fg)}
+.cck-t.cck-own{min-width:960px}
+.cck-t.cck-own th:nth-child(1){width:44px}
+.cck-t.cck-own th:nth-child(2){width:auto}
+.cck-t.cck-own th:nth-child(3){width:130px}
+.cck-t.cck-own th:nth-child(4){width:140px}
+.cck-t.cck-own th:nth-child(5){width:22%}
+.cck-t.cck-own th:nth-child(6){width:140px}
+.cck-t.cck-own th:nth-child(7){width:128px}
+.cck-t th.cck-sel,.cck-t td.cck-sel{padding:0;text-align:center}
+.cck-t .cck-sel label{display:flex;align-items:center;justify-content:center;min-height:40px;padding:0 13px;cursor:pointer}
+.cck-t .cck-sel input{flex:none;width:17px;height:17px;margin:0;accent-color:var(--accent);cursor:pointer}
+.cck-t tr.on-sel td{background:var(--accent-soft)}
+.cck-cur{columns:2;column-gap:18px}
+.cck-cur li{display:flex;justify-content:space-between;gap:10px;break-inside:avoid}
+.cck-ro{display:block;margin-top:4px;font-size:12px}
+@media (max-width:640px){
+  .cck-cur{columns:1}
+}
 @container (max-width:760px){
   .cck-sum .k.cck-rk{flex-basis:100%;border-inline-end:0;border-bottom:1px solid var(--g2)}
 }
@@ -6392,8 +6414,12 @@ const CCK_T={
     dlgAdd:'عميل جديد', dlgEdit:'بيانات العميل', fName:'اسم العميل', fHs:'رقم الشركة في HubSpot', fTk:'رقم تذكرة الانضمام', fLive:'تاريخ بدء التشغيل', fCs:'المسؤول (CS Owner)', fWho:'المتصل', fEnd:'تاريخ نهاية العقد', fSt:'الحالة',
     fromNow:'بدء المتابعة من اليوم: الخطوات التي سبق موعدها لا تُحسب متأخرة', dup:'هذا العميل موجود في القائمة.',
     save:'حفظ', cancel:'إلغاء', del:'حذف العميل', delAsk:'تأكيد الحذف',
-    assignN:(n)=>`إسناد ${n} إلى متصل`, assignT:(n)=>`إسناد ${n} عميل`, assignTo:'اسم المتصل', assignClear:'إلغاء الإسناد', assigning:'جارٍ الحفظ…', assigned:(n)=>`تم إسناد ${n}`,
+    assignN:(n)=>`إسناد ${n} إلى متصل`, assignT:(n)=>`إسناد ${n} من العملاء إلى متصل`, assignTo:'اسم المتصل', assignClear:'إلغاء الإسناد', assigning:'جارٍ الحفظ…', assigned:(n)=>`تم إسناد ${n} من العملاء`,
     kpi:'مؤشرات المتابعة', k1:'المكالمات في موعدها', k2:'نسبة الوصول إلى العميل', k3:'رضا العملاء', k4:'العملاء بحالة خضراء', t1:'المستهدف 95% فأكثر', t3:'المستهدف 4.5 من 5، والحد الأدنى 4.0', tBase:'يُحدَّد المستهدف بعد جولة ديسمبر', basis:(a,b)=>`${a} من ${b}`, calls:(n)=>`من ${n} مكالمة`, noData:'لا بيانات بعد',
+    selN:(n)=>`المحدد: ${fmtN(n)}`, selAll:(n)=>`تحديد الكل في هذا العرض (${fmtN(n)})`, selPage:'تحديد عملاء هذه الصفحة', selOne:(n)=>`تحديد ${n}`, selClr:'إلغاء التحديد',
+    own:'تغيير المسؤول (CS Owner)', ownT:'تغيير المسؤول (CS Owner)', ownN:(n)=>`العملاء المحددون: ${fmtN(n)}`, ownTo:'المسؤول الجديد', ownNow:'المسؤولون الحاليون', ownNone:'بلا مسؤول',
+    ownSaving:(a,b)=>`جارٍ الحفظ… ${fmtN(a)} من ${fmtN(b)}`, ownDone:(n)=>`تم تغيير المسؤول لعدد ${fmtN(n)} من العملاء`, ownFail:(n)=>`تعذّر حفظ ${fmtN(n)}، أعد المحاولة`,
+    ownHint:'يتغير المسؤول في Marn Tasks فقط، ولا يتغير في HubSpot.', ownRo:'يغيّر المسؤول قادة تجربة العملاء فقط.', assignSel:(n)=>`إسناد المحددين (${fmtN(n)}) إلى متصل`,
     law:'الموعد الذي يصادف الجمعة أو السبت يُقدَّم إلى يوم العمل السابق. ثلاث محاولات كحد أقصى في أوقات مختلفة قبل تسجيل «لم يرد». أي مشكلة تُفتح لها تذكرة في HubSpot. المشكلة التي تمنع البيع والعميل بحالة حمراء يُرفعان إلى الـ Lead في اليوم نفسه.' },
   en:{ sec:'Client check-ins', add:'New client', edit:'Edit details', back:'The list', loading:'Loading the clients…', loadErr:'The clients could not be loaded. Check your access, then reload the page.',
     none:'No client is followed up yet.', noneHint:'Add the client on its go-live day; every check-in date follows from that date.', noMatch:'No client matches this choice.',
@@ -6422,12 +6448,16 @@ const CCK_T={
     save:'Save', cancel:'Cancel', del:'Delete the client', delAsk:'Confirm delete',
     assignN:(n)=>`Assign ${n} to a caller`, assignT:(n)=> n===1? 'Assign 1 client' : `Assign ${n} clients`, assignTo:'Caller name', assignClear:'Clear the caller', assigning:'Saving…', assigned:(n)=>`${n} assigned`,
     kpi:'Check-in indicators', k1:'Calls on time', k2:'Reach rate', k3:'Client satisfaction', k4:'Clients in green', t1:'Target 95% or more', t3:'Target 4.5 of 5, floor 4.0', tBase:'Target set after the December round', basis:(a,b)=>`${a} of ${b}`, calls:(n)=> n===1? 'From 1 call' : `From ${n} calls`, noData:'No data yet',
+    selN:(n)=>`${fmtN(n)} selected`, selAll:(n)=>`Select all ${fmtN(n)} in this view`, selPage:'Select the clients on this page', selOne:(n)=>`Select ${n}`, selClr:'Clear the selection',
+    own:'Change the CS Owner', ownT:'Change the CS Owner', ownN:(n)=> n===1? '1 client selected' : `${fmtN(n)} clients selected`, ownTo:'New CS Owner', ownNow:'Current CS Owners', ownNone:'No owner',
+    ownSaving:(a,b)=>`Saving… ${fmtN(a)} of ${fmtN(b)}`, ownDone:(n)=> n===1? 'CS Owner changed for 1 client' : `CS Owner changed for ${fmtN(n)} clients`, ownFail:(n)=>`${fmtN(n)} could not be saved; try again`,
+    ownHint:'The CS Owner changes in Marn Tasks only, not in HubSpot.', ownRo:'Only the Customer Experience leads change the CS Owner.', assignSel:(n)=> n===1? 'Assign the selected client to a caller' : `Assign the ${fmtN(n)} selected to a caller`,
     law:'A date that falls on a Friday or a Saturday moves to the working day before. Up to three attempts at different times before "No answer". Any issue gets a HubSpot ticket. An issue that stops sales, and a red client, go to the Lead the same day.' }
 };
 const ckt=(k)=> CCK_T[L()][k] ?? CCK_T.en[k] ?? k;
 const fmtN=(n)=> Number(n||0).toLocaleString('en-US');
 SICON.cck = IC('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/><path d="M15 3.5a6 6 0 0 1 5.5 5.5M15 7a2.5 2.5 0 0 1 2 2"/>');
-S.cck=new Map(); S.cckLoaded={}; S.cckErr={}; S.cckUI={open:null, dlg:null, show:'now', team:'', cs:'', mine:false, q:'', lim:CCK_PAGE, scroll:0, fk:''};
+S.cck=new Map(); S.cckLoaded={}; S.cckErr={}; S.cckUI={open:null, dlg:null, show:'now', team:'', cs:'', mine:false, q:'', lim:CCK_PAGE, scroll:0, fk:'', sel:new Set()};
 
 /* ----- storage: one encrypted document per client, read when the tab is first opened ----- */
 const rawCckByBoard=new Map(), cckSeen=new Map();
@@ -6582,6 +6612,7 @@ function cckRenderBody(body){
   $('#cck-sum', body).innerHTML=cckSumHTML(); $('#cck-list', body).innerHTML=cckTableHTML(R.rows); $('#cck-kpi', body).innerHTML=cckKpiHTML();
   body.querySelectorAll('[data-cckn]').forEach(el=>{ const n=R.cnt[el.dataset.cckn]; el.textContent= n? fmtN(n) : ''; });
   body.querySelectorAll('[data-action="cck-show"]').forEach(el=>{ const on=el.dataset.v===U.show; el.classList.toggle('on', on); el.setAttribute('aria-selected', on); });
+  const hc=body.querySelector('[data-action="cck-selpage"]'); if(hc){ const ids=R.rows.slice(0, U.lim).map(x=>x.r.id), k=ids.filter(id=>U.sel.has(id)).length; hc.indeterminate= k>0 && k<ids.length; }
 }
 function cckSumHTML(){
   const s=cckStats(), today=todayISO(); let h='';
@@ -6610,17 +6641,38 @@ function cckResHTML(P, none){
   return o.length? `<div class="cck-res">${o.join('')}</div>` : (none===undefined? '<span class="muted">·</span>' : none);
 }
 const cckCanAssign=()=> canWrite() && (isLead(S.board) || isAdmin() || isCEO());
+// Version 12.1 (21 Dec 2026): the CS Owner is changed only by the Customer Experience leads and the administrators (not the CEO),
+// for one client in its form, or for many at once: a box on each row, "select all in this view", then "Change the CS Owner".
+// The data is encrypted with the department key, so the database rule cannot read this field: the limit is kept by the app.
+const cckCanOwn=()=> canWrite() && (isAdmin() || isLead(S.board));
+function cckSelPrune(){ const U=S.cckUI; for(const id of [...U.sel]) if(!S.cck.has(id)) U.sel.delete(id); }
+function cckKeepFocus(fn, to){ const a=document.activeElement, fk=(a && a.dataset && a.dataset.fk) || ''; fn(); for(const k of [fk, to||'']){ if(!k) continue; const n=document.querySelector(`#body [data-fk="${k}"]`); if(n && !n.disabled){ try{ n.focus({preventScroll:true}); }catch(e){} return; } } }
 function cckTableHTML(rows){
-  const U=S.cckUI, today=todayISO(), soon=cckAdd(today, 1);
-  if(!rows.length) return `<div class="empty"><b>${esc(ckt([...S.cck.values()].some(r=>r.board===S.board)? 'noMatch' : 'none'))}</b>${[...S.cck.values()].some(r=>r.board===S.board)? '' : esc(ckt('noneHint'))}</div>`;
-  const tr=rows.slice(0, U.lim).map(({r,P})=>{
-    const nx=P.next, on=r.st!=='left', n=daysBetween(r.live, today);
+  const U=S.cckUI, today=todayISO(), soon=cckAdd(today, 1), own=cckCanOwn();
+  if(own) cckSelPrune();
+  const any=[...S.cck.values()].some(r=>r.board===S.board);
+  if(!rows.length) return `${(own && U.sel.size)? `<div class="cck-cnt">${cckSelBarHTML(rows)}</div>` : ''}<div class="empty"><b>${esc(ckt(any? 'noMatch' : 'none'))}</b>${any? '' : esc(ckt('noneHint'))}</div>`;
+  const page=rows.slice(0, U.lim);
+  const tr=page.map(({r,P})=>{
+    const nx=P.next, on=r.st!=='left', n=daysBetween(r.live, today), picked= own && U.sel.has(r.id);
     const meta=[r.hs? ckt('hsOf')(r.hs) : '', r.who? ckt('byWho')(r.who) : ''].filter(Boolean).map(x=>`<bdi>${esc(x)}</bdi>`).join('');
     const next= nx? `<div class="t2">${esc(cckStepName(nx, r))}</div>${cckDue(nx.d)}${nx.tries? `<span class="cck-try">${esc(ckt('tries')(nx.tries))}</span>` : ''}` : `<span class="muted">${esc(on? ckt('nextNone') : optL(CCK_ST[1][1]))}</span>`;
     const act=(on && nx && canWrite())? `<button type="button" class="btn sm${nx.d<=soon?' primary':''}" data-action="cck-call" data-id="${esc(r.id)}" data-k="${esc(nx.k)}">${esc(ckt('record'))}</button>` : '';
-    return `<tr class="task${on?'':' done'}"><td class="title" role="button" tabindex="0" data-action="cck-open" data-id="${esc(r.id)}"><div class="t"><bdi>${esc(r.name)}</bdi></div>${meta? `<div class="meta">${meta}</div>` : ''}</td><td><span class="due">${esc(fmtDate(r.live))}<span class="dl">${esc(n>=0? ckt('daysLive')(n) : ckt('startsIn')(-n))}</span></span></td><td class="cck-csn"><bdi>${esc(r.cs||'·')}</bdi></td><td class="onb-nx">${next}</td><td>${cckResHTML(P)}</td><td class="cck-go">${act}</td></tr>`; }).join('');
+    const box= own? `<td class="cck-sel"><label><input type="checkbox" data-action="cck-sel" data-id="${esc(r.id)}" data-fk="sel-${esc(r.id)}" ${picked?'checked':''} aria-label="${esc(ckt('selOne')(r.name))}"></label></td>` : '';
+    return `<tr class="task${on?'':' done'}${picked?' on-sel':''}">${box}<td class="title" role="button" tabindex="0" data-action="cck-open" data-id="${esc(r.id)}"><div class="t"><bdi>${esc(r.name)}</bdi></div>${meta? `<div class="meta">${meta}</div>` : ''}</td><td><span class="due">${esc(fmtDate(r.live))}<span class="dl">${esc(n>=0? ckt('daysLive')(n) : ckt('startsIn')(-n))}</span></span></td><td class="cck-csn"><bdi>${esc(r.cs||'·')}</bdi></td><td class="onb-nx">${next}</td><td>${cckResHTML(P)}</td><td class="cck-go">${act}</td></tr>`; }).join('');
   const more= rows.length>U.lim? `<div class="cck-more"><button type="button" class="btn" data-action="cck-more">${esc(ckt('more')(fmtN(Math.min(CCK_PAGE, rows.length-U.lim))))}</button></div>` : '';
-  return `<div class="cck-cnt"><span class="num">${esc(ckt('shown')(fmtN(Math.min(U.lim, rows.length)), fmtN(rows.length)))}</span>${cckCanAssign()? `<button type="button" class="btn sm" data-action="cck-assign">${esc(ckt('assignN')(fmtN(rows.length)))}</button>` : ''}</div><div class="tscroll"><table class="ttable onb-t cck-t"><thead><tr><th>${esc(ckt('cClient'))}</th><th>${esc(ckt('cLive'))}</th><th>${esc(ckt('cCs'))}</th><th>${esc(ckt('cNext'))}</th><th>${esc(ckt('cRes'))}</th><th><span class="sr">${esc(ckt('record'))}</span></th></tr></thead><tbody>${tr}</tbody></table></div>${more}`;
+  const pageAll= own && page.every(x=>U.sel.has(x.r.id));
+  const head= own? `<th class="cck-sel"><label><input type="checkbox" data-action="cck-selpage" data-fk="selpage" ${pageAll?'checked':''} aria-label="${esc(ckt('selPage'))}"></label></th>` : '';
+  const nSel= own? U.sel.size : 0;
+  const assign= cckCanAssign()? `<button type="button" class="btn sm" data-action="cck-assign">${esc(nSel? ckt('assignSel')(nSel) : ckt('assignN')(fmtN(rows.length)))}</button>` : '';
+  return `<div class="cck-cnt"><span class="num">${esc(ckt('shown')(fmtN(page.length), fmtN(rows.length)))}</span>${own? cckSelBarHTML(rows) : ''}${assign}</div><div class="tscroll"><table class="ttable onb-t cck-t${own?' cck-own':''}"><thead><tr>${head}<th>${esc(ckt('cClient'))}</th><th>${esc(ckt('cLive'))}</th><th>${esc(ckt('cCs'))}</th><th>${esc(ckt('cNext'))}</th><th>${esc(ckt('cRes'))}</th><th><span class="sr">${esc(ckt('record'))}</span></th></tr></thead><tbody>${tr}</tbody></table></div>${more}`;
+}
+// the chosen clients: how many, "Change the CS Owner", "select all in this view", "clear"; the choice stays when the view or a filter changes
+function cckSelBarHTML(rows){
+  const U=S.cckUI, n=U.sel.size, inView=rows.filter(x=>U.sel.has(x.r.id)).length, all= rows.length>0 && inView===rows.length;
+  const selAll= (!all && rows.length>1)? `<button type="button" class="linkbtn" data-action="cck-selall" data-fk="selall">${esc(ckt('selAll')(rows.length))}</button>` : '';
+  if(!n) return selAll? `<span class="cck-selbar">${selAll}</span>` : '';
+  return `<span class="cck-selbar"><b class="num" role="status">${esc(ckt('selN')(n))}</b><button type="button" class="btn sm primary" data-action="cck-own" data-fk="own">${esc(ckt('own'))}</button>${selAll}<button type="button" class="linkbtn" data-action="cck-selclr" data-fk="selclr">${esc(ckt('selClr'))}</button></span>`;
 }
 function cckKpiHTML(){
   const s=cckStats().k, pct=(a,b)=> b? Math.round(a/b*100) : null;
@@ -6731,9 +6783,9 @@ function cckClientDlgHTML(D){
   const x=D.draft, inp=(id, f, label, type, extra)=> field(id, label, `<input id="${id}" data-ckc="${f}" type="${type||'text'}" ${type? '' : 'dir="auto"'} value="${esc(x[f])}" autocomplete="off" ${extra||''}>`);
   const names=[...new Set([...S.members.values()].map(m=>String(m.name||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
   return `<div class="onb-ov" data-action="cck-ov"><div class="onb-dlg" role="dialog" aria-modal="true" aria-labelledby="ck-h"><h3 id="ck-h">${esc(ckt(D.id? 'dlgEdit' : 'dlgAdd'))}</h3>
-    <div class="fgrid">${inp('ck-name','name',ckt('fName'),'','maxlength="160"')}${inp('ck-hs','hs',ckt('fHs'),'text','dir="ltr" inputmode="numeric" maxlength="20"')}${inp('ck-tk2','tk',ckt('fTk'),'text','dir="ltr" inputmode="numeric" maxlength="20"')}${inp('ck-live','live',ckt('fLive'),'date')}${inp('ck-cs','cs',ckt('fCs'),'','maxlength="120" list="ck-names"')}${inp('ck-who','who',ckt('fWho'),'','maxlength="120" list="ck-names"')}${inp('ck-end','end',ckt('fEnd'),'date')}
+    <div class="fgrid">${inp('ck-name','name',ckt('fName'),'','maxlength="160"')}${inp('ck-hs','hs',ckt('fHs'),'text','dir="ltr" inputmode="numeric" maxlength="20"')}${inp('ck-tk2','tk',ckt('fTk'),'text','dir="ltr" inputmode="numeric" maxlength="20"')}${inp('ck-live','live',ckt('fLive'),'date')}${cckCanOwn()? inp('ck-cs','cs',ckt('fCs'),'','maxlength="120" list="ck-owners"') : field('ck-cs', ckt('fCs'), `<input id="ck-cs" type="text" dir="auto" value="${esc(x.cs)}" readonly aria-describedby="ck-cs-ro"><small class="muted cck-ro" id="ck-cs-ro">${esc(ckt('ownRo'))}</small>`)}${inp('ck-who','who',ckt('fWho'),'','maxlength="120" list="ck-names"')}${inp('ck-end','end',ckt('fEnd'),'date')}
       ${D.id? field('ck-st', ckt('fSt'), `<select id="ck-st" data-ckc="st">${CCK_ST.map(s=>`<option value="${s[0]}" ${x.st===s[0]?'selected':''}>${esc(optL(s[1]))}</option>`).join('')}</select>`) : ((parseISO(x.live) && x.live<todayISO())? `<label class="full onb-from"><input type="checkbox" data-action="cck-from" ${x.fromNow?'checked':''}><span>${esc(ckt('fromNow'))}</span></label>` : '')}</div>
-    <datalist id="ck-names">${names.map(n=>`<option value="${esc(n)}"></option>`).join('')}</datalist>
+    <datalist id="ck-names">${names.map(n=>`<option value="${esc(n)}"></option>`).join('')}</datalist>${cckCanOwn()? `<datalist id="ck-owners">${cckOwners(S.board).map(n=>`<option value="${esc(n)}"></option>`).join('')}</datalist>` : ''}
     <div class="onb-acts"><button type="button" class="btn primary" data-action="cck-save">${esc(ckt('save'))}</button><button type="button" class="btn" data-action="cck-cancel">${esc(ckt('cancel'))}</button><span class="sp"></span>${D.id? `<button type="button" class="btn${D.confirm?' primary':''}" data-action="cck-del">${esc(ckt(D.confirm? 'delAsk' : 'del'))}</button>` : ''}</div></div></div>`;
 }
 function cckAssignDlgHTML(D){
@@ -6744,11 +6796,22 @@ function cckAssignDlgHTML(D){
     ${D.busy? `<p class="onb-law">${esc(ckt('assigning'))}</p>` : ''}
     <div class="onb-acts"><button type="button" class="btn primary" data-action="cck-save" ${D.busy?'disabled':''}>${esc(ckt('save'))}</button><button type="button" class="btn" data-action="cck-cancel" ${D.busy?'disabled':''}>${esc(ckt('cancel'))}</button><span class="sp"></span><button type="button" class="btn" data-action="cck-unassign" ${D.busy?'disabled':''}>${esc(ckt('assignClear'))}</button></div></div></div>`;
 }
+function cckOwnerDlgHTML(D){
+  const names=cckOwners(S.board), cur={}; for(const id of D.ids){ const r=S.cck.get(id); const k=(r && r.cs) || ''; cur[k]=(cur[k]||0)+1; }
+  const curL=Object.entries(cur).sort((a,b)=> b[1]-a[1] || a[0].localeCompare(b[0])).map(([k,n])=>`<li><bdi>${esc(k || ckt('ownNone'))}</bdi><span class="num">${fmtN(n)}</span></li>`).join('');
+  return `<div class="onb-ov" data-action="cck-ov"><div class="onb-dlg cck-dlg" role="dialog" aria-modal="true" aria-labelledby="ck-h"><h3 id="ck-h">${esc(ckt('ownT'))}</h3>
+    <p class="cck-info">${esc(ckt('ownN')(D.ids.length))}</p>
+    <div class="fgrid">${field('ck-own', ckt('ownTo'), `<input id="ck-own" data-ckc="cs" dir="auto" maxlength="120" list="ck-owners" value="${esc(D.draft.cs)}" autocomplete="off" ${D.busy?'disabled':''}>`)}</div>
+    <datalist id="ck-owners">${names.map(n=>`<option value="${esc(n)}"></option>`).join('')}</datalist>
+    <h4>${esc(ckt('ownNow'))}</h4><ul class="cck-at cck-cur">${curL}</ul>
+    <p class="onb-law" role="status">${esc(D.busy? ckt('ownSaving')(D.done||0, D.total||0) : ckt('ownHint'))}</p>
+    <div class="onb-acts"><button type="button" class="btn primary" data-action="cck-save" ${D.busy?'disabled':''}>${esc(ckt('save'))}</button><button type="button" class="btn" data-action="cck-cancel" ${D.busy?'disabled':''}>${esc(ckt('cancel'))}</button></div></div></div>`;
+}
 function cckDlg(){
   let host=$('#cckhost'); const D=S.cckUI.dlg;
   if(!D){ if(host && host.innerHTML){ host.innerHTML=''; cckRefocus(); } return; }
   if(!host){ host=document.createElement('div'); host.id='cckhost'; document.getElementById('app').appendChild(host); }
-  host.innerHTML= D.type==='call'? cckCallDlgHTML(D) : D.type==='client'? cckClientDlgHTML(D) : cckAssignDlgHTML(D);
+  host.innerHTML= D.type==='call'? cckCallDlgHTML(D) : D.type==='client'? cckClientDlgHTML(D) : D.type==='owner'? cckOwnerDlgHTML(D) : cckAssignDlgHTML(D);
   if(!host.innerHTML){ S.cckUI.dlg=null; }
 }
 // re-draw the form after a choice that shows or hides a part, keeping the focus and the scroll where they were
@@ -6763,8 +6826,8 @@ function cckOpenForm(id){
   cckDlg(); setTimeout(()=>{ const el=$('#ck-name'); if(el) el.focus(); }, 30);
 }
 function cckOpenAssign(){
-  if(!cckCanAssign()) return; const ids=cckRows().rows.map(x=>x.r.id); if(!ids.length) return;
-  S.cckUI.dlg={type:'assign', ids, draft:{who:''}, busy:false}; cckDlg(); setTimeout(()=>{ const el=$('#ck-to'); if(el) el.focus(); }, 30);
+  if(!cckCanAssign()) return; const U=S.cckUI; if(cckCanOwn()) cckSelPrune(); const fromSel= cckCanOwn() && U.sel.size>0; const ids= fromSel? [...U.sel] : cckRows().rows.map(x=>x.r.id); if(!ids.length) return;
+  S.cckUI.dlg={type:'assign', ids, fromSel, draft:{who:''}, busy:false}; cckDlg(); setTimeout(()=>{ const el=$('#ck-to'); if(el) el.focus(); }, 30);
 }
 const cckBad=(q)=>{ const el=$(q); if(el){ el.classList.add('bad'); el.focus(); } return false; };
 async function cckSaveCall(){
@@ -6799,7 +6862,7 @@ async function cckSaveForm(){
   if(!x.name) return cckBad('#ck-name'); if(!parseISO(x.live)) return cckBad('#ck-live'); if(x.end && !parseISO(x.end)) return cckBad('#ck-end');
   const prev=D.id? S.cck.get(D.id) : null, k= x.hs? 'hs:'+x.hs : ((prev && prev.k) || '');
   if(k){ const dup=[...S.cck.values()].find(r=>r.board===S.board && r.k===k && r.id!==D.id); if(dup){ toast(ckt('dup'), true); return cckBad('#ck-hs'); } }
-  const rec={...(prev||{}), name:x.name, hs:x.hs, tk:x.tk, live:x.live, cs:String(x.cs||'').trim(), who:String(x.who||'').trim(), end:x.end||'', st:x.st==='left'? 'left' : 'active', k, id:D.id, board:S.board};
+  const rec={...(prev||{}), name:x.name, hs:x.hs, tk:x.tk, live:x.live, cs: cckCanOwn()? String(x.cs||'').trim() : ((prev && prev.cs) || ''), who:String(x.who||'').trim(), end:x.end||'', st:x.st==='left'? 'left' : 'active', k, id:D.id, board:S.board};
   if(!prev){ rec.team='ops'; rec.ck={}; if(x.fromNow && x.live<todayISO()) rec.from=todayISO(); }
   const id=await saveCck(rec); if(!id) return false;
   U.dlg=null; cckDlg(); if(!prev) U.open=id; S.mainKey=''; render(); refreshSecCounts(); return true;
@@ -6809,7 +6872,20 @@ async function cckSaveAssign(clear){
   const who= clear? '' : String(D.draft.who||'').trim().slice(0,120); if(!clear && !who) return cckBad('#ck-to');
   D.busy=true; cckDlg(); let n=0; const ids=D.ids.filter(id=>{ const r=S.cck.get(id); return r && (r.who||'')!==who; });
   for(let i=0; i<ids.length; i+=8) await Promise.all(ids.slice(i, i+8).map(async id=>{ const r=S.cck.get(id); if(!r) return; if(await saveCck({...r, who})) n++; }));
-  S.cckUI.dlg=null; cckDlg(); cckRefresh(); refreshSecCounts(); toast(ckt('assigned')(fmtN(n))); return true;
+  if(D.fromSel) S.cckUI.sel.clear(); S.cckUI.dlg=null; cckDlg(); cckRefresh(); refreshSecCounts(); toast(ckt('assigned')(fmtN(n))); return true;
+}
+
+function cckOpenOwner(){
+  const U=S.cckUI; if(!cckCanOwn()) return; cckSelPrune(); const ids=[...U.sel]; if(!ids.length) return; cckFk('own');
+  U.dlg={type:'owner', ids, draft:{cs:''}, busy:false, done:0, total:0}; cckDlg(); setTimeout(()=>{ const el=$('#ck-own'); if(el) el.focus(); }, 30);
+}
+async function cckSaveOwner(){
+  const U=S.cckUI, D=U.dlg; if(!D || D.type!=='owner' || !cckCanOwn()) return false;
+  const cs=String(D.draft.cs||'').trim().slice(0,120); if(!cs) return cckBad('#ck-own');
+  const ids=D.ids.filter(id=>{ const r=S.cck.get(id); return r && (r.cs||'')!==cs; });
+  D.draft.cs=cs; D.busy=true; D.done=0; D.total=ids.length; cckDlg(); let n=0, bad=0;
+  for(let i=0; i<ids.length; i+=8){ await Promise.all(ids.slice(i, i+8).map(async id=>{ const r=S.cck.get(id); if(!r) return; if(await saveCck({...r, cs})) n++; else bad++; })); D.done=Math.min(ids.length, i+8); if(U.dlg===D) cckDlg(); }
+  if(!bad) U.sel.clear(); U.dlg=null; cckDlg(); cckRefresh(); refreshSecCounts(); toast(bad? ckt('ownFail')(bad) : ckt('ownDone')(n), !!bad); return true;
 }
 
 /* ----- bulk load from the console, for the open department only ----- */
@@ -6830,6 +6906,7 @@ window.__marnCck={
   list:()=> cckOk()? [...S.cck.values()].filter(r=>r.board===S.board).map(r=>({...r})) : [],
   stats:()=> cckOk()? JSON.parse(JSON.stringify(cckStats())) : null,
   plan:(id)=>{ const r=S.cck.get(id); return (r && cckOk())? cckPlan(r) : null; },
+  selected:()=> [...S.cckUI.sel],
   import:cckImport,
   remove:async(ids)=>{ if(!cckOk()) return 'locked'; let n=0; for(const id of ids){ const r=S.cck.get(id); if(r && r.board===S.board && await removeCck(id)) n++; } cckRefresh(); refreshSecCounts(); return n; }
 };
@@ -6847,11 +6924,14 @@ document.addEventListener('click', async (ev)=>{
   else if(a==='cck-add') cckOpenForm(null);
   else if(a==='cck-edit') cckOpenForm(pid());
   else if(a==='cck-assign') cckOpenAssign();
+  else if(a==='cck-own') cckOpenOwner();
+  else if(a==='cck-selall'){ if(cckCanOwn()){ cckRows().rows.forEach(x=>U.sel.add(x.r.id)); cckKeepFocus(cckRefresh, 'own'); } }
+  else if(a==='cck-selclr'){ U.sel.clear(); cckKeepFocus(cckRefresh, 'selpage'); }
   else if(a==='cck-call'){ ev.stopPropagation(); cckFk(el.dataset.fk||''); cckOpenCall(el.dataset.id || pid(), el.dataset.k); }
   else if(a==='cck-ov'){ if(ev.target===el && !(D && D.busy)){ U.dlg=null; cckDlg(); } }
   else if(a==='cck-cancel'){ if(!(D && D.busy)){ U.dlg=null; cckDlg(); } }
   else if(a==='cck-reopen'){ if(D && D.type==='call'){ D.reopen=true; D.confirm=false; cckDlg(); const f=$('#cckhost input[name="ckres"]'); if(f) f.focus(); } }
-  else if(a==='cck-save'){ el.disabled=true; let ok=false; if(D && D.type==='call') ok=await cckSaveCall(); else if(D && D.type==='client') ok=await cckSaveForm(); else if(D && D.type==='assign') ok=await cckSaveAssign(false); if(!ok && el.isConnected) el.disabled=false; }
+  else if(a==='cck-save'){ el.disabled=true; let ok=false; if(D && D.type==='call') ok=await cckSaveCall(); else if(D && D.type==='client') ok=await cckSaveForm(); else if(D && D.type==='owner') ok=await cckSaveOwner(); else if(D && D.type==='assign') ok=await cckSaveAssign(false); if(!ok && el.isConnected) el.disabled=false; }
   else if(a==='cck-unassign'){ el.disabled=true; await cckSaveAssign(true); }
   else if(a==='cck-undo'){ if(!D || D.type!=='call' || !canWrite()) return; if(!D.confirm){ D.confirm=true; cckDlg(); return; } el.disabled=true; const k=D.k; if(await cckPatch(D.id, (n)=>{ delete n.ck[k]; })){ U.dlg=null; cckDlg(); } else el.disabled=false; }
   else if(a==='cck-del'){ if(!D || D.type!=='client' || !D.id || !canWrite()) return; if(!D.confirm){ D.confirm=true; cckDlg(); return; } el.disabled=true; if(await removeCck(D.id)){ U.dlg=null; U.open=null; cckDlg(); S.mainKey=''; render(); refreshSecCounts(); } else el.disabled=false; }
@@ -6859,6 +6939,12 @@ document.addEventListener('click', async (ev)=>{
 });
 document.addEventListener('change', (ev)=>{
   const el=ev.target; if(!el || !el.dataset) return; const U=S.cckUI, D=U.dlg;
+  if(el.dataset.action==='cck-sel' || el.dataset.action==='cck-selpage'){
+    if(!cckCanOwn()) return;
+    if(el.dataset.action==='cck-sel'){ if(el.checked) U.sel.add(el.dataset.id); else U.sel.delete(el.dataset.id); }
+    else { const ids=cckRows().rows.slice(0, U.lim).map(x=>x.r.id); for(const id of ids){ if(el.checked) U.sel.add(id); else U.sel.delete(id); } }
+    cckKeepFocus(cckRefresh); return;
+  }
   if(el.dataset.cckf){ const f=el.dataset.cckf; if(f==='mine') U.mine=el.checked; else U[f]=el.value; U.lim=CCK_PAGE; cckRefresh(); return; }
   if(!el.closest || !el.closest('#cckhost') || !D) return;
   if(el.dataset.action==='cck-from'){ D.draft.fromNow=el.checked; return; }
