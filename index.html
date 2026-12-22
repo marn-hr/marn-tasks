@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Marn Tasks</title>
+<title>Marn Hub</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%27252.746 94.633 53.402 53.559%27><path fill=%27%231B191A%27 d=%27M304.66 94.84C303.57 94.63 280.55 94.63 279.02 94.84 278.01 94.97 277.57 96.12 277.71 98.3 277.88 106.12 276.59 111.07 272.91 114.61 269.21 118.18 264.43 119.41 256.54 119.7 253.08 119.84 253.27 121.26 253.27 123.08L253.27 144.81C253.27 146.62 252.75 148.19 256.49 148.19L256.69 148.19C272.21 148.03 285.71 144.26 294.52 134.9 303.3 125.55 306.15 112.55 305.72 97.92 305.67 96.07 305.73 95.04 304.66 94.84%27/></svg>">
 <style>:root{color-scheme:light}body{margin:0;font:14px system-ui}img{max-width:100%}[hidden]{display:none!important}</style>
@@ -11,7 +11,7 @@
 <script>window.__marnCapsPromise=new Promise(function(r){window.__marnResolveCaps=r;});</script>
 <script src="config.js"></script>
 <script type="module">
-// Marn Tasks, web edition: sign-in with Google and the shared store on Firestore.
+// Marn Hub, web edition: sign-in with Google and the shared store on Firestore.
 // Reads window.MARN_CONFIG from config.js. Loaded as a module after config.js.
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
@@ -21,8 +21,8 @@ import { getFirestore, collection, doc, onSnapshot, setDoc, updateDoc, getDoc, g
 const C = window.MARN_CONFIG || {};
 const lang = (()=>{ try{ return localStorage.getItem('marn.lang')==='en' ? 'en' : 'ar'; }catch(e){ return 'ar'; } })();
 const TX = {
-  ar:{ title:'مهام مرن', lead:'سجّل الدخول بحساب مرن على Google', btn:'تسجيل الدخول بحساب Google', notAllowed:'هذا الحساب ليس ضمن نطاق مرن. سجّل الدخول ببريد العمل.', setup:'لم يُستكمل الإعداد بعد: املأ ملف config.js ببيانات مشروع Firebase.', signing:'جارٍ تسجيل الدخول…', err:'تعذّر تسجيل الدخول. حاول مرة أخرى.' },
-  en:{ title:'Marn Tasks', lead:'Sign in with your Marn Google account', btn:'Sign in with Google', notAllowed:'This account is not a Marn account. Sign in with your work email.', setup:'Setup is not complete: fill config.js with the Firebase project details.', signing:'Signing in…', err:'Sign-in did not work. Try again.' },
+  ar:{ title:'Marn Hub', lead:'سجّل الدخول بحساب مرن على Google', btn:'تسجيل الدخول بحساب Google', notAllowed:'هذا الحساب ليس ضمن نطاق مرن. سجّل الدخول ببريد العمل.', setup:'لم يُستكمل الإعداد بعد: املأ ملف config.js ببيانات مشروع Firebase.', signing:'جارٍ تسجيل الدخول…', err:'تعذّر تسجيل الدخول. حاول مرة أخرى.' },
+  en:{ title:'Marn Hub', lead:'Sign in with your Marn Google account', btn:'Sign in with Google', notAllowed:'This account is not a Marn account. Sign in with your work email.', setup:'Setup is not complete: fill config.js with the Firebase project details.', signing:'Signing in…', err:'Sign-in did not work. Try again.' },
 }[lang];
 
 const MARK = '<svg viewBox="252.746 94.633 53.402 53.559" fill="currentColor" aria-hidden="true" style="width:44px;height:44px;display:block;margin:0 auto 14px"><path d="M 304.66 94.84 C 303.57 94.63 280.55 94.63 279.02 94.84 C 278.01 94.97 277.57 96.12 277.71 98.3 C 277.88 106.12 276.59 111.07 272.91 114.61 C 269.21 118.18 264.43 119.41 256.54 119.7 C 253.08 119.84 253.27 121.26 253.27 123.08 L 253.27 144.81 C 253.27 146.62 252.75 148.19 256.49 148.19 L 256.69 148.19 C 272.21 148.03 285.71 144.26 294.52 134.9 C 303.3 125.55 306.15 112.55 305.72 97.92 C 305.67 96.07 305.73 95.04 304.66 94.84"/></svg>';
@@ -2486,7 +2486,7 @@ const POSITIONS = [
 /* ---------- strings ---------- */
 const T = {
 en:{
-  product:'Tasks', overview:'Overview', mine:'My tasks', overdueV:'Overdue', activity:'Activity', boards:'Boards', views:'Views',
+  product:'Hub', overview:'Overview', mine:'My tasks', overdueV:'Overdue', activity:'Activity', boards:'Boards', views:'Views',
   table:'Table', kanban:'Kanban', timeline:'Timeline', newTask:'New task', newAch:'New achievement', achTitleAr:'Achievement (Arabic)', achTitleEn:'Achievement (English)', cDept:'Department', cPillar:'Pillar', cImpactAr:'Impact (Arabic)', cImpactEn:'Impact (English)', achHero:'achievements so far', emptyAch:'No achievements yet. Add the first one with New achievement.', allDepts:'All departments', allPillars:'All pillars', achCount:(n)=> `${n} achievements`, export:'Export to Excel', import:'Import from Excel', importing:'Importing…', imported:(n,k)=> `${n} tasks imported`+(k?` · ${k} already on the board`:''), importFail:'The file could not be read. Use an Excel export with Name, Owner, Status columns.', search:'Search tasks, owners, references',
   allStatuses:'All statuses', allOwners:'All owners', allPriorities:'All priorities', hideDone:'Hide done', tasksCount:(n)=> n===1?'1 task':`${n} tasks`, updatesCount:(n)=> n===1?'1 update':`${n} updates`,
   cTask:'Task', cOwner:'Owner', cStatus:'Status', cPriority:'Priority', cStart:'Start', cDue:'Due', cRef:'Reference', cGroup:'Group', cUpdated:'Updated', cNotes:'Notes', cBoard:'Department', cDaysLate:'Days late', cFocus:'Focus area', cDecision:'Decision reference', cSitting:'Sitting date',
@@ -2498,7 +2498,7 @@ en:{
   created:'created the task', changedStatus:(s)=>`changed status to ${s}`, changedField:(f)=>`changed ${f}`, postedUpdate:'posted an update', moved:(b)=>`moved the task to ${b}`, someone:'Someone', you:'you', viewOnly:'View only',
   lockedTitle:'Locked department', lockedText:'This department is locked. Enter the department password to open it.', password:'Password', unlock:'Open', lock:'Lock', setPwTitle:'Set the department password', setPwText:'Set a password for this department. It also encrypts the department tasks and reports, so keep it safe.', confirmPw:'Confirm password', setPw:'Set password', rcTitle:'Recovery code', rcText:'Save this code somewhere safe. It is the only way to open the department again if the password is lost. It is shown once.', rcSaved:'I have saved it', changePw:'Change password', currentPw:'Current password', newPw:'New password', useRc:'Use recovery code', rcLabel:'Recovery code', wrongPw:'Wrong password.', wrongRc:'That recovery code is not right.', pwShort:'Use at least 8 characters.', pwMismatch:'The two passwords do not match.', notSetOwner:'The password has not been set yet. Ask the Human Capital Business Partner Manager.', unlockedToast:'Department opened', lockedToast:'Department locked', pwChanged:'Password changed', newPwAfterRc:'Set a new password now.', committeeNote:'Tasks and reports in this department are encrypted with this password. Status and dates stay visible to members; titles, owners, notes and report content stay encrypted.',
   nameTitle:'How should your name appear on tasks?', namePh:'Your name', posPh:'Your position (optional)', nameSave:'Save',
-  signinTitle:'Sign in to open Marn Tasks', signinText:'Marn Tasks is shared by invitation. Sign in to Claude with the email that was invited. If you cannot open it, ask the Human Capital Business Partner Manager to invite your email.', connecting:'Connecting to the shared boards',
+  signinTitle:'Sign in to open Marn Hub', signinText:'Marn Hub is shared by invitation. Sign in to Claude with the email that was invited. If you cannot open it, ask the Human Capital Business Partner Manager to invite your email.', connecting:'Connecting to the shared boards',
   saved:'Saved', saveFail:'Could not save. Check your access.', deleted:'Task deleted', exported:'Workbook ready', exportFail:'Export is not available here.', lockedTask:'Locked task', noOwner:'Unassigned', cOwners:'Owners', addOwner:'Add a person…', remove:'Remove', other:'Other', all:'All boards', people:'People', positions:'Positions',
   home:'Home', ceoView:'CEO overview', accessV:'Access', depts:'Departments', sections:'Sections',
   secWeekly:'Weekly meeting reports', secMonthly:'Monthly reports', secTasks:'Day-to-day tasks', secLog:'Activity log',
@@ -2594,7 +2594,7 @@ en:{
   tlEmpty:'Add start or due dates to see tasks on the timeline.', dateFmt:'en-GB',
 },
 ar:{
-  product:'المهام', overview:'نظرة عامة', mine:'مهامي', overdueV:'المتأخرة', activity:'السجل', boards:'اللوحات', views:'العروض',
+  product:'Hub', overview:'نظرة عامة', mine:'مهامي', overdueV:'المتأخرة', activity:'السجل', boards:'اللوحات', views:'العروض',
   table:'جدول', kanban:'بطاقات', timeline:'الخط الزمني', newTask:'مهمة جديدة', newAch:'إنجاز جديد', achTitleAr:'الإنجاز (بالعربية)', achTitleEn:'الإنجاز (بالإنجليزية)', cDept:'الإدارة', cPillar:'الركيزة', cImpactAr:'الأثر (بالعربية)', cImpactEn:'الأثر (بالإنجليزية)', achHero:'إنجازًا حتى الآن', emptyAch:'لا توجد إنجازات بعد. أضف أول إنجاز من زر «إنجاز جديد».', allDepts:'كل الإدارات', allPillars:'كل الركائز', achCount:(n)=> `${n} إنجاز`, export:'تصدير إلى Excel', import:'استيراد من Excel', importing:'جارٍ الاستيراد…', imported:(n,k)=> `تم استيراد ${n} مهمة`+(k?` · ${k} موجودة مسبقًا`:''), importFail:'تعذّرت قراءة الملف. استخدم ملف Excel يحتوي على أعمدة الاسم والمسؤول والحالة.', search:'ابحث في المهام والمسؤولين والمراجع',
   allStatuses:'كل الحالات', allOwners:'كل المسؤولين', allPriorities:'كل الأولويات', hideDone:'إخفاء المنجزة', tasksCount:(n)=> n===1?'مهمة واحدة': n===2?'مهمتان': (n>=3&&n<=10)?`${n} مهام`:`${n} مهمة`, updatesCount:(n)=> n===1?'تحديث واحد': n===2?'تحديثان': (n>=3&&n<=10)?`${n} تحديثات`:`${n} تحديثًا`,
   cTask:'المهمة', cOwner:'المسؤول', cStatus:'الحالة', cPriority:'الأولوية', cStart:'البداية', cDue:'الاستحقاق', cRef:'المرجع', cGroup:'المجموعة', cUpdated:'آخر تحديث', cNotes:'ملاحظات', cBoard:'الإدارة', cDaysLate:'أيام التأخير', cFocus:'مجال التركيز', cDecision:'مرجع القرار', cSitting:'تاريخ الجلسة',
@@ -2606,7 +2606,7 @@ ar:{
   created:'أنشأ المهمة', changedStatus:(s)=>`غيّر الحالة إلى «${s}»`, changedField:(f)=>`عدّل ${f}`, postedUpdate:'نشر تحديثًا', moved:(b)=>`نقل المهمة إلى ${b}`, someone:'أحد الأعضاء', you:'أنت', viewOnly:'عرض فقط',
   lockedTitle:'إدارة مقفلة', lockedText:'هذه الإدارة مقفلة. أدخل كلمة مرور الإدارة لفتحها.', password:'كلمة المرور', unlock:'فتح', lock:'قفل', setPwTitle:'تعيين كلمة مرور الإدارة', setPwText:'عيّن كلمة مرور لهذه الإدارة. تُشفَّر بها مهام الإدارة وتقاريرها، فاحتفظ بها في مكان آمن.', confirmPw:'تأكيد كلمة المرور', setPw:'تعيين كلمة المرور', rcTitle:'رمز الاسترداد', rcText:'احفظ هذا الرمز في مكان آمن؛ فهو الطريقة الوحيدة لفتح الإدارة إذا فُقدت كلمة المرور. يظهر مرة واحدة فقط.', rcSaved:'حفظت الرمز', changePw:'تغيير كلمة المرور', currentPw:'كلمة المرور الحالية', newPw:'كلمة المرور الجديدة', useRc:'استخدام رمز الاسترداد', rcLabel:'رمز الاسترداد', wrongPw:'كلمة المرور غير صحيحة.', wrongRc:'رمز الاسترداد غير صحيح.', pwShort:'استخدم 8 أحرف على الأقل.', pwMismatch:'كلمتا المرور غير متطابقتين.', notSetOwner:'لم تُعيَّن كلمة المرور بعد. اطلبها من مدير شركاء الأعمال لرأس المال البشري.', unlockedToast:'فُتحت الإدارة', lockedToast:'أُقفلت الإدارة', pwChanged:'تم تغيير كلمة المرور', newPwAfterRc:'عيّن كلمة مرور جديدة الآن.', committeeNote:'مهام هذه الإدارة وتقاريرها مشفّرة بهذه الكلمة. تبقى الحالة والتواريخ ظاهرة للأعضاء، أما العناوين والمسؤولون والملاحظات ومحتوى التقارير فتبقى مشفّرة.',
   nameTitle:'كيف يظهر اسمك على المهام؟', namePh:'اسمك', posPh:'منصبك (اختياري)', nameSave:'حفظ',
-  signinTitle:'سجّل الدخول لفتح مهام مرن', signinText:'تُشارك «مهام مرن» بالدعوة. سجّل الدخول إلى Claude بالبريد الذي دُعي. إذا تعذّر عليك فتحها فاطلب من مدير شركاء الأعمال لرأس المال البشري دعوة بريدك.', connecting:'جارٍ الاتصال باللوحات المشتركة',
+  signinTitle:'سجّل الدخول لفتح Marn Hub', signinText:'تُشارك «Marn Hub» بالدعوة. سجّل الدخول إلى Claude بالبريد الذي دُعي. إذا تعذّر عليك فتحها فاطلب من مدير شركاء الأعمال لرأس المال البشري دعوة بريدك.', connecting:'جارٍ الاتصال باللوحات المشتركة',
   saved:'تم الحفظ', saveFail:'تعذّر الحفظ. تحقق من صلاحيتك.', deleted:'حُذفت المهمة', exported:'الملف جاهز', exportFail:'التصدير غير متاح هنا.', lockedTask:'مهمة مقفلة', noOwner:'غير مسندة', cOwners:'المسؤولون', addOwner:'أضف شخصًا…', remove:'إزالة', other:'أخرى', all:'كل اللوحات', people:'الأشخاص', positions:'المناصب',
   home:'الرئيسية', ceoView:'لوحة الرئيس التنفيذي', accessV:'الصلاحيات', depts:'الإدارات', sections:'الأقسام',
   secWeekly:'تقارير الاجتماع الأسبوعي', secMonthly:'التقارير الشهرية', secTasks:'المهام اليومية', secLog:'سجل النشاط',
@@ -6419,7 +6419,7 @@ const CCK_T={
     selN:(n)=>`المحدد: ${fmtN(n)}`, selAll:(n)=>`تحديد الكل في هذا العرض (${fmtN(n)})`, selPage:'تحديد عملاء هذه الصفحة', selOne:(n)=>`تحديد ${n}`, selClr:'إلغاء التحديد',
     own:'تغيير المسؤول (CS Owner)', ownT:'تغيير المسؤول (CS Owner)', ownN:(n)=>`العملاء المحددون: ${fmtN(n)}`, ownTo:'المسؤول الجديد', ownNow:'المسؤولون الحاليون', ownNone:'بلا مسؤول',
     ownSaving:(a,b)=>`جارٍ الحفظ… ${fmtN(a)} من ${fmtN(b)}`, ownDone:(n)=>`تم تغيير المسؤول لعدد ${fmtN(n)} من العملاء`, ownFail:(n)=>`تعذّر حفظ ${fmtN(n)}، أعد المحاولة`,
-    ownHint:'يتغير المسؤول في Marn Tasks فقط، ولا يتغير في HubSpot.', ownRo:'يغيّر المسؤول قادة تجربة العملاء فقط.', assignSel:(n)=>`إسناد المحددين (${fmtN(n)}) إلى متصل`,
+    ownHint:'يتغير المسؤول في Marn Hub فقط، ولا يتغير في HubSpot.', ownRo:'يغيّر المسؤول قادة تجربة العملاء فقط.', assignSel:(n)=>`إسناد المحددين (${fmtN(n)}) إلى متصل`,
     law:'الموعد الذي يصادف الجمعة أو السبت يُقدَّم إلى يوم العمل السابق. ثلاث محاولات كحد أقصى في أوقات مختلفة قبل تسجيل «لم يرد». أي مشكلة تُفتح لها تذكرة في HubSpot. المشكلة التي تمنع البيع والعميل بحالة حمراء يُرفعان إلى الـ Lead في اليوم نفسه.' },
   en:{ sec:'Client check-ins', add:'New client', edit:'Edit details', back:'The list', loading:'Loading the clients…', loadErr:'The clients could not be loaded. Check your access, then reload the page.',
     none:'No client is followed up yet.', noneHint:'Add the client on its go-live day; every check-in date follows from that date.', noMatch:'No client matches this choice.',
@@ -6451,7 +6451,7 @@ const CCK_T={
     selN:(n)=>`${fmtN(n)} selected`, selAll:(n)=>`Select all ${fmtN(n)} in this view`, selPage:'Select the clients on this page', selOne:(n)=>`Select ${n}`, selClr:'Clear the selection',
     own:'Change the CS Owner', ownT:'Change the CS Owner', ownN:(n)=> n===1? '1 client selected' : `${fmtN(n)} clients selected`, ownTo:'New CS Owner', ownNow:'Current CS Owners', ownNone:'No owner',
     ownSaving:(a,b)=>`Saving… ${fmtN(a)} of ${fmtN(b)}`, ownDone:(n)=> n===1? 'CS Owner changed for 1 client' : `CS Owner changed for ${fmtN(n)} clients`, ownFail:(n)=>`${fmtN(n)} could not be saved; try again`,
-    ownHint:'The CS Owner changes in Marn Tasks only, not in HubSpot.', ownRo:'Only the Customer Experience leads change the CS Owner.', assignSel:(n)=> n===1? 'Assign the selected client to a caller' : `Assign the ${fmtN(n)} selected to a caller`,
+    ownHint:'The CS Owner changes in Marn Hub only, not in HubSpot.', ownRo:'Only the Customer Experience leads change the CS Owner.', assignSel:(n)=> n===1? 'Assign the selected client to a caller' : `Assign the ${fmtN(n)} selected to a caller`,
     law:'A date that falls on a Friday or a Saturday moves to the working day before. Up to three attempts at different times before "No answer". Any issue gets a HubSpot ticket. An issue that stops sales, and a red client, go to the Lead the same day.' }
 };
 const ckt=(k)=> CCK_T[L()][k] ?? CCK_T.en[k] ?? k;
