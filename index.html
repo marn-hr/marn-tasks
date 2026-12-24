@@ -6386,13 +6386,15 @@ const CCK_F=[['zatca',O('E-invoicing (ZATCA)','الفوترة الإلكترون
 const CCK_CORE=['zatca','menu','dev'];
 const CCK_HB=[['g',O('Green','أخضر')],['a',O('Amber','أصفر')],['r',O('Red','أحمر')]];
 const CCK_HBW={g:O('works with no issue, and uses e-invoicing, products and devices.','يعمل دون مشكلة، ويستخدم الفوترة الإلكترونية والمنتجات والأجهزة.'), a:O('works, but with an open issue or partial use, or satisfaction 3.','يعمل مع مشكلة مفتوحة أو استخدام ناقص، أو رضاه 3.'), r:O('stopped, an issue that stops sales, satisfaction 1 or 2, or plans to cancel.','متوقف، أو لديه مشكلة تمنعه من البيع، أو رضاه 1 أو 2، أو ينوي الإلغاء.')};
-const CCK_ST=[['active',O('Followed up','في المتابعة')],['left',O('Stopped or cancelled','توقف أو ألغى')]];
+const CCK_ST=[['active',O('Followed up','في المتابعة')],['left',O('Stopped or cancelled','توقف أو ألغى')],['jz',O('Jahez clients','عملاء جاهز')],['sp',O('SurePay clients','عملاء شورباي (SurePay)')]];
+const CCK_ASIDE=['left','jz','sp'];   // set aside from the call round
+const cckAsideSt=(st)=> CCK_ASIDE.includes(st), cckAside=(r)=> !!r && cckAsideSt(r.st), cckStOk=(st)=> CCK_ST.some(x=>x[0]===st)? st : 'active', cckStL=(st)=> optL((CCK_ST.find(x=>x[0]===st)||CCK_ST[1])[1]);
 const CCK_SHOW=['now','late','na','red','iss','called','all'];
 const CCK_T={
   ar:{ sec:'متابعة العملاء', add:'عميل جديد', edit:'تعديل البيانات', back:'القائمة', loading:'جارٍ تحميل العملاء…', loadErr:'تعذّر تحميل العملاء. تحقق من صلاحيتك ثم أعد تحميل الصفحة.',
     none:'لا يوجد عملاء في المتابعة بعد.', noneHint:'أضف العميل في يوم بدء تشغيله، وتُحسب مواعيد متابعته من ذلك التاريخ.', noMatch:'لا يوجد عملاء في هذا الاختيار.',
     sh_now:'للاتصال الآن', sh_late:'متأخرة', sh_na:'لم يرد', sh_red:'حالة حمراء', sh_iss:'مشكلة مفتوحة', sh_called:'تم الاتصال', sh_all:'الكل',
-    team:'الفريق', allTeams:'كل الفرق', allCs:'كل المسؤولين (CS Owner)', mine:'عملائي', qPh:'ابحث بالاسم أو رقم HubSpot',
+    team:'الفريق', allTeams:'كل الفرق', allSt:'كل الحالات', allCs:'كل المسؤولين (CS Owner)', mine:'عملائي', qPh:'ابحث بالاسم أو رقم HubSpot',
     cClient:'العميل', cLive:'بدء التشغيل', cCs:'المسؤول (CS Owner)', cNext:'الخطوة القادمة', cRes:'آخر نتيجة',
     shown:(a,b)=>`المعروض ${a} من ${b}`, more:(n)=>`عرض ${n} آخرين`, record:'سجّل مكالمة', view:'عرض',
     rvName:(m)=>`مكالمة جولة ${m}`, rvPurp:'تُغني عن الخطوات قبلها وحتى 30 يومًا بعد موعدها', qName:(n)=>`متابعة ربع سنوية: الشهر ${n}`, qPurp:'الاطمئنان على الاستخدام والرضا', renName:'التجديد', renPurp:'قبل نهاية العقد بـ 60 يومًا',
@@ -6424,7 +6426,7 @@ const CCK_T={
   en:{ sec:'Client check-ins', add:'New client', edit:'Edit details', back:'The list', loading:'Loading the clients…', loadErr:'The clients could not be loaded. Check your access, then reload the page.',
     none:'No client is followed up yet.', noneHint:'Add the client on its go-live day; every check-in date follows from that date.', noMatch:'No client matches this choice.',
     sh_now:'To call now', sh_late:'Late', sh_na:'No answer', sh_red:'Red', sh_iss:'Open issue', sh_called:'Called', sh_all:'All',
-    team:'Team', allTeams:'All teams', allCs:'All CS Owners', mine:'My clients', qPh:'Search by name or HubSpot ID',
+    team:'Team', allTeams:'All teams', allSt:'All statuses', allCs:'All CS Owners', mine:'My clients', qPh:'Search by name or HubSpot ID',
     cClient:'Client', cLive:'Go-live', cCs:'CS Owner', cNext:'Next step', cRes:'Last result',
     shown:(a,b)=>`Showing ${a} of ${b}`, more:(n)=>`Show ${n} more`, record:'Record a call', view:'View',
     rvName:(m)=>`${m} round call`, rvPurp:'Stands in for the steps before it and up to 30 days after its date', qName:(n)=>`Quarterly check-in: month ${n}`, qPurp:'Use and satisfaction', renName:'Renewal', renPurp:'60 days before the contract ends',
@@ -6457,7 +6459,7 @@ const CCK_T={
 const ckt=(k)=> CCK_T[L()][k] ?? CCK_T.en[k] ?? k;
 const fmtN=(n)=> Number(n||0).toLocaleString('en-US');
 SICON.cck = IC('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/><path d="M15 3.5a6 6 0 0 1 5.5 5.5M15 7a2.5 2.5 0 0 1 2 2"/>');
-S.cck=new Map(); S.cckLoaded={}; S.cckErr={}; S.cckUI={open:null, dlg:null, show:'now', team:'', cs:'', mine:false, q:'', lim:CCK_PAGE, scroll:0, fk:'', sel:new Set()};
+S.cck=new Map(); S.cckLoaded={}; S.cckErr={}; S.cckUI={open:null, dlg:null, show:'now', team:'', st:'', cs:'', mine:false, q:'', lim:CCK_PAGE, scroll:0, fk:'', sel:new Set()};
 
 /* ----- storage: one encrypted document per client, read when the tab is first opened ----- */
 const rawCckByBoard=new Map(), cckSeen=new Map();
@@ -6486,7 +6488,7 @@ async function saveCck(rec){
   const b=rec.board, key=keyOf(b); if(!key || !hasCck(b) || !S.db){ toast(t('saveFail'), true); return null; }
   const c={}; for(const f of CCK_FLD){ const v=rec[f]; if(v!==undefined && v!==null && v!=='') c[f]=v; }
   c.name=String(c.name||'').trim().slice(0,160); if(!c.name || !parseISO(c.live)) return null;
-  c.st= c.st==='left'? 'left' : 'active'; c.ck=c.ck||{}; for(const f of ['hs','tk','k','cs','who']) if(c[f]!==undefined) c[f]=String(c[f]);
+  c.st= cckStOk(c.st); c.ck=c.ck||{}; for(const f of ['hs','tk','k','cs','who']) if(c[f]!==undefined) c[f]=String(c[f]);
   const now=new Date().toISOString(), id=rec.id || S.db.collection('cck').doc().id, prev=(rawCckByBoard.get(b)||new Map()).get(id)||{};
   const stored={board:b, createdAt:prev.createdAt||now, createdBy:prev.createdBy||S.me.id||null, updatedAt:now, updatedBy:S.me.id||null, enc:await encryptObj(c, key)};
   try{ await S.db.collection('cck').doc(id).set(stored); }catch(e){ console.warn('cck', e); toast(t('saveFail'), true); return null; }
@@ -6510,7 +6512,7 @@ function cckWork(iso){ let d=parseISO(iso); if(!d) return iso; for(let i=0; i<3;
 const cckPlanC=new WeakMap();
 function cckPlan(r){ const today=todayISO(), hit=cckPlanC.get(r); if(hit && hit.day===today) return hit.p; const p=cckPlanRaw(r, today); cckPlanC.set(r, {day:today, p}); return p; }
 function cckPlanRaw(r, today){
-  const ck=r.ck||{}, rv=(r.rv && parseISO(r.rv.due))? r.rv : null, from=parseISO(r.from)? r.from : '', closed=r.st==='left';
+  const ck=r.ck||{}, rv=(r.rv && parseISO(r.rv.due))? r.rv : null, from=parseISO(r.from)? r.from : '', closed=cckAside(r);
   const cover= rv? cckAdd(rv.due, CCK_COVER) : '', out=[];
   if(parseISO(r.live)){
     if(rv) out.push({k:'rv', d:rv.due, team:r.team==='sup'? 'sup' : 'ops', rv:true});
@@ -6551,8 +6553,8 @@ function cckStats(){
   const today=todayISO(), b=S.board; if(cckStatC && cckStatC.v===cckVer && cckStatC.day===today && cckStatC.b===b) return cckStatC.s;
   const wk=cckAdd(today, 7), s={n:0, now:0, late:0, red:0, iss:0, round:{}, k:{onT:0, onN:0, reach:0, reachN:0, cs:0, csN:0, green:0, hbN:0}};
   for(const r of S.cck.values()){ if(r.board!==b) continue; s.n++; const P=cckPlan(r), nx=P.next;
-    if(r.st!=='left'){ if(nx && (nx.rv || nx.d<=wk)) s.now++; if(nx && nx.late) s.late++; if(P.hb==='r') s.red++; if(P.iss) s.iss++; if(P.hb){ s.k.hbN++; if(P.hb==='g') s.k.green++; } }
-    if(r.rv && parseISO(r.rv.due)){ const lab=String(r.rv.lab||r.rv.due).slice(0,7), tm=r.team==='sup'? 'sup' : 'ops', R=s.round[lab] || (s.round[lab]={r}), T=R[tm] || (R[tm]={n:0, ok:0, na:0, due:r.rv.due}); T.n++; if(r.rv.due>T.due) T.due=r.rv.due;
+    if(!cckAside(r)){ if(nx && (nx.rv || nx.d<=wk)) s.now++; if(nx && nx.late) s.late++; if(P.hb==='r') s.red++; if(P.iss) s.iss++; if(P.hb){ s.k.hbN++; if(P.hb==='g') s.k.green++; } }
+    if(r.rv && parseISO(r.rv.due) && !(cckAside(r) && (P.steps.find(z=>z.rv)||{}).state==='closed')){ const lab=String(r.rv.lab||r.rv.due).slice(0,7), tm=r.team==='sup'? 'sup' : 'ops', R=s.round[lab] || (s.round[lab]={r}), T=R[tm] || (R[tm]={n:0, ok:0, na:0, due:r.rv.due}); T.n++; if(r.rv.due>T.due) T.due=r.rv.due;
       const x=P.steps.find(z=>z.rv); if(x && x.state==='done') T.ok++; else if(x && (x.state==='na' || x.state==='wn')) T.na++; }
     for(const x of P.steps){
       if(x.state==='done' || x.state==='na' || x.state==='wn'){ s.k.onN++; if((x.on||'')<=x.d) s.k.onT++; s.k.reachN++; if(x.state==='done'){ s.k.reach++; const v=Number(x.c && x.c.csat)||0; if(v){ s.k.cs+=v; s.k.csN++; } } }
@@ -6562,7 +6564,7 @@ function cckStats(){
   cckStatC={v:cckVer, day:today, b, s}; return s;
 }
 function cckMatch(r, P, show, wk){
-  const nx=P.next, on=r.st!=='left';
+  const nx=P.next, on=!cckAside(r);
   if(show==='now') return on && !!nx && (nx.rv || nx.d<=wk);
   if(show==='late') return on && !!nx && nx.late;
   if(show==='na') return on && P.na;
@@ -6577,13 +6579,14 @@ function cckRows(){
   for(const r of S.cck.values()){ if(r.board!==b) continue; const P=cckPlan(r);
     if(U.team && cckTeamOf(r, P)!==U.team) continue;
     if(U.cs && (r.cs||'')!==U.cs) continue;
+    if(U.st && (r.st||'active')!==U.st) continue;
     if(U.mine && (!me || lc(r.who)!==me)) continue;
     if(q && !(lc(r.name).includes(q) || String(r.hs||'').includes(q) || String(r.tk||'').includes(q))) continue;
     for(const k of CCK_SHOW) if(cckMatch(r, P, k, wk)) cnt[k]++;
     if(cckMatch(r, P, U.show, wk)) out.push({r, P});
   }
   if(U.show==='called') out.sort((a,b)=> String(b.P.lastClose.on||'').localeCompare(String(a.P.lastClose.on||'')) || String(a.r.name).localeCompare(String(b.r.name)));
-  else { const key=(x)=>{ const nx=x.P.next; return (x.r.st==='left'? '2' : nx? '0' : '1')+(nx? nx.d+(nx.rv? '0' : '1') : '')+(x.r.live||''); }; out.sort((a,b)=>{ const ka=key(a), kb=key(b); return ka<kb? -1 : ka>kb? 1 : String(a.r.name).localeCompare(String(b.r.name)); }); }
+  else { const key=(x)=>{ const nx=x.P.next; return (cckAside(x.r)? '2' : nx? '0' : '1')+(nx? nx.d+(nx.rv? '0' : '1') : '')+(x.r.live||''); }; out.sort((a,b)=>{ const ka=key(a), kb=key(b); return ka<kb? -1 : ka>kb? 1 : String(a.r.name).localeCompare(String(b.r.name)); }); }
   return {rows:out, cnt};
 }
 
@@ -6629,7 +6632,7 @@ function cckToolsHTML(cs){
   if(U.cs && !cs.includes(U.cs)) U.cs='';
   const sel=(id, f, opts, val, lab)=>`<select id="${id}" data-cckf="${f}" aria-label="${esc(lab)}">${opts.map(o=>`<option value="${esc(o[0])}" ${o[0]===val?'selected':''}>${esc(o[1])}</option>`).join('')}</select>`;
   return `<div class="cck-tools"><div class="cck-show" role="tablist" aria-label="${esc(ckt('sec'))}">${CCK_SHOW.map(k=>`<button type="button" role="tab" aria-selected="${U.show===k}" class="${U.show===k?'on':''}" data-action="cck-show" data-v="${k}"><span>${esc(ckt('sh_'+k))}</span><span class="n num" data-cckn="${k}"></span></button>`).join('')}</div>
-    <div class="toolbar cck-flt">${sel('cck-team','team',[['',ckt('allTeams')],['ops',optL(CCK_TEAM.ops)],['sup',optL(CCK_TEAM.sup)]],U.team,ckt('team'))}${sel('cck-cs','cs',[['',ckt('allCs')], ...cs.map(x=>[x,x])],U.cs,ckt('cCs'))}<label class="toggle"><input type="checkbox" data-cckf="mine" ${U.mine?'checked':''}><span>${esc(ckt('mine'))}</span></label><label class="cck-q"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="cck-q" type="search" dir="auto" value="${esc(U.q)}" placeholder="${esc(ckt('qPh'))}" aria-label="${esc(ckt('qPh'))}" autocomplete="off"></label></div></div>`;
+    <div class="toolbar cck-flt">${sel('cck-team','team',[['',ckt('allTeams')],['ops',optL(CCK_TEAM.ops)],['sup',optL(CCK_TEAM.sup)]],U.team,ckt('team'))}${sel('cck-st','st',[['',ckt('allSt')], ...CCK_ST.map(x=>[x[0], optL(x[1])])],U.st,ckt('fSt'))}${sel('cck-cs','cs',[['',ckt('allCs')], ...cs.map(x=>[x,x])],U.cs,ckt('cCs'))}<label class="toggle"><input type="checkbox" data-cckf="mine" ${U.mine?'checked':''}><span>${esc(ckt('mine'))}</span></label><label class="cck-q"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="cck-q" type="search" dir="auto" value="${esc(U.q)}" placeholder="${esc(ckt('qPh'))}" aria-label="${esc(ckt('qPh'))}" autocomplete="off"></label></div></div>`;
 }
 const cckDue=(d)=> dueHTML({due:d, status:'todo'});
 function cckResHTML(P, none){
@@ -6654,9 +6657,9 @@ function cckTableHTML(rows){
   if(!rows.length) return `${(own && U.sel.size)? `<div class="cck-cnt">${cckSelBarHTML(rows)}</div>` : ''}<div class="empty"><b>${esc(ckt(any? 'noMatch' : 'none'))}</b>${any? '' : esc(ckt('noneHint'))}</div>`;
   const page=rows.slice(0, U.lim);
   const tr=page.map(({r,P})=>{
-    const nx=P.next, on=r.st!=='left', n=daysBetween(r.live, today), picked= own && U.sel.has(r.id);
+    const nx=P.next, on=!cckAside(r), n=daysBetween(r.live, today), picked= own && U.sel.has(r.id);
     const meta=[r.hs? ckt('hsOf')(r.hs) : '', r.who? ckt('byWho')(r.who) : ''].filter(Boolean).map(x=>`<bdi>${esc(x)}</bdi>`).join('');
-    const next= nx? `<div class="t2">${esc(cckStepName(nx, r))}</div>${cckDue(nx.d)}${nx.tries? `<span class="cck-try">${esc(ckt('tries')(nx.tries))}</span>` : ''}` : `<span class="muted">${esc(on? ckt('nextNone') : optL(CCK_ST[1][1]))}</span>`;
+    const next= nx? `<div class="t2">${esc(cckStepName(nx, r))}</div>${cckDue(nx.d)}${nx.tries? `<span class="cck-try">${esc(ckt('tries')(nx.tries))}</span>` : ''}` : `<span class="muted">${esc(on? ckt('nextNone') : cckStL(r.st))}</span>`;
     const act=(on && nx && canWrite())? `<button type="button" class="btn sm${nx.d<=soon?' primary':''}" data-action="cck-call" data-id="${esc(r.id)}" data-k="${esc(nx.k)}">${esc(ckt('record'))}</button>` : '';
     const box= own? `<td class="cck-sel"><label><input type="checkbox" data-action="cck-sel" data-id="${esc(r.id)}" data-fk="sel-${esc(r.id)}" ${picked?'checked':''} aria-label="${esc(ckt('selOne')(r.name))}"></label></td>` : '';
     return `<tr class="task${on?'':' done'}${picked?' on-sel':''}">${box}<td class="title" role="button" tabindex="0" data-action="cck-open" data-id="${esc(r.id)}"><div class="t"><bdi>${esc(r.name)}</bdi></div>${meta? `<div class="meta">${meta}</div>` : ''}</td><td><span class="due">${esc(fmtDate(r.live))}<span class="dl">${esc(n>=0? ckt('daysLive')(n) : ckt('startsIn')(-n))}</span></span></td><td class="cck-csn"><bdi>${esc(r.cs||'·')}</bdi></td><td class="onb-nx">${next}</td><td>${cckResHTML(P)}</td><td class="cck-go">${act}</td></tr>`; }).join('');
@@ -6714,7 +6717,7 @@ function cckHistHTML(r, P){
   return `<div class="tscroll"><table class="ttable onb-gt cck-ht"><thead><tr><th>${esc(ckt('hDate'))}</th><th>${esc(ckt('hStep'))}</th><th>${esc(ckt('hRes'))}</th><th>${esc(ckt('hBy'))}</th><th>${esc(ckt('hNote'))}</th></tr></thead><tbody>${rows.map(({a,x})=>`<tr><td class="num">${esc(fmtDate(a.d))}</td><td>${esc(cckStepName(x, r))}</td><td>${esc(cckResName(a.r))}</td><td><bdi>${esc(a.by||'·')}</bdi></td><td><bdi>${esc(a.n||'')}</bdi></td></tr>`).join('')}</tbody></table></div>`;
 }
 function cckPageHTML(r){
-  const P=cckPlan(r), on=r.st!=='left', today=todayISO(), n=daysBetween(r.live, today), ro=!canWrite(), wk=cckAdd(today, 7);
+  const P=cckPlan(r), on=!cckAside(r), today=todayISO(), n=daysBetween(r.live, today), ro=!canWrite(), wk=cckAdd(today, 7);
   const bd=(l)=> l.filter(Boolean).map(x=>`<bdi>${esc(x)}</bdi>`).join(' · ');
   const meta=bd([r.hs? ckt('hsOf')(r.hs) : '', r.tk? ckt('tkOf')(r.tk) : '', r.cs? ckt('csOf')(r.cs) : '', r.who? ckt('byWho')(r.who) : '']);
   const meta2=bd([ckt('liveOn')(fmtDate(r.live)), n>=0? ckt('dayN')(n) : ckt('startsIn')(-n), r.end? ckt('endOn')(fmtDate(r.end)) : '']);
@@ -6726,7 +6729,7 @@ function cckPageHTML(r){
   const L1=P.last && P.last.c, iss= P.iss? `<section class="onb-sec cck-iss"><h3>${esc(ckt('issOpen'))}</h3><p>${bd([L1.tk? ckt('issTk')(L1.tk) : '', L1.isd||''])||'·'}</p>${ro? '' : `<button type="button" class="btn sm" data-action="cck-fix" data-k="${esc(P.last.k)}" data-fk="fix">${esc(ckt('fixed'))}</button>`}</section>` : '';
   return `<div class="onb onb-page cck cck-page" data-id="${esc(r.id)}">
     <div class="onb-top"><button type="button" class="btn" data-action="cck-back">${L()==='ar'?'›':'‹'} ${esc(ckt('back'))}</button><span class="sp"></span>${ro? '' : `<button type="button" class="btn" data-action="cck-edit">${esc(ckt('edit'))}</button>`}</div>
-    <header class="onb-h"><div><h2><bdi>${esc(r.name)}</bdi></h2>${meta? `<p>${meta}</p>` : ''}<p>${meta2}</p></div>${cckResHTML(P, '')}${on? '' : `<span class="onb-st left">${esc(optL(CCK_ST[1][1]))}</span>`}</header>
+    <header class="onb-h"><div><h2><bdi>${esc(r.name)}</bdi></h2>${meta? `<p>${meta}</p>` : ''}<p>${meta2}</p></div>${cckResHTML(P, '')}${on? '' : `<span class="onb-st left">${esc(cckStL(r.st))}</span>`}</header>
     ${iss}${cckLastHTML(P, r)}
     <section class="onb-sec"><h3>${esc(ckt('steps'))}</h3><ol class="onb-steps cck-steps">${steps}</ol></section>
     <section class="onb-sec"><h3>${esc(ckt('hist'))}</h3>${cckHistHTML(r, P)}</section>
@@ -6862,7 +6865,7 @@ async function cckSaveForm(){
   if(!x.name) return cckBad('#ck-name'); if(!parseISO(x.live)) return cckBad('#ck-live'); if(x.end && !parseISO(x.end)) return cckBad('#ck-end');
   const prev=D.id? S.cck.get(D.id) : null, k= x.hs? 'hs:'+x.hs : ((prev && prev.k) || '');
   if(k){ const dup=[...S.cck.values()].find(r=>r.board===S.board && r.k===k && r.id!==D.id); if(dup){ toast(ckt('dup'), true); return cckBad('#ck-hs'); } }
-  const rec={...(prev||{}), name:x.name, hs:x.hs, tk:x.tk, live:x.live, cs: cckCanOwn()? String(x.cs||'').trim() : ((prev && prev.cs) || ''), who:String(x.who||'').trim(), end:x.end||'', st:x.st==='left'? 'left' : 'active', k, id:D.id, board:S.board};
+  const rec={...(prev||{}), name:x.name, hs:x.hs, tk:x.tk, live:x.live, cs: cckCanOwn()? String(x.cs||'').trim() : ((prev && prev.cs) || ''), who:String(x.who||'').trim(), end:x.end||'', st:cckStOk(x.st), k, id:D.id, board:S.board};
   if(!prev){ rec.team='ops'; rec.ck={}; if(x.fromNow && x.live<todayISO()) rec.from=todayISO(); }
   const id=await saveCck(rec); if(!id) return false;
   U.dlg=null; cckDlg(); if(!prev) U.open=id; S.mainKey=''; render(); refreshSecCounts(); return true;
@@ -6945,7 +6948,7 @@ document.addEventListener('change', (ev)=>{
     else { const ids=cckRows().rows.slice(0, U.lim).map(x=>x.r.id); for(const id of ids){ if(el.checked) U.sel.add(id); else U.sel.delete(id); } }
     cckKeepFocus(cckRefresh); return;
   }
-  if(el.dataset.cckf){ const f=el.dataset.cckf; if(f==='mine') U.mine=el.checked; else U[f]=el.value; U.lim=CCK_PAGE; cckRefresh(); return; }
+  if(el.dataset.cckf){ const f=el.dataset.cckf; if(f==='mine') U.mine=el.checked; else U[f]=el.value; if(f==='st' && cckAsideSt(U.st) && U.show!=='all' && U.show!=='called') U.show='all'; U.lim=CCK_PAGE; cckRefresh(); return; }
   if(!el.closest || !el.closest('#cckhost') || !D) return;
   if(el.dataset.action==='cck-from'){ D.draft.fromNow=el.checked; return; }
   if(el.dataset.ckc){ D.draft[el.dataset.ckc]=el.value; if(el.id==='ck-live' && D.type==='client' && !D.id) cckDlgKeep(el); return; }
